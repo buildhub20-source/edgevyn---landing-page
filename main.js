@@ -106,11 +106,14 @@
     });
   }
 
-  // ---- Booking form (Netlify Forms) ----
+  // ---- Booking form ----
+  // With data-endpoint set (a Formspree or similar URL), the form posts there and the booking arrives by email.
+  // Without one, it opens the visitor's email app with the booking already written to buildhub20@gmail.com.
   document.querySelectorAll("[data-booking]").forEach((form) => {
     const status = form.querySelector(".form-status");
     const button = form.querySelector("button[type=submit]");
     const label = button.querySelector("[data-label]");
+    const to = form.dataset.mail || "buildhub20@gmail.com";
     const say = (text, kind) => { status.textContent = text; status.className = `form-status ${kind ? `is-${kind}` : ""}`; };
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -119,14 +122,26 @@
         form.reportValidity();
         return;
       }
-      if (location.protocol === "file:") {
-        say("This preview is offline, so the form can't be sent. Bookings go through once the site is live.", "error");
+      const data = new FormData(form);
+      if (data.get("company-url")) { form.reset(); say("Thanks. We'll call you to set up a time.", "ok"); return; } // spam trap
+      const needs = data.getAll("interest").join(", ") || "Not chosen";
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        const subject = `Call booking: ${data.get("name")}, ${data.get("organisation")}`;
+        const body = [
+          `Name: ${data.get("name")}`, `Business or institute: ${data.get("organisation")}`,
+          `Phone: ${data.get("phone")}`, `Email: ${data.get("email") || "-"}`,
+          `Needs: ${needs}`, "", `${data.get("message") || ""}`
+        ].join("\n");
+        window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        say(`Your email app should open with the booking written out. Send it and we'll call you. If nothing opened, write to ${to}.`, "ok");
         return;
       }
       button.disabled = true;
       label.textContent = "Sending…";
       try {
-        const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(form)).toString() });
+        data.set("interest", needs);
+        const res = await fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body: data });
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
         label.textContent = "Booked";
@@ -134,7 +149,7 @@
       } catch {
         button.disabled = false;
         label.textContent = "Book a call";
-        say("We couldn't send that. Check your connection and try again.", "error");
+        say(`We couldn't send that. Check your connection and try again, or write to ${to}.`, "error");
       }
     });
   });

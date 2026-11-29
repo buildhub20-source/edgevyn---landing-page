@@ -393,8 +393,7 @@
           <p>Tell us what you need built, or which of our products you'd like to see. We'll call you to set up a time.</p>
           <p class="contact-mail">Prefer email? Write to <a href="mailto:buildhub20@gmail.com">buildhub20@gmail.com</a></p>
         </div>
-        <form class="contact-form" name="booking" method="POST" data-netlify="true" netlify-honeypot="company-url" novalidate data-booking>
-          <input type="hidden" name="form-name" value="booking">
+        <form class="contact-form" name="booking" action="mailto:buildhub20@gmail.com" method="POST" enctype="text/plain" novalidate data-booking data-mail="buildhub20@gmail.com" data-endpoint="">
           <p class="hp"><label>Leave empty <input name="company-url" tabindex="-1" autocomplete="off"></label></p>
           <div class="form-grid">
             <label class="field"><span>Your name</span><input name="name" autocomplete="name" required></label>
