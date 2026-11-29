@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="kinetic.css">
+  <link rel="stylesheet" href="services.css">
   <script>
     /* Intro plays once per browser session; skipped for reduced motion or ?intro=0 */
     (function () {
@@ -27,6 +28,8 @@
       if (show) d.classList.add("intro-on");
       /* Kinetic is the live design; ?theme=linen | walnut | crimson | mint | onyx | emerald | aurora | rosegold | light previews the others */
       var t = /[?&]theme=([a-z]+)/.exec(location.search); d.setAttribute("data-theme", t ? t[1] : "kinetic");
+      /* "What we build" visual: dots by default; ?services=layers | logos | flip preview the others */
+      var sv = /[?&]services=([a-z]+)/.exec(location.search); d.setAttribute("data-services", sv ? sv[1] : "dots");
     })();
   </script></head>
 <body>
@@ -46,7 +49,7 @@
     <nav class="nav-menu" id="nav-menu" aria-label="Main">
       <a href="#about">About</a>
       <a href="#services">Services</a>
-      <a href="#work">Work</a>
+      <a href="#products">Products</a>
       <a href="#process">Process</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -70,20 +73,45 @@
           <a class="block-cta" href="#contact">Book a call <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
         </div>
       </div>
-      <div class="show" data-show>
-        <div class="show-tabs" role="tablist" aria-label="Five products we built and run">
-          <button class="show-tab" type="button" role="tab" id="st0" aria-controls="sp" aria-selected="true" tabindex="0" data-i="0" data-url="gradusmind.com" data-href="https://gradusmind.com"><span class="show-num">01</span><b>Gradus Mind LMS</b><small>Education</small><span class="show-prog" aria-hidden="true"><i></i></span></button>
-          <button class="show-tab" type="button" role="tab" id="st1" aria-controls="sp" aria-selected="false" tabindex="-1" data-i="1" data-url="schoolerpmanagement.netlify.app" data-href="https://schoolerpmanagement.netlify.app/login"><span class="show-num">02</span><b>School ERP</b><small>Schools</small><span class="show-prog" aria-hidden="true"><i></i></span></button>
-          <button class="show-tab" type="button" role="tab" id="st2" aria-controls="sp" aria-selected="false" tabindex="-1" data-i="2" data-url="cafestudiogm.netlify.app" data-href="https://cafestudiogm.netlify.app" data-embed><span class="show-num">03</span><b>Cafe Studio</b><small>Hospitality</small><span class="show-prog" aria-hidden="true"><i></i></span></button>
-          <button class="show-tab" type="button" role="tab" id="st3" aria-controls="sp" aria-selected="false" tabindex="-1" data-i="3" data-url="vastra-boutique-demo-a4f40325.netlify.app" data-href="https://vastra-boutique-demo-a4f40325.netlify.app" data-embed><span class="show-num">04</span><b>Vastra Boutique</b><small>Retail</small><span class="show-prog" aria-hidden="true"><i></i></span></button>
-          <button class="show-tab" type="button" role="tab" id="st4" aria-controls="sp" aria-selected="false" tabindex="-1" data-i="4" data-url="the-patisserie-karur-erode.netlify.app" data-href="https://the-patisserie-karur-erode.netlify.app" data-embed><span class="show-num">05</span><b>The Patisserie</b><small>Bakeries</small><span class="show-prog" aria-hidden="true"><i></i></span></button>
+      <div class="show" id="products" data-show>
+        <div class="show-side">
+          <h2 class="show-title">Five products, running today</h2>
+          <div class="show-tabs" role="tablist" aria-label="Five products we built and run">
+            <button class="show-tab" type="button" role="tab" id="st0" aria-controls="sp" aria-selected="true" tabindex="0" data-i="0" data-url="gradusmind.com" data-href="https://gradusmind.com"><b>Gradus Mind LMS</b><small>Education</small><span class="show-prog" aria-hidden="true"><i></i></span></button>
+            <button class="show-tab" type="button" role="tab" id="st1" aria-controls="sp" aria-selected="false" tabindex="-1" data-i="1" data-url="schoolerpmanagement.netlify.app" data-href="https://schoolerpmanagement.netlify.app/login"><b>School ERP</b><small>Schools</small><span class="show-prog" aria-hidden="true"><i></i></span></button>
+            <button class="show-tab" type="button" role="tab" id="st2" aria-controls="sp" aria-selected="false" tabindex="-1" data-i="2" data-url="cafestudiogm.netlify.app" data-href="https://cafestudiogm.netlify.app" data-embed><b>Cafe Studio</b><small>Hospitality</small><span class="show-prog" aria-hidden="true"><i></i></span></button>
+            <button class="show-tab" type="button" role="tab" id="st3" aria-controls="sp" aria-selected="false" tabindex="-1" data-i="3" data-url="vastra-boutique-demo-a4f40325.netlify.app" data-href="https://vastra-boutique-demo-a4f40325.netlify.app" data-embed><b>Vastra Boutique</b><small>Retail</small><span class="show-prog" aria-hidden="true"><i></i></span></button>
+            <button class="show-tab" type="button" role="tab" id="st4" aria-controls="sp" aria-selected="false" tabindex="-1" data-i="4" data-url="the-patisserie-karur-erode.netlify.app" data-href="https://the-patisserie-karur-erode.netlify.app" data-embed><b>The Patisserie</b><small>Bakeries</small><span class="show-prog" aria-hidden="true"><i></i></span></button>
+          </div>
+          <div class="show-detail" data-detail="0">
+            <p class="show-desc">One learning platform for colleges, institutes and corporate academies.</p>
+            <ul class="show-feats"><li>Courses and live classes in one place</li><li>Coding tests with automatic grading</li><li>Certificates employers can verify</li><li>Learning health and leaderboards for admins</li></ul>
+            <a class="show-open" href="https://gradusmind.com" target="_blank" rel="noopener">Open Gradus Mind LMS <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
+          </div>
+          <div class="show-detail" data-detail="1" hidden>
+            <p class="show-desc">Fees, attendance, transport, stock and purchasing from one system.</p>
+            <ul class="show-feats"><li>Fee collection and attendance</li><li>Stock, vendors and purchase approvals</li><li>Reorder alerts before stock runs out</li><li>Parent and driver apps in English and Tamil</li></ul>
+            <a class="show-open" href="https://schoolerpmanagement.netlify.app/login" target="_blank" rel="noopener">Open School ERP <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
+          </div>
+          <div class="show-detail" data-detail="2" hidden>
+            <p class="show-desc">Plan a cafe before you build it, down to the last chair.</p>
+            <ul class="show-feats"><li>Place real fittings on a measured plan</li><li>Seats, area and supply cost update live</li><li>Lighting and clearance checks</li><li>Walk through the finished cafe in 3D</li></ul>
+            <a class="show-open" href="https://cafestudiogm.netlify.app" target="_blank" rel="noopener">Open Cafe Studio <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
+          </div>
+          <div class="show-detail" data-detail="3" hidden>
+            <p class="show-desc">A phone-first store for boutiques and saree shops.</p>
+            <ul class="show-feats"><li>UPI, cards and cash on delivery</li><li>Size alerts and easy exchange</li><li>Book a store visit online</li><li>Same-day delivery in town</li></ul>
+            <a class="show-open" href="https://vastra-boutique-demo-a4f40325.netlify.app" target="_blank" rel="noopener">Open Vastra Boutique <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
+          </div>
+          <div class="show-detail" data-detail="4" hidden>
+            <p class="show-desc">An online cake shop for a bakery with two kitchens.</p>
+            <ul class="show-feats"><li>Two kitchens on one site</li><li>Eggless options on every cake</li><li>A 3D cake designer</li><li>Orders on WhatsApp and wedding enquiries</li></ul>
+            <a class="show-open" href="https://the-patisserie-karur-erode.netlify.app" target="_blank" rel="noopener">Open The Patisserie <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
+          </div>
         </div>
         <div class="show-stage">
           <div class="show-frame" id="sp" role="tabpanel" aria-labelledby="st0" data-show-frame>
-            <div class="show-head">
-              <div class="show-id"><b data-show-name>Gradus Mind LMS</b><span class="show-url" data-show-url>gradusmind.com</span><span class="show-live" data-show-live hidden>Live demo</span></div>
-              <a class="show-open" data-show-link href="https://gradusmind.com" target="_blank" rel="noopener">Open in new tab <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
-            </div>
+            <div class="show-head"><span class="show-url" data-show-url>gradusmind.com</span><span class="show-live" data-show-live hidden>Live demo</span></div>
             <div class="show-screens" data-show-screens>
               <img class="is-on" src="assets/shots/lms.jpg" width="1200" height="692" alt="Gradus Mind LMS, our learning platform for colleges and corporate academies.">
               <img class="" src="assets/shots/erp-app.jpg" width="1200" height="692" alt="School ERP dashboard with vendors, stock value, reorder alerts and the purchase pipeline." loading="lazy">
@@ -248,65 +276,59 @@
       </p>
     </section>
 
-    <!-- Work -->
-    <section class="work" id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <div class="section-top">
-          <h2 id="work-title" class="display">Our work, live</h2>
-          <p class="section-sub">Five products we built and run ourselves. Open any of them; the shop fronts and Cafe Studio need no login.</p>
+    <!-- Ways to work with us: a pinned sideways track on wide screens, a stack on phones -->
+    <section class="ways" id="ways" aria-labelledby="ways-title">
+      <div class="ways-pin" data-ways-pin>
+        <div class="wrap section-top ways-head">
+          <h2 id="ways-title" class="display">Ways to work with us</h2>
+          <p class="section-sub">Four ways to start, from a first version to a team that stays. Pick the one that fits where you are.</p>
         </div>
-      </div>
-      <div class="work-grid">
-        <article data-tilt class="work-item work-wide">
-          <a class="work-media" href="https://gradusmind.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="screen" src="assets/shots/lms-app.jpg" width="1200" height="692" loading="lazy" alt=""></a>
-          <span class="glare" aria-hidden="true"></span>
-          <div class="work-card">
-            <span class="work-index">Education</span>
-            <h3>Gradus Mind LMS</h3>
-            <p>One learning platform for colleges, institutes and corporate academies: courses, live classes, coding tests and certificates employers can verify.</p>
-            <a class="work-link" href="https://gradusmind.com" target="_blank" rel="noopener">Open gradusmind.com <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
-          </div>
-        </article>
-        <article data-tilt class="work-item">
-          <a class="work-media" href="https://schoolerpmanagement.netlify.app/login" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="screen" src="assets/shots/erp-app.jpg" width="1200" height="692" loading="lazy" alt=""></a>
-          <span class="glare" aria-hidden="true"></span>
-          <div class="work-card">
-            <span class="work-index">Schools</span>
-            <h3>School ERP</h3>
-            <p>Fees, attendance, transport, stock and purchasing from one system, with reorder alerts and parent and driver apps in English and Tamil.</p>
-            <a class="work-link" href="https://schoolerpmanagement.netlify.app/login" target="_blank" rel="noopener">Open the demo <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
-          </div>
-        </article>
-        <article data-tilt class="work-item">
-          <a class="work-media" href="https://cafestudiogm.netlify.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/shots/cafe.jpg" width="1200" height="692" loading="lazy" alt=""></a>
-          <span class="glare" aria-hidden="true"></span>
-          <div class="work-card">
-            <span class="work-index">Food and hospitality</span>
-            <h3>Cafe Studio</h3>
-            <p>Plan a cafe before you build it: place real fittings, watch seats and cost update live, then walk through it in 3D.</p>
-            <a class="work-link" href="https://cafestudiogm.netlify.app" target="_blank" rel="noopener">Open Cafe Studio <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
-          </div>
-        </article>
-        <article data-tilt class="work-item">
-          <a class="work-media" href="https://vastra-boutique-demo-a4f40325.netlify.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/shots/vastra.jpg" width="1200" height="692" loading="lazy" alt=""></a>
-          <span class="glare" aria-hidden="true"></span>
-          <div class="work-card">
-            <span class="work-index">Retail</span>
-            <h3>Vastra Boutique</h3>
-            <p>A phone-first store for boutiques and saree shops, with UPI and COD, size alerts, store-visit booking and same-day local delivery.</p>
-            <a class="work-link" href="https://vastra-boutique-demo-a4f40325.netlify.app" target="_blank" rel="noopener">Open the store <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
-          </div>
-        </article>
-        <article data-tilt class="work-item">
-          <a class="work-media" href="https://the-patisserie-karur-erode.netlify.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/shots/patisserie.jpg" width="1200" height="692" loading="lazy" alt=""></a>
-          <span class="glare" aria-hidden="true"></span>
-          <div class="work-card">
-            <span class="work-index">Bakeries</span>
-            <h3>The Patisserie</h3>
-            <p>An online cake shop with two kitchens on one site, eggless options, a 3D cake designer and wedding enquiries.</p>
-            <a class="work-link" href="https://the-patisserie-karur-erode.netlify.app" target="_blank" rel="noopener">Open the shop <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
-          </div>
-        </article>
+        <div class="ways-track" data-ways>
+          <article class="way">
+            <span class="way-word" aria-hidden="true">MVP</span>
+            <div class="way-body">
+              <h3>MVP sprint</h3>
+              <p class="way-lede">From an idea to a first version real users can try.</p>
+              <ul class="way-list"><li>A short discovery workshop on the problem</li><li>A clickable prototype before any code</li><li>The first release, built to grow</li><li>Launch support and the next steps</li></ul>
+              <p class="way-fit"><b>Fits:</b> New products and internal tools that need to prove themselves first.</p>
+            </div>
+          </article>
+          <article class="way">
+            <span class="way-word" aria-hidden="true">PROJECT</span>
+            <div class="way-body">
+              <h3>Fixed-scope project</h3>
+              <p class="way-lede">A defined system, a defined plan.</p>
+              <ul class="way-list"><li>Requirements and a plan agreed up front</li><li>Demos at every milestone</li><li>Automated tests and load testing</li><li>Handover with documentation</li></ul>
+              <p class="way-fit"><b>Fits:</b> An ERP, an LMS, a store or an integration with a clear scope.</p>
+            </div>
+          </article>
+          <article class="way">
+            <span class="way-word" aria-hidden="true">TEAM</span>
+            <div class="way-body">
+              <h3>Dedicated team</h3>
+              <p class="way-lede">Engineers who stay with your product.</p>
+              <ul class="way-list"><li>Developers, testers and a designer as needed</li><li>Working to your roadmap and priorities</li><li>Code reviews and secure architecture</li><li>One team that knows your system</li></ul>
+              <p class="way-fit"><b>Fits:</b> Products that keep growing and need people who know them.</p>
+            </div>
+          </article>
+          <article class="way">
+            <span class="way-word" aria-hidden="true">SUPPORT</span>
+            <div class="way-body">
+              <h3>Maintenance and support</h3>
+              <p class="way-lede">Keep it running as you grow.</p>
+              <ul class="way-list"><li>Monitoring and quick fixes</li><li>Security and dependency updates</li><li>Performance tuning as usage grows</li><li>New features when you need them</li></ul>
+              <p class="way-fit"><b>Fits:</b> Systems already live, built by us or by someone else.</p>
+            </div>
+          </article>
+          <article class="way way-cta">
+            <div class="way-body">
+              <h3>Not sure which fits?</h3>
+              <p class="way-lede">Tell us the problem on a short call and we'll suggest the way to start.</p>
+              <a class="block-cta" href="#contact">Book a call <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
+            </div>
+          </article>
+        </div>
+        <div class="ways-bar" aria-hidden="true"><span data-ways-fill></span></div>
       </div>
     </section>
 
@@ -423,5 +445,7 @@
   <script src="main.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js" defer></script>
   <script src="field.js" defer></script>
+  <script src="viz.js" defer></script>
+  <script src="services.js" defer></script>
 </body>
 </html>

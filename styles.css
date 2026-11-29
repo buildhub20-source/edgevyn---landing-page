@@ -39,7 +39,7 @@
   --max: none;           /* sections run edge to edge with the hero: one left edge at every width */
   --nav-h: 72px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --deep-shadow: 0 30px 60px -28px rgba(11, 21, 48, 0.35), 0 2px 0 rgba(11, 21, 48, 0.06);
+  --deep-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.3), 0 2px 0 rgba(0, 0, 0, 0.05);
 }
 
 *, *::before, *::after { box-sizing: border-box; }

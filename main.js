@@ -90,7 +90,7 @@
         panel.hidden = false;
         if (motion) {
           gsap.fromTo(panel, { height: 0 }, { height: "auto", duration: 0.6, ease: "expo.out", onComplete: () => ScrollTrigger.refresh() });
-          gsap.from(panel.querySelector("img"), { rotateY: -30, x: 40, opacity: 0, duration: 0.9, ease: "expo.out" });
+          gsap.from(panel.querySelector(".acc-stage, .acc-viz") || panel.querySelector("img"), { rotateY: -30, x: 40, opacity: 0, duration: 0.9, ease: "expo.out", clearProps: "transform,opacity" });
         }
       } else if (!panel.hidden) {
         if (motion) gsap.to(panel, { height: 0, duration: 0.35, ease: "power2.inOut", onComplete: () => { panel.hidden = true; panel.style.height = ""; } });
@@ -225,9 +225,8 @@
     const imgs = [...show.querySelectorAll(".show-screens img")];
     const screens = show.querySelector("[data-show-screens]");
     const frame = show.querySelector("[data-show-frame]");
-    const nameEl = show.querySelector("[data-show-name]");
+    const details = [...show.querySelectorAll("[data-detail]")];
     const url = show.querySelector("[data-show-url]");
-    const link = show.querySelector("[data-show-link]");
     const liveBadge = show.querySelector("[data-show-live]");
     const wide = window.matchMedia("(min-width: 820px)");
     const embeds = new Map(); // tab index -> iframe
@@ -268,8 +267,8 @@
       setLive(false); showLoading(false);
       const t = tabs[cur];
       frame.setAttribute("aria-labelledby", t.id);
-      nameEl.textContent = t.querySelector("b").textContent;
-      url.textContent = t.dataset.url; link.href = t.dataset.href;
+      details.forEach((d, k) => { d.hidden = k !== cur; });
+      url.textContent = t.dataset.url;
       if (focus) t.focus();
       // narrow screens scroll the tab row so the active product stays in view
       const row = t.parentElement;
@@ -336,7 +335,7 @@
   });
 
   // ---- Showcase screen starts tilted back and flattens as it scrolls up ----
-  gsap.fromTo("[data-show-frame]", { "--tilt": "24deg", scale: 0.94 }, { "--tilt": "0deg", scale: 1, ease: "none", scrollTrigger: { trigger: ".show-stage", start: "top 95%", end: "top 30%", scrub: 0.6 } });
+  gsap.fromTo("[data-show-frame]", { "--tilt": "10deg", scale: 0.97 }, { "--tilt": "0deg", scale: 1, ease: "none", scrollTrigger: { trigger: ".show-stage", start: "top 95%", end: "top 30%", scrub: 0.6 } });
 
   // ---- Who we are: lights up word by word ----
   const statement = document.querySelector("[data-reveal-words]");
@@ -363,7 +362,6 @@
   };
   rise(".fact", ".facts");
   rise(".step", ".steps");
-  rise(".work-item", ".work-grid", { rotateX: 0, y: 90, clearProps: "transform" });
   rise(".acc-item", ".acc", { y: 30, rotateX: 0, stagger: 0.05 });
   gsap.utils.toArray(".section-top .display, .stack-head .display, .contact-intro .display").forEach((h) => {
     gsap.from(h, { y: 60, skewY: 3, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: h, start: "top 88%", toggleActions: "play none none none" } });
@@ -374,6 +372,40 @@
     gsap.fromTo(el, { "--strike": 0 }, { "--strike": 1, ease: "none", scrollTrigger: { trigger: ".band", start: `top ${78 - i * 8}%`, end: `top ${58 - i * 8}%`, scrub: 0.4 } });
   });
   gsap.from(".band-turn > span", { xPercent: -8, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".band-turn", start: "top 85%", toggleActions: "play none none none" } });
+
+  // ---- Ways to work with us: on wide screens the section pins and the panels slide sideways,
+  //      each turning from a 3D angle to flat as it reaches the centre; the big word drifts behind it ----
+  const ways = document.querySelector(".ways");
+  if (ways) {
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 901px)", () => {
+      ways.classList.add("is-h");
+      const track = ways.querySelector("[data-ways]");
+      const fill = ways.querySelector("[data-ways-fill]");
+      const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+      const slide = gsap.to(track, {
+        x: () => -dist(), ease: "none",
+        scrollTrigger: { trigger: ways, pin: "[data-ways-pin]", start: "top top", end: () => `+=${dist()}`, scrub: 0.8, invalidateOnRefresh: true,
+          onUpdate: (self) => { if (fill) fill.style.transform = `scaleX(${self.progress.toFixed(3)})`; } }
+      });
+      gsap.utils.toArray(".ways .way").forEach((panel) => {
+        gsap.fromTo(panel, { rotateY: -24, scale: 0.9, opacity: 0.55 }, {
+          rotateY: 0, scale: 1, opacity: 1, ease: "none",
+          scrollTrigger: { trigger: panel, containerAnimation: slide, start: "left right", end: "center center", scrub: true }
+        });
+        const word = panel.querySelector(".way-word");
+        if (word) gsap.fromTo(word, { xPercent: 18 }, { xPercent: -14, ease: "none",
+          scrollTrigger: { trigger: panel, containerAnimation: slide, start: "left right", end: "right left", scrub: true } });
+      });
+      return () => { ways.classList.remove("is-h"); gsap.set(track, { clearProps: "transform" }); };
+    });
+    mm.add("(max-width: 900px)", () => {
+      gsap.utils.toArray(".ways .way").forEach((panel) => {
+        gsap.from(panel, { y: 60, rotateX: -12, transformPerspective: 1000, duration: 1, ease: "expo.out", clearProps: "transform",
+          scrollTrigger: { trigger: panel, start: "top 88%", toggleActions: "play none none none" } });
+      });
+    });
+  }
 
   // ---- Process: the line fills as the steps pass ----
   const fill = document.querySelector("[data-steps-fill]");
