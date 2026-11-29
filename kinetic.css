@@ -142,3 +142,7 @@
 @media (prefers-reduced-motion: reduce) {
   .marq-track, .swap > span, .show-prog i, .show-screens img.is-on { animation: none !important; }
 }
+
+/* intro film: its navy ground is baked into the video, so the whole intro layer (film, letterbox, watermark cover)
+   goes through one grey-and-contrast pass, turning the navy to true black while the white wordmark stays white */
+[data-theme="kinetic"] .intro { filter: grayscale(1) contrast(1.3); }
