@@ -1,5 +1,5 @@
 /* =====================================================================
-   KINETIC: the live design. Paper ground, ink type that moves, cobalt
+   KINETIC: the live design. Paper ground, ink type that moves, black
    for highlights, a tabbed product showcase. Scoped to
    [data-theme="kinetic"] so the older palettes in styles.css still preview.
    ===================================================================== */
@@ -7,12 +7,12 @@
   --bg: #F2F1EC; --bg-deep: #E9E7E0; --surface: #FFFFFF; --surface-2: #E2DFD6;
   --line: rgba(14, 14, 16, 0.10); --line-strong: rgba(14, 14, 16, 0.22);
   --text: #0E0E10; --mist: #55555C;
-  --accent: #3A5BFF; --accent-deep: #2440D8; --on-accent: #FFFFFF; --accent-ink: #2440D8;
-  --second: #8EA2FF; --second-soft: #55555C;
+  --accent: #0E0E10; --accent-deep: #2A2A2E; --on-accent: #F2F1EC; --accent-ink: #0E0E10;
+  --second: #C9C8C2; --second-soft: #55555C;
   --navy: #0E0E10; --on-navy: #F2F1EC; --on-navy-soft: rgba(242, 241, 236, 0.7);
-  --band: #0E0E10; --on-band: #F2F1EC; --on-band-soft: rgba(242, 241, 236, 0.72); --band-strike: #3A5BFF;
+  --band: #0E0E10; --on-band: #F2F1EC; --on-band-soft: rgba(242, 241, 236, 0.72); --band-strike: #F2F1EC;
   --nav-bg: rgba(242, 241, 236, 0.82);
-  --accent-wash: rgba(58, 91, 255, 0.06); --accent-wash-2: rgba(58, 91, 255, 0.11);
+  --accent-wash: rgba(14, 14, 16, 0.04); --accent-wash-2: rgba(14, 14, 16, 0.08);
   --rim-mid: rgba(14, 14, 16, 0.08);
   --deep-shadow: 0 30px 60px -30px rgba(14, 14, 16, 0.28), 0 1px 0 rgba(14, 14, 16, 0.04);
   --signal-error: #C62828;
@@ -21,7 +21,7 @@
   --body: "Inter Tight", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   --r: 16px;
-  --field-a: #A8A8B0; --field-b: #3A5BFF; --field-blend: normal;
+  --field-a: #B4B3AD; --field-b: #0E0E10; --field-blend: normal;
 }
 
 /* type: tight, heavy, sentence case; small labels in mono */
@@ -35,9 +35,9 @@
 [data-theme="kinetic"] .nav-menu a { font-size: 13px; color: var(--mist); }
 [data-theme="kinetic"] .display mark { border-radius: 0.12em; }
 
-/* actions: ink pills that turn cobalt */
+/* actions: ink pills that lighten on hover */
 [data-theme="kinetic"] :is(.nav-cta, .block-cta) { font-family: var(--display); text-transform: none; letter-spacing: -0.01em; font-weight: 600; background: var(--text); color: var(--bg); border-radius: 999px; }
-[data-theme="kinetic"] :is(.nav-cta, .block-cta):hover { background: var(--accent); color: #fff; }
+[data-theme="kinetic"] :is(.nav-cta, .block-cta):hover { background: var(--accent-deep); color: var(--bg); }
 [data-theme="kinetic"] .nav-cta { padding: 11px 20px; font-size: 15px; }
 [data-theme="kinetic"] .nav { border-bottom-color: transparent; }
 [data-theme="kinetic"] .nav-toggle { border-radius: 999px; }
@@ -55,7 +55,7 @@
 @keyframes marq { to { transform: translateX(-50%); } }
 .hero-mid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px 56px; align-items: end; padding: clamp(18px, 3.2vh, 40px) var(--gutter) 0; }
 .hero-swap { font-family: var(--display); font-weight: 700; letter-spacing: -0.04em; line-height: 1.02; font-size: clamp(32px, min(4.4vw, 6.6vh), 72px); }
-.swap { display: inline-grid; vertical-align: -0.24em; overflow: hidden; height: 1.12em; color: var(--accent-ink); }
+.swap { display: inline-grid; vertical-align: baseline; overflow: clip; overflow-clip-margin: 0.08em; height: 1.12em; color: var(--accent-ink); }
 .swap > span { grid-area: 1 / 1; display: block; line-height: 1.12em; white-space: nowrap; opacity: 0; transform: translateY(100%); animation: swap 10s cubic-bezier(0.7, 0, 0.2, 1) infinite; }
 .swap > span:first-child { opacity: 1; transform: none; }
 .swap > span:nth-child(2) { animation-delay: 2s; } .swap > span:nth-child(3) { animation-delay: 4s; }
@@ -80,15 +80,25 @@
 .show.is-paused .show-tab[aria-selected="true"] .show-prog i { animation-play-state: paused; }
 @keyframes prog { to { transform: scaleX(1); } }
 .show-stage { margin-top: 18px; perspective: 1600px; perspective-origin: 50% 0; }
-.show-frame { --tilt: 0deg; border-radius: 20px; overflow: hidden; background: var(--text); padding: 0 8px 8px; transform: rotateX(var(--tilt)); transform-origin: 50% 0; box-shadow: 0 60px 120px -50px rgba(14, 14, 16, 0.45); }
-.show-top { display: flex; align-items: center; gap: 7px; height: 42px; padding: 0 8px; color: var(--bg); }
-.show-top > i { width: 10px; height: 10px; border-radius: 50%; background: rgba(242, 241, 236, 0.22); }
-.show-url { margin-left: 10px; font-family: var(--mono); font-size: 12px; color: rgba(242, 241, 236, 0.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.show-open { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; flex: none; font-size: 13px; font-weight: 600; color: var(--bg); text-decoration: none; padding: 6px 12px; border-radius: 999px; background: rgba(242, 241, 236, 0.12); transition: background-color 0.2s; }
-.show-open:hover { background: var(--accent); color: #fff; }
-.show-screens { position: relative; aspect-ratio: 1200 / 600; border-radius: 12px; overflow: hidden; background: var(--surface-2); }
-.show-screens img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; opacity: 0; transform: scale(1.04); transition: opacity 0.7s var(--ease), transform 1.2s var(--ease); }
-.show-screens img.is-on { opacity: 1; transform: none; }
+.show-frame { --tilt: 0deg; border-radius: 26px; background: var(--surface); border: 1px solid var(--line); padding: 10px; transform: rotateX(var(--tilt)); transform-origin: 50% 0; box-shadow: 0 60px 120px -60px rgba(14, 14, 16, 0.35); }
+.show-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 10px 14px 12px; }
+.show-id { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; min-width: 0; }
+.show-id b { font-size: clamp(20px, 2vw, 28px); font-weight: 700; letter-spacing: -0.035em; }
+.show-url { font-family: var(--mono); font-size: 12px; color: var(--mist); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.show-live { display: inline-flex; align-items: center; gap: 7px; align-self: center; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #0B6B3A; background: #E1F3E8; padding: 5px 10px; border-radius: 999px; }
+.show-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #12A150; }
+[data-theme="kinetic"] .show-live[hidden] { display: none; }
+.show-open { display: inline-flex; align-items: center; gap: 8px; flex: none; font-size: 14px; font-weight: 600; color: var(--bg); background: var(--text); text-decoration: none; padding: 10px 16px; border-radius: 999px; transition: background-color 0.2s; }
+.show-open:hover { background: var(--accent-deep); }
+.show-screens { position: relative; aspect-ratio: 1200 / 620; border-radius: 18px; overflow: hidden; background: var(--surface-2); isolation: isolate; }
+.show-screens img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; opacity: 0; transform: scale(1.06); transition: opacity 0.7s var(--ease), transform 1.2s var(--ease); }
+.show-screens img.is-on { opacity: 1; transform: none; animation: pan 14s ease-in-out infinite alternate; }
+@keyframes pan { from { object-position: 50% 0; } to { object-position: 50% 100%; } }
+/* the live site: rendered at desktop width and scaled to fit, fades in over its screenshot once loaded */
+.show-embed { position: absolute; left: 0; top: 0; width: 1440px; border: 0; transform-origin: 0 0; opacity: 0; visibility: hidden; transition: opacity 0.8s var(--ease), visibility 0s linear 0.8s; background: #fff; z-index: 2; }
+.show-embed.is-on { opacity: 1; visibility: visible; transition: opacity 0.8s var(--ease); }
+.show-loading { position: absolute; left: 14px; bottom: 14px; z-index: 3; font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--bg); background: rgba(14, 14, 16, 0.78); padding: 7px 12px; border-radius: 999px; }
+.show.is-live .show-tab[aria-selected="true"] .show-prog i { animation-play-state: paused; }
 
 /* ---------- Sections in the kinetic world ---------- */
 [data-theme="kinetic"] :is(.fact, .step, .work-item, .work-card) { border-radius: var(--r); }
@@ -130,5 +140,5 @@
   .show-screens { aspect-ratio: 1200 / 760; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .marq-track, .swap > span, .show-prog i { animation: none !important; }
+  .marq-track, .swap > span, .show-prog i, .show-screens img.is-on { animation: none !important; }
 }

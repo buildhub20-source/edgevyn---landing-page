@@ -217,25 +217,65 @@
     }
   }
 
-  // ---- Product showcase: tabs auto-advance with a progress bar; click, arrow keys or hover take over ----
+  // ---- Product showcase: tabs auto-advance with a progress bar; click, arrow keys or hover take over.
+  // Products whose sites allow framing load live behind their screenshot and fade in once ready (wide screens only).
   const show = document.querySelector("[data-show]");
   if (show) {
     const tabs = [...show.querySelectorAll(".show-tab")];
     const imgs = [...show.querySelectorAll(".show-screens img")];
+    const screens = show.querySelector("[data-show-screens]");
     const frame = show.querySelector("[data-show-frame]");
+    const nameEl = show.querySelector("[data-show-name]");
     const url = show.querySelector("[data-show-url]");
     const link = show.querySelector("[data-show-link]");
-    let cur = 0;
+    const liveBadge = show.querySelector("[data-show-live]");
+    const wide = window.matchMedia("(min-width: 820px)");
+    const embeds = new Map(); // tab index -> iframe
+    let cur = 0, inView = false, loadingTag = null;
+
+    const fit = (ifr) => {
+      const w = screens.clientWidth, h = screens.clientHeight, k = w / 1440;
+      ifr.style.transform = `scale(${k})`;
+      ifr.style.height = `${Math.ceil(h / k)}px`;
+    };
+    const setLive = (on) => { liveBadge.hidden = !on; show.classList.toggle("is-live", on); };
+    const showLoading = (on) => {
+      if (on && !loadingTag) { loadingTag = document.createElement("span"); loadingTag.className = "show-loading"; loadingTag.textContent = "Loading live demo…"; screens.appendChild(loadingTag); }
+      if (!on && loadingTag) { loadingTag.remove(); loadingTag = null; }
+    };
+    const goLive = (i) => {
+      const t = tabs[i];
+      if (!("embed" in t.dataset) || !wide.matches || !inView || reduce) return;
+      let ifr = embeds.get(i);
+      if (!ifr) {
+        ifr = document.createElement("iframe");
+        ifr.className = "show-embed";
+        ifr.title = `${t.querySelector("b").textContent}, live demo`;
+        ifr.src = t.dataset.href;
+        ifr.referrerPolicy = "no-referrer";
+        ifr.addEventListener("load", () => { ifr.dataset.ready = "1"; if (cur === i) { ifr.classList.add("is-on"); setLive(true); showLoading(false); } }, { once: true });
+        embeds.set(i, ifr);
+        screens.appendChild(ifr);
+      }
+      fit(ifr);
+      if (ifr.dataset.ready) { ifr.classList.add("is-on"); setLive(true); } else showLoading(true);
+    };
     const select = (i, focus) => {
       cur = (i + tabs.length) % tabs.length;
       tabs.forEach((t, k) => { const on = k === cur; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
       imgs.forEach((im, k) => im.classList.toggle("is-on", k === cur));
+      embeds.forEach((ifr) => ifr.classList.remove("is-on"));
+      setLive(false); showLoading(false);
       const t = tabs[cur];
       frame.setAttribute("aria-labelledby", t.id);
+      nameEl.textContent = t.querySelector("b").textContent;
       url.textContent = t.dataset.url; link.href = t.dataset.href;
       if (focus) t.focus();
-      // restart the progress bar on the newly active tab
+      // narrow screens scroll the tab row so the active product stays in view
+      const row = t.parentElement;
+      if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: t.offsetLeft - row.offsetLeft - 16, behavior: reduce ? "auto" : "smooth" });
       const bar = t.querySelector(".show-prog i"); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
+      goLive(cur);
     };
     tabs.forEach((t, k) => {
       t.addEventListener("click", () => select(k));
@@ -248,6 +288,8 @@
     show.addEventListener("pointerleave", () => show.classList.remove("is-paused"));
     show.addEventListener("focusin", () => show.classList.add("is-paused"));
     show.addEventListener("focusout", () => show.classList.remove("is-paused"));
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) goLive(cur); }, { threshold: 0.35 }).observe(screens);
+    window.addEventListener("resize", () => embeds.forEach(fit));
   }
 
   if (!motion) return;
