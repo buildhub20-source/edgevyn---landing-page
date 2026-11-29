@@ -1,16 +1,20 @@
 <!doctype html>
-<html lang="en" data-theme="crimson">
+<html lang="en" data-theme="kinetic">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Edgevyn: software that runs your business</title>
   <meta name="description" content="Edgevyn is a software company. We build web apps, ERP, CRM and LMS platforms, online stores, AI solutions and mobile apps, from early-stage MVPs to enterprise-grade systems.">
-  <meta name="theme-color" content="#0F172A">
+  <meta name="theme-color" content="#F2F1EC">
   <link rel="icon" href="assets/brand/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="kinetic.css">
   <script>
     /* Intro plays once per browser session; skipped for reduced motion or ?intro=0 */
     (function () {
@@ -21,8 +25,8 @@
                !/[?&]intro=0/.test(location.search);
       } catch (e) {}
       if (show) d.classList.add("intro-on");
-      /* Navy & Crimson is the live theme; ?theme=mint | onyx | emerald | aurora | rosegold | light previews the others */
-      var t = /[?&]theme=([a-z]+)/.exec(location.search); d.setAttribute("data-theme", t ? t[1] : "crimson");
+      /* Kinetic is the live design; ?theme=linen | walnut | crimson | mint | onyx | emerald | aurora | rosegold | light previews the others */
+      var t = /[?&]theme=([a-z]+)/.exec(location.search); d.setAttribute("data-theme", t ? t[1] : "kinetic");
     })();
   </script></head>
 <body>
@@ -53,43 +57,40 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title" class="hero-title">
-          <span class="line"><span>We build</span></span>
-          <span class="line"><span>software</span></span>
-          <span class="line"><span><mark>that runs</mark></span></span>
-          <span class="line"><span><mark>your</mark> business.</span></span>
-        </h1>
-        <p class="hero-lede">Web apps, ERP and LMS platforms, online stores, AI tools and mobile apps, engineered for scale and security. From a first MVP to a large enterprise system.</p>
-        <div class="hero-action">
-          <a class="block-cta" href="#contact"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg> Book a call</a>
-          <p class="hero-note">First step: a short call about the problem you want solved.</p>
-        </div>
-      </div>
-      <div class="hero-stage" data-hero-stage>
-        <div class="stack3d" data-stack3d>
-          <a class="win3d win-a" href="https://gradusmind.com" target="_blank" rel="noopener" data-depth="70">
-            <span class="win3d-bar"><i></i><i></i><i></i><span>gradusmind.com</span></span>
-            <img class="screen" src="assets/shots/lms.jpg" width="1200" height="692" alt="Gradus Mind LMS, our learning platform, live at gradusmind.com.">
-          </a>
-          <a class="win3d win-b" href="https://cafestudiogm.netlify.app" target="_blank" rel="noopener" data-depth="140">
-            <span class="win3d-bar"><i></i><i></i><i></i><span>cafestudiogm.netlify.app</span></span>
-            <img class="screen" src="assets/shots/cafe.jpg" width="1200" height="692" alt="Cafe Studio, our cafe planning app, with a live floor plan.">
-          </a>
-          <a class="win3d win-c" href="https://vastra-boutique-demo-a4f40325.netlify.app" target="_blank" rel="noopener" data-depth="210">
-            <span class="win3d-bar"><i></i><i></i><i></i><span>vastra-boutique-demo-a4f40325.netlify.app</span></span>
-            <img class="screen" src="assets/shots/vastra.jpg" width="1200" height="692" alt="Vastra Boutique, a phone-first online store we built.">
-          </a>
-        </div>
-        <a class="media-card" href="#work">
-          <span class="media-card-title">Five products, running today</span>
-          <span class="media-card-text">An LMS, a school ERP, a cafe planner and two online stores, built and run by us.</span>
-          <svg class="media-card-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
-        </a>
-      </div>
+    <!-- Hero: kinetic type, word swap, product showcase -->
+    <section class="hero hero-k" id="top" aria-labelledby="hero-title">
       <canvas class="hero-field" data-hero-field aria-hidden="true"></canvas>
+      <h1 id="hero-title" class="sr-only">We build software that runs your business.</h1>
+      <div class="marq" data-marq aria-hidden="true"><div class="marq-track"><span>We build</span><span class="o">software</span><span>We build</span><span class="o">software</span><span>We build</span><span class="o">software</span><span>We build</span><span class="o">software</span></div></div>
+      <div class="marq marq-rev" data-marq data-dir="-1" aria-hidden="true"><div class="marq-track"><span class="o">that runs</span><span>business</span><span class="o">that runs</span><span>business</span><span class="o">that runs</span><span>business</span><span class="o">that runs</span><span>business</span></div></div>
+      <div class="hero-mid">
+        <p class="hero-swap" aria-label="We build your ERP, LMS, online store, mobile app and AI tools.">We build your <span class="swap" aria-hidden="true"><span>ERP.</span><span>LMS.</span><span>online store.</span><span>mobile app.</span><span>AI tools.</span></span></p>
+        <div class="hero-side">
+          <p class="hero-lede">Web apps, ERP and LMS platforms, online stores, AI tools and mobile apps, engineered for scale and security. From a first MVP to a large enterprise system.</p>
+          <a class="block-cta" href="#contact">Book a call <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
+        </div>
+      </div>
+      <div class="show" data-show>
+        <div class="show-tabs" role="tablist" aria-label="Five products we built and run">
+          <button class="show-tab" type="button" role="tab" id="st0" aria-controls="sp" aria-selected="true" tabindex="0" data-i="0" data-url="gradusmind.com" data-href="https://gradusmind.com"><span class="show-num">01</span><b>Gradus Mind LMS</b><small>Education</small><span class="show-prog" aria-hidden="true"><i></i></span></button>
+          <button class="show-tab" type="button" role="tab" id="st1" aria-controls="sp" aria-selected="false" tabindex="-1" data-i="1" data-url="schoolerpmanagement.netlify.app" data-href="https://schoolerpmanagement.netlify.app/login"><span class="show-num">02</span><b>School ERP</b><small>Schools</small><span class="show-prog" aria-hidden="true"><i></i></span></button>
+          <button class="show-tab" type="button" role="tab" id="st2" aria-controls="sp" aria-selected="false" tabindex="-1" data-i="2" data-url="cafestudiogm.netlify.app" data-href="https://cafestudiogm.netlify.app"><span class="show-num">03</span><b>Cafe Studio</b><small>Hospitality</small><span class="show-prog" aria-hidden="true"><i></i></span></button>
+          <button class="show-tab" type="button" role="tab" id="st3" aria-controls="sp" aria-selected="false" tabindex="-1" data-i="3" data-url="vastra-boutique-demo-a4f40325.netlify.app" data-href="https://vastra-boutique-demo-a4f40325.netlify.app"><span class="show-num">04</span><b>Vastra Boutique</b><small>Retail</small><span class="show-prog" aria-hidden="true"><i></i></span></button>
+          <button class="show-tab" type="button" role="tab" id="st4" aria-controls="sp" aria-selected="false" tabindex="-1" data-i="4" data-url="the-patisserie-karur-erode.netlify.app" data-href="https://the-patisserie-karur-erode.netlify.app"><span class="show-num">05</span><b>The Patisserie</b><small>Bakeries</small><span class="show-prog" aria-hidden="true"><i></i></span></button>
+        </div>
+        <div class="show-stage">
+          <div class="show-frame" id="sp" role="tabpanel" aria-labelledby="st0" data-show-frame>
+            <div class="show-top"><i></i><i></i><i></i><span class="show-url" data-show-url>gradusmind.com</span><a class="show-open" data-show-link href="https://gradusmind.com" target="_blank" rel="noopener">Open live <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a></div>
+            <div class="show-screens">
+              <img class="is-on" src="assets/shots/lms.jpg" width="1200" height="692" alt="Gradus Mind LMS, our learning platform for colleges and corporate academies.">
+              <img class="" src="assets/shots/erp-app.jpg" width="1200" height="692" alt="School ERP dashboard with vendors, stock value, reorder alerts and the purchase pipeline." loading="lazy">
+              <img class="" src="assets/shots/cafe.jpg" width="1200" height="692" alt="Cafe Studio, a cafe floor planner with live seat and cost numbers." loading="lazy">
+              <img class="" src="assets/shots/vastra.jpg" width="1200" height="692" alt="Vastra Boutique, a phone-first online store for boutiques and saree shops." loading="lazy">
+              <img class="" src="assets/shots/patisserie.jpg" width="1200" height="692" alt="The Patisserie, an online cake shop with two kitchens on one site." loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- About -->

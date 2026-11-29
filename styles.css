@@ -248,7 +248,7 @@ img.screen { border: 6px solid var(--surface-2); border-top-width: 20px; backgro
   position: relative; z-index: 2; width: min(88%, 520px);
   display: flex; flex-direction: column; gap: 10px;
   padding: 24px 26px 22px; margin: 0 0 12px 12px;
-  background: var(--surface); border-top: 3px solid var(--accent);
+  background: var(--surface);
   box-shadow: var(--deep-shadow);
   transform: translateZ(40px);
 }
@@ -624,3 +624,60 @@ img.screen { border: 6px solid var(--surface-2); border-top-width: 20px; backgro
 [data-theme="crimson"] .contact-mail a,
 [data-theme="crimson"] .work-link,
 [data-theme="crimson"] .form-status.is-ok { color: var(--accent-ink); }
+/* E. Walnut & Amber: espresso ground, roasted-walnut cards, warm amber actions with dark text */
+[data-theme="walnut"] {
+  --bg: #171412; --bg-deep: #1C1815; --surface: #241F1C; --surface-2: #2E2723;
+  --line: rgba(250, 250, 249, 0.08); --line-strong: rgba(250, 250, 249, 0.18);
+  --text: #FAFAF9; --mist: #A8A29E;
+  --accent: #F59E0B; --accent-deep: #D97706; --on-accent: #171412;
+  --accent-ink: #F59E0B;
+  --second: #E7E5E4; --second-soft: #D6D3D1;
+  --navy: #110F0D; --on-navy: #FAFAF9; --on-navy-soft: rgba(250, 250, 249, 0.7);
+  --band: #F59E0B; --on-band: #171412; --on-band-soft: #171412; --band-strike: #78350F;
+  --nav-bg: rgba(23, 20, 18, 0.85);
+  --accent-wash: rgba(245, 158, 11, 0.08); --accent-wash-2: rgba(245, 158, 11, 0.12);
+  --rim-mid: rgba(250, 250, 249, 0.06);
+  --field-a: #78716C; --field-b: #F59E0B; --field-blend: add;
+  --deep-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.75), 0 2px 0 rgba(0, 0, 0, 0.35);
+  --signal-error: #FCA5A5;
+  --logo-on-ground: url("assets/brand/edgevyn-logo.png");
+}
+/* walnut-surface hover: cards lift onto the hover surface */
+[data-theme="walnut"] .fact:hover,
+[data-theme="walnut"] .step:hover,
+[data-theme="walnut"] .work-item:hover { --surface: #2E2723; }
+/* F. Quiet Luxury: warm alabaster ground, soft-sand cards, espresso-ink actions, bronze accents */
+[data-theme="linen"] {
+  --bg: #FAF8F5; --bg-deep: #F4F0EA; --surface: #F0ECE4; --surface-2: #E8E2D8;
+  --line: rgba(24, 24, 27, 0.08); --line-strong: rgba(24, 24, 27, 0.16);
+  --text: #1C1917; --mist: #6B625A;
+  --accent: #2B2622; --accent-deep: #4A4038; --on-accent: #FAF8F5;
+  --accent-ink: #7A5C3A;
+  --second: #7A5C3A; --second-soft: #B89C7A;
+  --navy: #1C1917; --on-navy: #FAF8F5; --on-navy-soft: rgba(250, 248, 245, 0.72);
+  --band: #2B2622; --on-band: #FAF8F5; --on-band-soft: #FAF8F5; --band-strike: #B89C7A;
+  --nav-bg: rgba(250, 248, 245, 0.88);
+  --accent-wash: rgba(122, 92, 58, 0.06); --accent-wash-2: rgba(122, 92, 58, 0.10);
+  --rim-mid: rgba(24, 24, 27, 0.06);
+  --field-a: #C9BBA8; --field-b: #7A5C3A; --field-blend: normal;
+  --deep-shadow: 0 30px 60px -28px rgba(43, 38, 34, 0.25), 0 2px 0 rgba(43, 38, 34, 0.05);
+  --signal-error: #B3261E;
+  --logo-on-ground: url("assets/brand/edgevyn-logo-dark.png");
+}
+[data-theme="linen"] .statement .w.is-edge,
+[data-theme="linen"] .acc-head:hover,
+[data-theme="linen"] .acc-item.is-open .acc-name,
+[data-theme="linen"] .tags li:hover,
+[data-theme="linen"] .ring span:nth-child(3n + 1),
+[data-theme="linen"] .stack-list dt,
+[data-theme="linen"] .contact-mail a,
+[data-theme="linen"] .work-link,
+[data-theme="linen"] .form-status.is-ok { color: var(--accent-ink); }
+[data-theme="linen"] .fact:hover,
+[data-theme="linen"] .step:hover,
+[data-theme="linen"] .work-item:hover { --surface: #E8E2D8; }
+/* linen: keep soft labels readable on sand, bronze headings readable on the dark footer and intro */
+[data-theme="linen"] .step-out,
+[data-theme="linen"] .ring span:nth-child(3n + 2) { color: var(--mist); }
+[data-theme="linen"] .foot-col .foot-head { color: var(--second-soft); }
+[data-theme="linen"] .intro-skip:hover { border-color: var(--second-soft); color: var(--second-soft); }

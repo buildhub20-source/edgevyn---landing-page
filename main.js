@@ -217,6 +217,39 @@
     }
   }
 
+  // ---- Product showcase: tabs auto-advance with a progress bar; click, arrow keys or hover take over ----
+  const show = document.querySelector("[data-show]");
+  if (show) {
+    const tabs = [...show.querySelectorAll(".show-tab")];
+    const imgs = [...show.querySelectorAll(".show-screens img")];
+    const frame = show.querySelector("[data-show-frame]");
+    const url = show.querySelector("[data-show-url]");
+    const link = show.querySelector("[data-show-link]");
+    let cur = 0;
+    const select = (i, focus) => {
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, k) => { const on = k === cur; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+      imgs.forEach((im, k) => im.classList.toggle("is-on", k === cur));
+      const t = tabs[cur];
+      frame.setAttribute("aria-labelledby", t.id);
+      url.textContent = t.dataset.url; link.href = t.dataset.href;
+      if (focus) t.focus();
+      // restart the progress bar on the newly active tab
+      const bar = t.querySelector(".show-prog i"); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
+    };
+    tabs.forEach((t, k) => {
+      t.addEventListener("click", () => select(k));
+      t.querySelector(".show-prog i").addEventListener("animationend", () => { if (k === cur) select(cur + 1); });
+      t.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); select(cur + (e.key === "ArrowRight" ? 1 : -1), true); }
+      });
+    });
+    show.addEventListener("pointerenter", () => show.classList.add("is-paused"));
+    show.addEventListener("pointerleave", () => show.classList.remove("is-paused"));
+    show.addEventListener("focusin", () => show.classList.add("is-paused"));
+    show.addEventListener("focusout", () => show.classList.remove("is-paused"));
+  }
+
   if (!motion) return;
   gsap.registerPlugin(ScrollTrigger);
 
@@ -238,20 +271,30 @@
     });
   }
 
-  // ---- Hero entrance: lines rise, bars wipe, windows fly in from depth (after the intro lifts) ----
+  // ---- Kinetic hero entrance: the type rows slide in from opposite sides, the product rail rises in depth ----
   introDone.then(() => {
-    gsap.from(".hero-title .line > span", { yPercent: 105, duration: 1.1, ease: "expo.out", stagger: 0.08 });
-    gsap.fromTo(".hero-title mark", { backgroundSize: "0% 0.84em", color: themeVar("--text") }, { backgroundSize: "100% 0.84em", color: themeVar("--on-accent"), duration: 0.8, ease: "expo.out", delay: 0.55, stagger: 0.14 });
-    gsap.from(".hero-lede", { y: 18, opacity: 0, duration: 0.9, ease: "expo.out", delay: 0.3 });
-    gsap.from(".win3d", { z: -700, opacity: 0, rotateY: 25, duration: 1.5, ease: "expo.out", delay: 0.2, stagger: 0.14, clearProps: "transform,opacity" });
-    gsap.from(".media-card", { y: 60, opacity: 0, duration: 1, ease: "expo.out", delay: 0.8, clearProps: "transform,opacity" });
+    gsap.from(".marq", { xPercent: (i) => (i ? 30 : -30), opacity: 0, duration: 1.4, ease: "expo.out", stagger: 0.1, clearProps: "transform,opacity" });
+    gsap.from(".hero-mid > *", { y: 30, opacity: 0, duration: 1, ease: "expo.out", delay: 0.35, stagger: 0.1, clearProps: "transform,opacity" });
+    gsap.from(".show-tab", { y: 30, opacity: 0, duration: 1, ease: "expo.out", delay: 0.5, stagger: 0.06, clearProps: "transform,opacity" });
   });
 
-  // ---- Hero recedes in depth as you scroll away ----
-  gsap.fromTo("[data-stack3d]", { "--recede": 0 }, {
-    "--recede": 1, ease: "none",
-    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.6 }
+  // ---- Scroll speeds the moving type up and leans it in the direction of travel ----
+  // (the tracks run on CSS animations; the lean goes on their rows so the two transforms don't fight)
+  const marqAnims = [...document.querySelectorAll(".marq-track")].flatMap((el) => el.getAnimations());
+  let boost = 0, lean = 0;
+  ScrollTrigger.create({
+    trigger: ".hero", start: "top top", end: "bottom top",
+    onUpdate: (self) => { const v = self.getVelocity(); boost = Math.min(Math.abs(v) / 400, 6); lean = gsap.utils.clamp(-8, 8, v / -300); }
   });
+  gsap.ticker.add(() => {
+    if (boost < 0.01 && Math.abs(lean) < 0.01) return;
+    boost *= 0.92; lean *= 0.88;
+    marqAnims.forEach((a) => { a.playbackRate = 1 + boost; });
+    gsap.set(".marq", { skewX: lean });
+  });
+
+  // ---- Showcase screen starts tilted back and flattens as it scrolls up ----
+  gsap.fromTo("[data-show-frame]", { "--tilt": "24deg", scale: 0.94 }, { "--tilt": "0deg", scale: 1, ease: "none", scrollTrigger: { trigger: ".show-stage", start: "top 95%", end: "top 30%", scrub: 0.6 } });
 
   // ---- Who we are: lights up word by word ----
   const statement = document.querySelector("[data-reveal-words]");
