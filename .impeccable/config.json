@@ -20,6 +20,41 @@
         ],
         "createdAt": "2026-11-29T12:47:02.921Z",
         "reason": "Claude: the showcase crossfades five screenshots; the four inactive ones sit at opacity 0 until their tab is selected, then fade to full opacity"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inter tight",
+        "createdAt": "2026-12-03T10:20:12.725Z",
+        "reason": "user chose the Kinetic design (Inter Tight display/body, JetBrains Mono labels); DESIGN.md still documents an older palette"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "jetbrains mono",
+        "createdAt": "2026-12-03T10:20:12.885Z",
+        "reason": "user chose the Kinetic design (Inter Tight display/body, JetBrains Mono labels); DESIGN.md still documents an older palette"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "about/**",
+          "index.html",
+          "products/**",
+          "services/**"
+        ],
+        "createdAt": "2026-12-03T10:20:13.033Z",
+        "reason": "user confirmed the Kinetic paper ground #F2F1EC after reviewing alternatives"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "about/**",
+          "products/**",
+          "services/**"
+        ],
+        "createdAt": "2026-12-03T10:20:13.195Z",
+        "reason": "inner pages have no marquee element; the rule matches the shared kinetic.css animation used only by the homepage hero"
       }
     ]
   }
