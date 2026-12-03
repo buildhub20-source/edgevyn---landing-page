@@ -29,7 +29,7 @@
 [data-theme="kinetic"] :is(.display, .acc-name, .work-card h3, .step h3, .band-text, .fact dt, .statement) { text-transform: none; font-weight: 800; letter-spacing: -0.045em; }
 [data-theme="kinetic"] .display { font-size: clamp(44px, 7.4vw, 124px); line-height: 0.9; }
 [data-theme="kinetic"] .display-xl { font-size: clamp(60px, 10vw, 168px); }
-[data-theme="kinetic"] .statement { font-weight: 600; letter-spacing: -0.03em; line-height: 1.25; font-size: clamp(28px, 3.4vw, 52px); max-width: 30ch; }
+[data-theme="kinetic"] .statement { font-weight: 600; letter-spacing: -0.03em; line-height: 1.35; font-size: clamp(28px, 3.4vw, 52px); max-width: 30ch; }
 [data-theme="kinetic"] .statement .w.is-edge { color: var(--accent-ink); }
 [data-theme="kinetic"] :is(.nav-menu a, .hero-note, .tags li, .field > span, .needs legend, .step-out, .work-index, .foot-col .foot-head, .stack-list dt, .intro-skip) { font-family: var(--mono); font-weight: 400; letter-spacing: 0.04em; }
 [data-theme="kinetic"] .nav-menu a { font-size: 13px; color: var(--mist); }
@@ -207,3 +207,5 @@
 .show-more { font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; border-bottom: 2px solid var(--text); padding-bottom: 1px; }
 /* "Edgevyn builds your" + the changing word: the word always sits on its own line, so the heading never jumps between one and two lines */
 .hero-swap .swap { display: grid; justify-items: start; vertical-align: baseline; }
+
+.foot-city { display: block; margin-top: 10px; color: var(--on-navy-soft); }

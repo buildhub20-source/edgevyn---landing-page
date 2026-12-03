@@ -55,6 +55,15 @@
         ],
         "createdAt": "2026-12-03T10:20:13.195Z",
         "reason": "inner pages have no marquee element; the rule matches the shared kinetic.css animation used only by the homepage hero"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-03T10:38:26.116Z",
+        "reason": "user chose the Kinetic design with its moving hero headlines"
       }
     ]
   }

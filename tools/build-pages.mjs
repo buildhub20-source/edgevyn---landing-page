@@ -3,14 +3,15 @@
 // Output: services/<slug>/index.html, products/<slug>/index.html, about/index.html, sitemap.xml
 import fs from "node:fs";
 import path from "node:path";
-import { SITE, EMAIL, PROCESS, SERVICES, PRODUCTS, ABOUT } from "./pages-data.mjs";
+import { SITE, EMAIL, PHONE, CITY, PROCESS, SERVICES, PRODUCTS, ABOUT } from "./pages-data.mjs";
 
 const TODAY = new Date().toISOString().slice(0, 10);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const chev = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>';
 const svc = (slug) => SERVICES.find((s) => s.slug === slug);
 const prod = (slug) => PRODUCTS.find((p) => p.slug === slug);
-const ORG = { "@type": "Organization", "@id": `${SITE}/#org`, name: "Edgevyn", url: `${SITE}/`, logo: `${SITE}/assets/brand/edgevyn-logo-dark.png`, email: EMAIL };
+const ORG = { "@type": "Organization", "@id": `${SITE}/#org`, name: "Edgevyn", url: `${SITE}/`, logo: `${SITE}/assets/brand/edgevyn-logo-dark.png`, email: EMAIL, telephone: PHONE.replace(/ /g, ""),
+  address: { "@type": "PostalAddress", addressLocality: CITY, addressRegion: "Tamil Nadu", addressCountry: "IN" } };
 
 function head({ title, desc, url, image, imageAlt, ld }) {
   return `<!doctype html>
@@ -68,7 +69,7 @@ const footer = () => `
   <footer class="foot">
     <div class="wrap foot-grid">
       <a class="foot-logo" href="/" aria-label="Edgevyn, home"><img src="/assets/brand/edgevyn-logo.png" width="656" height="142" alt="Edgevyn"></a>
-      <p class="foot-line">Scalable, secure software for any business, from MVP to enterprise.<a class="foot-mail" href="mailto:${EMAIL}">${EMAIL}</a></p>
+      <p class="foot-line">Scalable, secure software for any business, from MVP to enterprise.<a class="foot-mail" href="mailto:${EMAIL}">${EMAIL}</a><a class="foot-mail" href="tel:${PHONE.replace(/ /g, "")}">${PHONE}</a><span class="foot-city">${CITY}, Tamil Nadu, India</span></p>
       <nav class="foot-col" aria-label="Services">
         <p class="foot-head">Services</p>
         ${SERVICES.map((s) => `<a href="/services/${s.slug}/">${esc(s.short)}</a>`).join("\n        ")}
@@ -103,7 +104,7 @@ const ctaBlock = (line) => `
       <div class="wrap p-cta-in">
         <h2 id="cta-title">${esc(line)}</h2>
         <p>A short call about the problem you want solved. We'll suggest the right way to start.</p>
-        <div class="p-actions"><a class="block-cta" href="/#contact">Book a call ${chev}</a><a class="p-mail" href="mailto:${EMAIL}">${EMAIL}</a></div>
+        <div class="p-actions"><a class="block-cta" href="/#contact">Book a call ${chev}</a><a class="p-mail" href="mailto:${EMAIL}">${EMAIL}</a><a class="p-mail" href="tel:${PHONE.replace(/ /g, "")}">${PHONE}</a></div>
       </div>
     </section>`;
 
@@ -251,6 +252,7 @@ function aboutPage() {
     <section class="p-sec" aria-labelledby="why-title">
       <div class="wrap">
         <h2 id="why-title" class="p-h2">What sets us apart</h2>
+        <p class="p-lede" style="margin:0 0 28px">Based in ${CITY}, Tamil Nadu, we build software for businesses across India. Call us on <a href="tel:${PHONE.replace(/ /g, "")}">${PHONE}</a> or write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
         <ul class="p-grid p-grid-3">${ABOUT.facts.map(([h, p]) => `<li class="rv"><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join("")}</ul>
       </div>
     </section>

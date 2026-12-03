@@ -4,6 +4,8 @@
 
 export const SITE = "https://edgevyn.com";
 export const EMAIL = "buildhub20@gmail.com";
+export const PHONE = "+91 93603 79929";
+export const CITY = "Coimbatore";
 
 export const PROCESS = [
   ["Understand", "We learn how the work runs today, on paper, in spreadsheets or in chat groups, before we write any code."],
