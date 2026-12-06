@@ -3,15 +3,18 @@
 // Output: services/<slug>/index.html, products/<slug>/index.html, about/index.html, sitemap.xml
 import fs from "node:fs";
 import path from "node:path";
-import { SITE, EMAIL, PHONE, CITY, PROCESS, SERVICES, PRODUCTS, ABOUT } from "./pages-data.mjs";
+import { SITE, EMAIL, PHONE, WHATSAPP, CITY, PROCESS, SERVICES, PRODUCTS, ABOUT, LEGAL } from "./pages-data.mjs";
 
 const TODAY = new Date().toISOString().slice(0, 10);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const chev = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>';
 const svc = (slug) => SERVICES.find((s) => s.slug === slug);
 const prod = (slug) => PRODUCTS.find((p) => p.slug === slug);
-const ORG = { "@type": "Organization", "@id": `${SITE}/#org`, name: "Edgevyn", url: `${SITE}/`, logo: `${SITE}/assets/brand/edgevyn-logo-dark.png`, email: EMAIL, telephone: PHONE.replace(/ /g, ""),
-  address: { "@type": "PostalAddress", addressLocality: CITY, addressRegion: "Tamil Nadu", addressCountry: "IN" } };
+const tel = PHONE.replace(/ /g, "");
+const wa = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+const ORG = { "@type": "Organization", "@id": `${SITE}/#org`, name: "Edgevyn", url: `${SITE}/`, logo: `${SITE}/assets/brand/edgevyn-logo-dark.png`, email: EMAIL, telephone: tel,
+  address: { "@type": "PostalAddress", addressLocality: CITY, addressRegion: "Tamil Nadu", addressCountry: "IN" },
+  contactPoint: [{ "@type": "ContactPoint", contactType: "sales", telephone: tel, email: EMAIL, areaServed: "IN", availableLanguage: ["English", "Tamil"] }] };
 
 function head({ title, desc, url, image, imageAlt, ld }) {
   return `<!doctype html>
@@ -69,7 +72,7 @@ const footer = () => `
   <footer class="foot">
     <div class="wrap foot-grid">
       <a class="foot-logo" href="/" aria-label="Edgevyn, home"><img src="/assets/brand/edgevyn-logo.png" width="656" height="142" alt="Edgevyn"></a>
-      <p class="foot-line">Scalable, secure software for any business, from MVP to enterprise.<a class="foot-mail" href="mailto:${EMAIL}">${EMAIL}</a><a class="foot-mail" href="tel:${PHONE.replace(/ /g, "")}">${PHONE}</a><span class="foot-city">${CITY}, Tamil Nadu, India</span></p>
+      <p class="foot-line">Scalable, secure software for any business, from MVP to enterprise.<a class="foot-mail" href="mailto:${EMAIL}">${EMAIL}</a><a class="foot-mail" href="tel:${tel}">${PHONE}</a><a class="foot-mail" href="${wa('Hello Edgevyn, I would like to talk about a software build.')}" target="_blank" rel="noopener">WhatsApp</a><span class="foot-city">${CITY}, Tamil Nadu, India</span></p>
       <nav class="foot-col" aria-label="Services">
         <p class="foot-head">Services</p>
         ${SERVICES.map((s) => `<a href="/services/${s.slug}/">${esc(s.short)}</a>`).join("\n        ")}
@@ -79,7 +82,7 @@ const footer = () => `
         ${PRODUCTS.map((p) => `<a href="/products/${p.slug}/">${esc(p.name)}</a>`).join("\n        ")}
         <a href="/about/">About Edgevyn</a>
       </nav>
-      <p class="foot-small">&copy; <span data-year>2026</span> Edgevyn.</p>
+      <p class="foot-small">&copy; <span data-year>2026</span> Edgevyn. ${LEGAL.map((l) => `<a href="/${l.slug}/">${esc(l.nav)}</a>`).join(" ")}</p>
     </div>
   </footer>
   <script src="/pages.js" defer></script>
@@ -104,7 +107,7 @@ const ctaBlock = (line) => `
       <div class="wrap p-cta-in">
         <h2 id="cta-title">${esc(line)}</h2>
         <p>A short call about the problem you want solved. We'll suggest the right way to start.</p>
-        <div class="p-actions"><a class="block-cta" href="/#contact">Book a call ${chev}</a><a class="p-mail" href="mailto:${EMAIL}">${EMAIL}</a><a class="p-mail" href="tel:${PHONE.replace(/ /g, "")}">${PHONE}</a></div>
+        <div class="p-actions"><a class="block-cta" href="/#contact">Book a call ${chev}</a><a class="p-mail" href="mailto:${EMAIL}">${EMAIL}</a><a class="p-mail" href="tel:${tel}">${PHONE}</a><a class="p-mail" href="${wa('Hello Edgevyn, I would like to talk about a software build.')}" target="_blank" rel="noopener">WhatsApp</a></div>
       </div>
     </section>`;
 
@@ -252,7 +255,7 @@ function aboutPage() {
     <section class="p-sec" aria-labelledby="why-title">
       <div class="wrap">
         <h2 id="why-title" class="p-h2">What sets us apart</h2>
-        <p class="p-lede" style="margin:0 0 28px">Based in ${CITY}, Tamil Nadu, we build software for businesses across India. Call us on <a href="tel:${PHONE.replace(/ /g, "")}">${PHONE}</a> or write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+        <p class="p-lede" style="margin:0 0 28px">Based in ${CITY}, Tamil Nadu, we build software for businesses across India. Call us on <a href="tel:${tel}">${PHONE}</a> or write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
         <ul class="p-grid p-grid-3">${ABOUT.facts.map(([h, p]) => `<li class="rv"><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join("")}</ul>
       </div>
     </section>
@@ -284,12 +287,73 @@ ${ctaBlock("Let's build yours.")}
 ` + footer();
 }
 
+function legalPage(l) {
+  const url = `${SITE}/${l.slug}/`;
+  const trail = [["Home", "/"], [l.h1, `/${l.slug}/`]];
+  const ld = { "@context": "https://schema.org", "@graph": [ORG, crumbLd(trail),
+    { "@type": "WebPage", name: l.h1, description: l.desc, url, publisher: { "@id": `${SITE}/#org` }, dateModified: TODAY }] };
+  return head({ title: l.title, desc: l.desc, url, image: `${SITE}/assets/og/edgevyn.jpg`, imageAlt: "Edgevyn: we build software that runs your business.", ld }) + `
+  <main id="main" class="page">
+    <section class="p-hero">
+      <div class="wrap">
+        ${crumbs(trail)}
+        <h1 class="p-h1">${esc(l.h1)}</h1>
+        <p class="p-lede">${esc(l.lede)}</p>
+        <p class="p-meta">Last updated ${TODAY}.</p>
+      </div>
+    </section>
+
+    <section class="p-sec" aria-labelledby="legal-title">
+      <div class="wrap p-prose">
+        <h2 id="legal-title" class="sr-only">${esc(l.h1)}</h2>
+        ${l.sections.map(([h, paras]) => `<h3>${esc(h)}</h3>${paras.map((t) => `<p>${esc(t)}</p>`).join("")}`).join("\n        ")}
+        <h3>Contact us</h3>
+        <p>Edgevyn, ${esc(CITY)}, Tamil Nadu, India. Email <a href="mailto:${EMAIL}">${EMAIL}</a>, call <a href="tel:${tel}">${PHONE}</a> or message us on <a href="${wa("Hello Edgevyn, I have a question about your " + l.nav.toLowerCase() + " page.")}" target="_blank" rel="noopener">WhatsApp</a>.</p>
+      </div>
+    </section>
+${ctaBlock("Let's build yours.")}
+  </main>
+` + footer();
+}
+
+function notFoundPage() {
+  const ld = { "@context": "https://schema.org", "@graph": [ORG] };
+  return head({ title: "Page not found | Edgevyn", desc: "That page is not on edgevyn.com. Browse what Edgevyn builds, the products we run, or book a call.", url: `${SITE}/404.html`, image: `${SITE}/assets/og/edgevyn.jpg`, imageAlt: "Edgevyn: we build software that runs your business.", ld }).replace('<link rel="canonical" href="' + SITE + '/404.html">', '<meta name="robots" content="noindex">') + `
+  <main id="main" class="page">
+    <section class="p-hero">
+      <div class="wrap">
+        <p class="p-meta">Error 404</p>
+        <h1 class="p-h1">That page isn't here.</h1>
+        <p class="p-lede">The link may be old or mistyped. Everything we build and run is one step away.</p>
+        <div class="p-actions"><a class="block-cta" href="/">Go to the homepage ${chev}</a><a class="p-link" href="/#contact">Book a call ${chev}</a></div>
+      </div>
+    </section>
+
+    <section class="p-sec" aria-labelledby="nf-svc">
+      <div class="wrap">
+        <h2 id="nf-svc" class="p-h2">What we build</h2>
+        <ul class="p-links">${SERVICES.map((s) => `<li><a href="/services/${s.slug}/">${esc(s.h1)} ${chev}</a></li>`).join("")}</ul>
+      </div>
+    </section>
+
+    <section class="p-sec p-sec-tint" aria-labelledby="nf-prod">
+      <div class="wrap">
+        <h2 id="nf-prod" class="p-h2">Products we built and run</h2>
+        <ul class="p-links">${PRODUCTS.map((p) => `<li><a href="/products/${p.slug}/">${esc(p.name)} ${chev}</a></li>`).join("")}</ul>
+      </div>
+    </section>
+  </main>
+` + footer();
+}
+
 const write = (rel, html) => { const f = path.join(process.cwd(), rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); };
 SERVICES.forEach((s) => write(`services/${s.slug}/index.html`, servicePage(s)));
 PRODUCTS.forEach((p) => write(`products/${p.slug}/index.html`, productPage(p)));
 write("about/index.html", aboutPage());
+LEGAL.forEach((l) => write(`${l.slug}/index.html`, legalPage(l)));
+write("404.html", notFoundPage());
 
-const urls = ["/", "/about/", ...SERVICES.map((s) => `/services/${s.slug}/`), ...PRODUCTS.map((p) => `/products/${p.slug}/`)];
+const urls = ["/", "/about/", ...SERVICES.map((s) => `/services/${s.slug}/`), ...PRODUCTS.map((p) => `/products/${p.slug}/`), ...LEGAL.map((l) => `/${l.slug}/`)];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${TODAY}</lastmod>\n  </url>`).join("\n")}

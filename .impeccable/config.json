@@ -64,6 +64,15 @@
         ],
         "createdAt": "2026-12-03T10:38:26.116Z",
         "reason": "user chose the Kinetic design with its moving hero headlines"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-12-06T07:37:52.441Z",
+        "reason": "No marquee in 404.html: the page has no marq-track or any looping element (verified by grep of its markup and class list); the rule is matching the shared kinetic.css the page links, where .marq-track serves the homepage hero only."
       }
     ]
   }

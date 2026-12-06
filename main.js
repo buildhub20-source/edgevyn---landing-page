@@ -107,13 +107,16 @@
   }
 
   // ---- Booking form ----
-  // With data-endpoint set (a Formspree or similar URL), the form posts there and the booking arrives by email.
-  // Without one, it opens the visitor's email app with the booking already written to business@edgevyn.com.
+  // With data-endpoint set (a Formspree, Web3Forms or similar URL), the form posts there and the booking
+  // arrives in our inbox. Without one, data-whatsapp hands the booking to WhatsApp with the message already
+  // written: that works on a phone and in the browser and needs no mailbox. With neither, it falls back to
+  // the visitor's email app.
   document.querySelectorAll("[data-booking]").forEach((form) => {
     const status = form.querySelector(".form-status");
     const button = form.querySelector("button[type=submit]");
     const label = button.querySelector("[data-label]");
     const to = form.dataset.mail || "business@edgevyn.com";
+    const waNumber = form.dataset.whatsapp || "";
     const say = (text, kind) => { status.textContent = text; status.className = `form-status ${kind ? `is-${kind}` : ""}`; };
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -128,13 +131,21 @@
       const endpoint = form.dataset.endpoint;
       if (!endpoint) {
         const subject = `Call booking: ${data.get("name")}, ${data.get("organisation")}`;
-        const body = [
+        const lines = [
           `Name: ${data.get("name")}`, `Business or institute: ${data.get("organisation")}`,
           `Phone: ${data.get("phone")}`, `Email: ${data.get("email") || "-"}`,
-          `Needs: ${needs}`, "", `${data.get("message") || ""}`
-        ].join("\n");
-        window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        say(`Your email app should open with the booking written out. Send it and we'll call you. If nothing opened, write to ${to}.`, "ok");
+          `Needs: ${needs}`
+        ];
+        const note = (data.get("message") || "").trim();
+        if (note) lines.push("", note);
+        const body = lines.join("\n");
+        if (waNumber) {
+          window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(`Call booking\n\n${body}`)}`, "_blank", "noopener");
+          say(`WhatsApp should open with your booking written out. Send it and we'll call you. If it didn't open, call us or write to ${to}.`, "ok");
+        } else {
+          window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          say(`Your email app should open with the booking written out. Send it and we'll call you. If nothing opened, write to ${to}.`, "ok");
+        }
         return;
       }
       button.disabled = true;

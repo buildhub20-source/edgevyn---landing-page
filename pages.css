@@ -73,6 +73,16 @@
 .p-cta .block-cta:hover { background: #FFFFFF; color: var(--text); }
 .p-cta .p-mail { color: var(--bg); border-color: var(--bg); }
 
+/* Legal pages: privacy, terms */
+.p-meta { margin-top: 18px; font-size: 14px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--mist); }
+.p-prose { max-width: 68ch; }
+.p-prose h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; font-size: clamp(22px, 2vw, 30px); margin: clamp(32px, 5vh, 52px) 0 14px; }
+.p-prose h3:first-of-type { margin-top: 0; }
+.p-prose p { font-size: clamp(16px, 1.15vw, 18px); line-height: 1.65; color: var(--mist); margin: 0 0 14px; }
+.p-prose p:last-child { margin-bottom: 0; }
+.p-prose a { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--line-strong); overflow-wrap: anywhere; }
+.p-prose a:hover { border-color: var(--accent); color: var(--accent); }
+
 @media (max-width: 1000px) {
   .p-grid, .p-grid-4, .p-steps, .p-cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

@@ -5,6 +5,7 @@
 export const SITE = "https://edgevyn.com";
 export const EMAIL = "business@edgevyn.com";
 export const PHONE = "+91 76393 79929";
+export const WHATSAPP = "917639379929"; // wa.me number: country code + number, digits only
 export const CITY = "Coimbatore";
 
 export const PROCESS = [
@@ -248,3 +249,77 @@ export const ABOUT = {
     ["Maintenance and support", "Keep it running as you grow."]
   ]
 };
+
+// Privacy and terms pages. Written from what the site actually does: one booking form,
+// no accounts, no tracking, no cookies set by this site. Review before relying on it as
+// a legal notice, and add the registered entity name and GSTIN once those are decided.
+export const LEGAL = [
+  {
+    slug: "privacy",
+    nav: "Privacy",
+    title: "Privacy Policy | Edgevyn",
+    h1: "Privacy policy",
+    desc: "How Edgevyn handles the details you send through the booking form on edgevyn.com: what we collect, why, how long we keep it and how to have it deleted.",
+    lede: "This page explains what happens to the details you send us through this site. It covers edgevyn.com only, not the product demos linked from it, which are separate applications.",
+    sections: [
+      ["What we collect", [
+        "The booking form asks for your name, your business or institute, a phone number, and optionally an email address, what you are interested in, and anything you want to tell us. Nothing else is collected and there is no account to create.",
+        "We do not use cookies to track you, and this site runs no analytics or advertising scripts. Fonts and animation libraries load from Google Fonts, cdnjs and jsDelivr, so those providers see your IP address and browser when the page loads, as they would on any site that uses them."
+      ]],
+      ["Why we use it", [
+        "Only to answer you: to call or write back about the build or demo you asked about, and to carry on that conversation. We do not sell it, rent it, or share it for anyone else's marketing.",
+        "We will not add you to a mailing list from a booking enquiry."
+      ]],
+      ["Who can see it", [
+        "The people at Edgevyn working on your enquiry. The form delivers to our own email and WhatsApp, so the providers carrying those messages handle them in transit as part of running their service.",
+        "We share details with no one else unless the law requires it, or unless you ask us to."
+      ]],
+      ["How long we keep it", [
+        "Enquiries that do not become projects: up to 24 months, then deleted. If you become a client, we keep what the work and our tax and accounting obligations require.",
+        "Ask us to delete your enquiry sooner and we will."
+      ]],
+      ["Your rights", [
+        "Under India's Digital Personal Data Protection Act, 2023 you can ask what we hold about you, have it corrected, have it erased, and withdraw consent you gave us.",
+        "Write to the address below and we will act on it. If we cannot, we will tell you why."
+      ]],
+      ["Children", [
+        "This site is aimed at businesses and institutions, not children, and we do not knowingly collect a child's details through it."
+      ]],
+      ["Changes", [
+        "If this policy changes we will replace this page and change the date below. There is no archive of earlier versions."
+      ]]
+    ]
+  },
+  {
+    slug: "terms",
+    nav: "Terms",
+    title: "Terms of Use | Edgevyn",
+    h1: "Terms of use",
+    desc: "The terms for using edgevyn.com: what the site is, what the product demos are, and what is and is not a commitment from Edgevyn.",
+    lede: "These terms cover this website. The work we do for a client is governed by the proposal and agreement signed for that project, not by this page.",
+    sections: [
+      ["What this site is", [
+        "A description of what Edgevyn builds and of software we have built and run. You may read it, link to it and quote it with attribution.",
+        "Nothing here is an offer, a quotation or a commitment to a price, a timeline or a result. Scope, cost and dates are agreed in writing for each project."
+      ]],
+      ["The product demos", [
+        "Gradus Mind LMS, School ERP, Cafe Studio, Vastra Boutique and The Patisserie are software we built. The links go to live or demo deployments, some of which are separate sites with their own terms.",
+        "Demo deployments are for evaluation. Do not put real personal data, real customer records or anything confidential into one. We may change or take down a demo at any time, and we do not guarantee that data entered into a demo is kept or kept private."
+      ]],
+      ["Using the site fairly", [
+        "Do not try to break into it, overload it, scrape it wholesale, or use the booking form to send spam, malware or anything unlawful.",
+        "Do not copy the site's design, text, logo or brand as your own. The Edgevyn name and logo are ours; the photographs credited in the footer belong to their photographers and are used under their licences."
+      ]],
+      ["Accuracy and availability", [
+        "We keep this site accurate, but it describes work in progress and may fall out of date. It is provided as it stands, with no warranty, and it may be unavailable at times.",
+        "Links to other sites, including the demos, are not endorsements of those sites and we are not responsible for what they contain."
+      ]],
+      ["Liability", [
+        "To the extent the law allows, Edgevyn is not liable for loss arising from your use of, or reliance on, this website. Nothing here limits liability that cannot lawfully be limited."
+      ]],
+      ["Governing law", [
+        "These terms are governed by the laws of India, and the courts at Coimbatore, Tamil Nadu have jurisdiction over any dispute about this website."
+      ]]
+    ]
+  }
+];

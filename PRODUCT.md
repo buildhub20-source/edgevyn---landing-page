@@ -50,7 +50,10 @@ Featured products (each with a live demo):
 
 - Primary call to action: book a guided demo or a call about a custom build.
 - Product demos are linked, never shown with credentials: no demo logins or passwords on the public page; logins are shared after a demo is booked.
-- Booking form: Netlify Forms; email notifications to the contact address are switched on in the Netlify dashboard at deploy.
+- Hosting: GitHub Pages from the main branch of buildhub20-source/edgevyn---landing-page, served at edgevyn.com via CNAME. Not Netlify: only the product demos are on Netlify.
+- Booking form: no backend yet. Set data-endpoint on the form (Formspree, Web3Forms or similar) to collect bookings server-side; until then the form hands the booking to WhatsApp, with the visitor's email app as a last resort.
+- Open: edgevyn.com has no MX records, so the published address does not receive mail yet. Mail hosting and SPF, DKIM and DMARC still to be set up at the DNS host (nameservers dns1.bigrock.in).
+- Open: registered entity name and GSTIN are not decided, so the footer and the legal pages name neither. Institutional buyers will ask for a GST invoice.
 - Contact email (supplied by the user 2026-12-06, for publishing on the site): business@edgevyn.com.
 - Contact phone (supplied by the user 2026-12-06, for publishing on the site): +91 76393 79929.
 - No pricing is published; LMS pricing is on request.
