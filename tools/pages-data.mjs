@@ -3,8 +3,8 @@
 // Do not add facts that are not true (cities, years, client names, numbers): leave them out instead.
 
 export const SITE = "https://edgevyn.com";
-export const EMAIL = "buildhub20@gmail.com";
-export const PHONE = "+91 93603 79929";
+export const EMAIL = "business@edgevyn.com";
+export const PHONE = "+91 76393 79929";
 export const CITY = "Coimbatore";
 
 export const PROCESS = [

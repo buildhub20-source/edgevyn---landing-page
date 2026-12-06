@@ -108,12 +108,12 @@
 
   // ---- Booking form ----
   // With data-endpoint set (a Formspree or similar URL), the form posts there and the booking arrives by email.
-  // Without one, it opens the visitor's email app with the booking already written to buildhub20@gmail.com.
+  // Without one, it opens the visitor's email app with the booking already written to business@edgevyn.com.
   document.querySelectorAll("[data-booking]").forEach((form) => {
     const status = form.querySelector(".form-status");
     const button = form.querySelector("button[type=submit]");
     const label = button.querySelector("[data-label]");
-    const to = form.dataset.mail || "buildhub20@gmail.com";
+    const to = form.dataset.mail || "business@edgevyn.com";
     const say = (text, kind) => { status.textContent = text; status.className = `form-status ${kind ? `is-${kind}` : ""}`; };
     form.addEventListener("submit", async (e) => {
       e.preventDefault();

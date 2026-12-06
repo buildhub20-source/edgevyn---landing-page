@@ -10,7 +10,7 @@ related_targets: []
 Scope: the Edgevyn company landing page, one route. Visitor mode: Persuade. Used by the owner to impress a client in a meeting.
 
 Audience and job: owners and heads of Indian institutes, schools, shops and growing companies judging whether Edgevyn is the software company to build their system.
-Action: book a call (booking form at the close; Book a call in nav and hero) or email buildhub20@gmail.com.
+Action: book a call (booking form at the close; Book a call in nav and hero) or email business@edgevyn.com.
 Proof: who Edgevyn is and what it builds (nine practices), the four-step way of working, the stack, and five live products as the company's own work. No invented clients, numbers, awards, team size or location.
 Constraints: company first, products second; no demo credentials; logo used as supplied; reference site's structure (pinned monodrift); full-width layout on wide screens.
 Unresolved: founding year, location, team size, phone; booking notifications are set in Netlify at deploy.

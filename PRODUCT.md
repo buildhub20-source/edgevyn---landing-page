@@ -51,8 +51,8 @@ Featured products (each with a live demo):
 - Primary call to action: book a guided demo or a call about a custom build.
 - Product demos are linked, never shown with credentials: no demo logins or passwords on the public page; logins are shared after a demo is booked.
 - Booking form: Netlify Forms; email notifications to the contact address are switched on in the Netlify dashboard at deploy.
-- Contact email (supplied by the user 2026-11-26, for publishing on the site): buildhub20@gmail.com.
-- Open decision: Edgevyn's own domain and phone. Not provided.
+- Contact email (supplied by the user 2026-12-06, for publishing on the site): business@edgevyn.com.
+- Contact phone (supplied by the user 2026-12-06, for publishing on the site): +91 76393 79929.
 - No pricing is published; LMS pricing is on request.
 - Security practice evidenced by the products (source document): role-based permissions, audit logs (Gradus Mind LMS) and a full audit trail of every change (School ERP), optional two-step login, OTP login. The company page may name role-based access and audit trails as part of how Edgevyn engineers.
 
