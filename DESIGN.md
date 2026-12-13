@@ -1,338 +1,367 @@
 ---
 name: Edgevyn
-description: Software company landing page in Light & Cobalt; a dimensional studio site where running products float in depth over an inked point field.
+description: "Clear Sky": a calm, airy, centred software-company site on a pale periwinkle ground, navy Manrope type, cobalt pill actions and real product windows in depth.
 colors:
-  bg: "#F6F8FC"
-  bg-deep: "#EBF0F8"
-  surface: "#FFFFFF"
-  surface-2: "#E3E9F3"
-  line: "rgba(11, 21, 48, 0.10)"
-  line-strong: "rgba(11, 21, 48, 0.22)"
-  text: "#0B1530"
-  mist: "#4A5670"
-  accent: "#2B5FD9"
-  accent-deep: "#1E4BB8"
-  on-accent: "#FFFFFF"
-  second: "#FF6B5B"
-  second-soft: "#B8402F"
-  navy: "#0B1530"
-  on-navy: "#F2F5FB"
-  on-navy-soft: "rgba(242, 245, 251, 0.72)"
-  intro-navy: "#000631"
-  signal-error: "#C62828"
+  ink: "#0B1530"
+  ink-2: "#3A4566"
+  ink-3: "#5B6585"
+  cobalt: "#2B5FD9"
+  cobalt-deep: "#1E4BB8"
+  violet: "#6A4FD6"
+  coral: "#E5533F"
+  sky: "#F4F5FF"
+  line: "#E2E6F3"
+  line-strong: "#C3CBE6"
+  field-stroke: "#D5DBEC"
+  field-bg: "#FBFCFF"
+  chrome: "#F7F8FC"
+  white: "#FFFFFF"
+  cobalt-on-navy: "#9DB7FF"
+  well-cobalt: "#DCE6FF"
+  well-coral: "#FFE3DD"
+  well-coral-ink: "#B8402F"
+  well-violet: "#E8E1FF"
+  well-violet-ink: "#5238C2"
+  well-rose: "#FFE1EC"
+  well-rose-ink: "#B3275F"
+  well-amber: "#FFEFD6"
+  well-amber-ink: "#9A5A0B"
+  well-green: "#DDF3E8"
+  well-green-ink: "#1E7A4C"
 typography:
-  display-xl:
-    fontFamily: "Chakra Petch, Bahnschrift, sans-serif"
-    fontSize: "clamp(56px, 9vw, 150px)"
-    fontWeight: 700
-    lineHeight: 0.88
-    letterSpacing: "-0.01em"
-  hero:
-    fontFamily: "Chakra Petch, Bahnschrift, sans-serif"
-    fontSize: "clamp(40px, min(6.9vw, 9.4vh), 112px)"
-    fontWeight: 700
-    lineHeight: 0.9
-    letterSpacing: "-0.01em"
   display:
-    fontFamily: "Chakra Petch, Bahnschrift, sans-serif"
-    fontSize: "clamp(32px, 6.2vw, 96px)"
-    fontWeight: 700
-    lineHeight: 0.92
-    letterSpacing: "-0.01em"
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "clamp(44px, 7.4vw, 96px)"
+    fontWeight: 800
+    lineHeight: 1.02
+    letterSpacing: "-0.04em"
+  headline:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "clamp(34px, 4.4vw, 58px)"
+    fontWeight: 800
+    lineHeight: 1.06
+    letterSpacing: "-0.035em"
   statement:
-    fontFamily: "Chakra Petch, Bahnschrift, sans-serif"
-    fontSize: "clamp(26px, 3vw, 44px)"
-    fontWeight: 700
-    lineHeight: 1.5
-    letterSpacing: "-0.01em"
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "clamp(36px, 5.2vw, 72px)"
+    fontWeight: 800
+    lineHeight: 1.05
+    letterSpacing: "-0.04em"
   title:
-    fontFamily: "Chakra Petch, Bahnschrift, sans-serif"
-    fontSize: "clamp(22px, 2.4vw, 36px)"
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "-0.01em"
-  cta-hero:
-    fontFamily: "Chakra Petch, Bahnschrift, sans-serif"
-    fontSize: "clamp(22px, min(2.4vw, 3.6vh), 36px)"
-    fontWeight: 700
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "20px"
+    fontWeight: 800
+    lineHeight: 1.3
+    letterSpacing: "-0.02em"
+  lead:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "clamp(17px, 1.3vw, 19px)"
+    fontWeight: 400
     lineHeight: 1.6
-    letterSpacing: "0.04em"
-  nav:
-    fontFamily: "Chakra Petch, Bahnschrift, sans-serif"
-    fontSize: "15px"
-    fontWeight: 400
-    letterSpacing: "0.06em"
-  label:
-    fontFamily: "Chakra Petch, Bahnschrift, sans-serif"
-    fontSize: "13px"
-    fontWeight: 400
-    letterSpacing: "0.08em"
   body:
     fontFamily: "Manrope, system-ui, sans-serif"
-    fontSize: "18px"
+    fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.6
-    fontFeature: "\"tnum\""
   body-sm:
     fontFamily: "Manrope, system-ui, sans-serif"
-    fontSize: "16px"
+    fontSize: "15.5px"
     fontWeight: 400
-    lineHeight: 1.5
-    fontFeature: "\"tnum\""
+    lineHeight: 1.6
+  label:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 700
+    lineHeight: 1.35
+    letterSpacing: "-0.005em"
+  label-sm:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 700
+    lineHeight: 1.4
 rounded:
-  none: "0px"
+  dot: "50%"
+  field: "12px"
+  note: "14px"
+  window: "16px"
+  panel: "20px"
+  stage: "28px"
+  band: "32px"
+  pill: "999px"
 spacing:
-  gutter: "clamp(16px, 4vw, 72px)"
-  xs: "8px"
-  sm: "16px"
-  md: "24px"
-  lg: "48px"
-  section: "clamp(100px, 14vh, 170px)"
-  nav-height: "72px"
+  gutter: "clamp(20px, 5vw, 64px)"
+  max: "1200px"
+  section: "clamp(80px, 12vh, 136px)"
+  section-head: "clamp(40px, 6vh, 64px)"
+  card: "28px"
+  grid-gap: "18px"
+  grid-gap-lg: "28px"
+  nav-height: "76px"
 components:
-  button-primary:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.on-accent}"
-    typography: "{typography.nav}"
-    rounded: "{rounded.none}"
-    padding: "12px 18px"
-  button-primary-hover:
-    backgroundColor: "{colors.accent-deep}"
-    textColor: "{colors.on-accent}"
-  button-block:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.on-accent}"
-    typography: "{typography.cta-hero}"
-    rounded: "{rounded.none}"
-    padding: "clamp(14px, 2.2vh, 22px) 24px"
-    width: "100%"
-  button-block-hover:
-    backgroundColor: "{colors.accent-deep}"
-  button-ghost:
-    backgroundColor: "{colors.intro-navy}"
-    textColor: "{colors.on-navy}"
+  button-solid:
+    backgroundColor: "{colors.cobalt}"
+    textColor: "{colors.white}"
     typography: "{typography.label}"
-    rounded: "{rounded.none}"
-    padding: "10px 16px"
+    rounded: "{rounded.pill}"
+    padding: "10px 20px"
+    height: "44px"
+  button-solid-hover:
+    backgroundColor: "{colors.cobalt-deep}"
+    textColor: "{colors.white}"
+  button-line:
+    backgroundColor: "rgba(255, 255, 255, 0.7)"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "10px 20px"
+    height: "44px"
+  button-line-hover:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+  button-lg:
+    padding: "14px 28px"
+    height: "54px"
+  nav-link:
+    textColor: "{colors.ink-2}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "8px 14px"
+  trust-pill:
+    backgroundColor: "rgba(255, 255, 255, 0.75)"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "10px 18px 10px 14px"
+  float-pill:
+    backgroundColor: "rgba(255, 255, 255, 0.92)"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "6px 14px 6px 6px"
+  show-tab:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.window}"
+    padding: "10px 18px 10px 10px"
+  show-tab-selected:
+    backgroundColor: "#F5F8FF"
+    textColor: "{colors.ink}"
+  card:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.panel}"
+    padding: "{spacing.card}"
+  input-field:
+    backgroundColor: "{colors.field-bg}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.field}"
+    padding: "13px 14px"
+  input-field-focus:
+    backgroundColor: "{colors.white}"
   chip:
     backgroundColor: "transparent"
-    textColor: "{colors.text}"
-    rounded: "{rounded.none}"
-    padding: "10px 14px"
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.pill}"
+    padding: "8px 14px"
   chip-selected:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.on-accent}"
-  input:
-    backgroundColor: "{colors.bg}"
-    textColor: "{colors.text}"
-    typography: "{typography.body}"
-    rounded: "{rounded.none}"
-    padding: "13px 14px"
-  input-focus:
-    backgroundColor: "{colors.bg-deep}"
-  panel:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.text}"
-    rounded: "{rounded.none}"
-    padding: "30px 28px 32px"
-  work-card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.text}"
-    rounded: "{rounded.none}"
-    padding: "24px 26px 22px"
-  media-card:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.on-accent}"
-    rounded: "{rounded.none}"
-    padding: "22px 64px 22px 24px"
-  statement-band:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.on-navy}"
-    typography: "{typography.display}"
-    padding: "clamp(80px, 13vh, 150px) clamp(16px, 4vw, 72px)"
-  footer:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.on-navy}"
-    padding: "72px 0 40px"
+    backgroundColor: "{colors.cobalt}"
+    textColor: "{colors.white}"
+  band:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.band}"
 ---
 
 # Design System: Edgevyn
 
+> Status: this system is shipped on the homepage (index.html, home.css, home.js). The generated inner pages (services, products, about, guides, privacy, terms, 404 from tools/build-pages.mjs) still link the retired styles.css, kinetic.css and pages.css and are due to be restyled to this system.
+
 ## Overview
 
-**Creative North Star: "Light & Cobalt"**
+**Creative North Star: "Clear Sky"**
 
-The site is a bright, cool room with two lights in it. A near-white ground holds white panels and a cool blue-grey alternate band; navy ink carries the type. Cobalt is the key light and the only colour an action is ever filled with, always with white text on it. Coral is the warm second light: it draws rims, strikes and the crests of the hero's point field, and it never fills a control. Two navy bands (the statement and the footer) are the only dark grounds, so the page reads clearly apart from the dark product apps it shows.
+A calm, open, light world. The ground runs from white into a pale periwinkle, with a faint navy dot grid and soft washes of cobalt light (left and centre) and coral light (right) that fade before they reach the edges. Navy ink sits on top in one typeface, Manrope, heavy and tightly tracked at display sizes and plain and roomy at reading sizes. Everything is centred, generous and quiet, so the loud things are few: one huge headline, cobalt pill buttons, and Edgevyn's own running products shown as real browser windows.
 
-Depth is the material. Real product windows float at three distances in CSS 3D, tilt toward the pointer and recede as the page scrolls; work panels tilt under a soft glare; every raised panel is edged by a one-pixel rim running from coral in one corner to cobalt in the other, and hovering a panel swaps the two lights. Floating objects sit on one soft navy-tinted shadow. Type is squared and loud: Chakra Petch in uppercase at poster scale with tight leading, Manrope for reading text at a generous 18px, and words that matter set in white on cobalt highlighter bars. Layout runs edge to edge inside one fluid gutter.
+Proof is shown, never drawn. The signature object is the product window: a white browser frame with a soft chrome bar, a pill address field and a real screenshot. In the hero three of them stand in depth and lean with the pointer; in the showcase one sits on a softly tinted stage and switches with tabs. Surfaces are white panels with hairline borders and soft, navy-tinted shadows; corners are generously rounded, and every action and tag is a full pill.
 
-Motion moves things through space, not in and out of visibility. Sections rise and untilt; the statement band crosses out the old tools line by line; a ring of stack names turns and lights the matching row beside it; smooth scroll ties it together. Under reduced motion all of it stops and the page reads complete and still.
+Motion is rise-and-settle: things arrive from slightly below, slightly blurred or slightly small, and settle once. Loops are finite and pause off screen. Reduced motion turns all of it off and shows the settled state.
 
 **Key Characteristics:**
-- Near-white ground, white panels, navy ink; cobalt as the single action fill with white text on it.
-- Coral as the warm counter-light: rims, strikes, the point field, small outputs.
-- Navy only for the statement band and footer; Intro Navy only for the intro film.
-- Uppercase Chakra Petch display at poster scale; Manrope 18px body with tabular numerals.
-- Square corners everywhere; depth from perspective, the two-light rim and one soft navy shadow.
-- Full-bleed sections with a clamp gutter; no centred max-width column.
-- Motion is position, tilt and depth; reduced motion freezes everything into a complete static page.
+- White-to-periwinkle ground with a masked dot grid and cobalt/coral light washes
+- Manrope only: 800 with tight negative tracking for display, 400 body at 17px
+- Cobalt is the action and emphasis colour; coral appears only as the pen stroke and as a light wash
+- Real product windows (browser frames with real screenshots) as the main imagery
+- White 20px panels, hairline borders, soft navy-tinted shadows
+- Pills for every button, tag, chip and floating label
+- Rise-and-settle motion, finite loops, nothing under reduced motion
 
 ## Colors
 
-A daylight palette with exactly two lights: cool cobalt for action and emphasis, warm coral for rim and strike, both set against navy ink.
+A cool, light palette: navy ink on white and periwinkle, one strong cobalt, with coral and violet held back as accents of light.
 
 ### Primary
-- **Cobalt** (accent): the key light. The only fill for actions (nav and block buttons, the hero media card, selected chips, the open accordion icon), the highlighter bar behind marked words, focus outlines, the caret, the scrollbar thumb, the nav underline, fact ticks, the work-card top edge, text links, outlined process numerals, the lit edge of the word-by-word statement and success messages. Also one end of the two-light rim and the troughs of the point field.
-- **Cobalt Deep** (accent-deep): hover state of every cobalt fill.
-- **On-Accent** (on-accent): white, the text colour on any cobalt surface.
+- **Signal Cobalt** (cobalt): every primary action (filled pill buttons, the mobile nav call to action, selected chips), emphasis words in headings, the focus ring, link-coloured icons and the selected tab ring.
+- **Deep Cobalt** (cobalt-deep): hover state of filled buttons, text links and small cobalt text on light grounds where cobalt itself is too light (the "fit" line under ways, footer link hover).
 
 ### Secondary
-- **Coral** (second): the warm second light. One end of the two-light rim, the strike bars in the statement band, the crests of the hero point field, the start of the process progress line; on navy it also carries footer column heads, the footer mail underline, footer link hovers, footer focus rings and the intro Skip hover. Lines and light only; never a fill, never small text on the light ground.
-- **Coral Deep** (second-soft): coral dark enough for small text on light (the "Out:" lines under process steps, every third stack-ring label).
+- **Pen Coral** (coral): the hand-drawn pen stroke under emphasised words, the right-hand light wash in the hero, band and contact panel, and the last step of the process line. Never a fill for buttons or body text.
+
+### Tertiary
+- **Dusk Violet** (violet): the midpoint between cobalt and coral, used only inside the cobalt-to-violet-to-coral process gradient and the third step ring.
 
 ### Neutral
-- **Ground** (bg): page background, input background, the sticky nav (at 86% under a blur).
-- **Ground Deep** (bg-deep): the alternate band (services, process), window title bars, the mobile menu, focused inputs, the scrollbar track.
-- **Surface** (surface): raised panels (facts, steps, product windows, work panels and their cards) and the contact section ground.
-- **Bezel** (surface-2): the frame around product screenshots.
-- **Hairline** (line): dividers, section top borders, list rules.
-- **Hairline Strong** (line-strong): input, chip and tag outlines; product window edges; the mobile toggle.
-- **Navy Ink** (text): primary text and the 2px rule that opens the accordion and stack list.
-- **Mist** (mist): secondary text, labels, captions, nav links at rest (about 7:1 on Ground).
-- **Navy** (navy): the statement band and the footer grounds.
-- **On-Navy** (on-navy) and **On-Navy Soft** (on-navy-soft): text on navy; the soft value for struck lines and footer small print.
-- **Intro Navy** (intro-navy): reserved for the intro film overlay, matching the film's own ground so letterboxing disappears.
-- **Signal Error** (signal-error): invalid input borders and form error messages.
+- **Night Navy Ink** (ink): headings, body text, the statement band ground, hamburger bars.
+- **Slate Ink** (ink-2): secondary text: leads, card descriptions, nav links, footer links (9.4:1 on white).
+- **Quiet Slate** (ink-3): tertiary text: row labels ("Five products built and running today"), tab sub-lines, address bars, footer small print (5.9:1 on white).
+- **Pale Sky** (sky): alternate section ground (About, the lower half of Process, the contact panel).
+- **Hairline** (line): every border and divider on white: cards, pills, tab rest state, window chrome, footer rules.
+- **Hairline Strong** (line-strong): border on hover for pills, tabs and guide cards.
+- **Field Stroke** (field-stroke) and **Field Ground** (field-bg): form inputs and chips at rest.
+- **Window Chrome** (chrome): browser bars on product windows.
+- **Night Cobalt** (cobalt-on-navy): the emphasis colour on the navy band, where cobalt itself lacks contrast.
+
+### Icon wells
+Six pastel tints, each paired with a darker ink of the same hue, fill the small round icon wells: cobalt (well-cobalt with cobalt-deep), coral (well-coral / well-coral-ink), violet, rose, amber and green. A well always uses its own pair; icons inside are drawn line icons at 1.75 stroke.
 
 ### Named Rules
-**The One Fill Rule.** Cobalt is the only colour a clickable thing is filled with, and its text is always white. Coral never fills a control.
+**The One Signal Rule.** Cobalt is the only colour that means "do this". Buttons, selected chips, selected tabs and focus are cobalt; nothing else is filled with a saturated colour.
 
-**The Two Lights Rule.** Colour light enters only through the rim, the point field, strikes and lines: cobalt from one side, coral from the other. There are no coloured blurred glows, no gradient text and no glass cards.
+**The Coral Is Light Rule.** Coral appears as a pen stroke or a blurred wash, never as a filled surface, a button or running text.
 
-**The Navy Bands Rule.** The light ground is broken only by navy: the statement band and the footer. On navy, coral takes over the accent jobs (heads, underlines, hovers, focus) and cobalt stays out.
+**The Two Strokes Rule.** The coral pen stroke marks at most one phrase per page region: the hero's closing words and the closing "yours" of the booking section. Every other emphasis is a cobalt word with no stroke.
 
 ## Typography
 
-**Display Font:** Chakra Petch (with Bahnschrift, sans-serif), self-hosted 400 and 700
-**Body Font:** Manrope (with system-ui, sans-serif), self-hosted variable 200 to 800
+**Display Font:** Manrope (self-hosted variable 200 to 800, with system-ui, sans-serif)
+**Body Font:** Manrope
+**Label Font:** Manrope
 
-**Character:** A squared, engineered display face shouted in uppercase against a calm, round, highly legible reading face. The display does the persuading; Manrope does the explaining.
+**Character:** One geometric-humanist sans carries everything. Weight and tracking do the work: 800 with negative tracking reads confident and compact at display sizes; 400 at 17px with 1.6 line height reads calm at body sizes.
 
 ### Hierarchy
-- **Display XL** (700, clamp(56px, 9vw, 150px), 0.88): the closing call ("Let's build yours.").
-- **Hero** (700, clamp(40px, min(6.9vw, 9.4vh), 112px), 0.9): the hero headline only. Sized by the smaller of width and height so wide-but-short screens keep the hero action in view.
-- **Display** (700, clamp(32px, 6.2vw, 96px), 0.92, balanced wrap): section headings, the statement band (0.95), the outlined process numerals.
-- **Statement** (700, clamp(26px, 3vw, 44px), 1.5, sentence case): the "who we are" paragraph that lights word by word.
-- **Title** (700, clamp(22px, 2.4vw, 36px), 1.0): practice names, work-card and step titles, fact headings, the media card title, the contact CTA.
-- **CTA Hero** (700, clamp(22px, min(2.4vw, 3.6vh), 36px), 0.04em): the hero's full-width Book a call block, height-aware like the headline.
-- **Nav** (400, 15px, 0.06em, uppercase): menu links and the nav CTA (700 there).
-- **Label** (400, 13px, 0.05 to 0.1em, uppercase): tags, field labels, window titles, work category lines, step outputs, footer heads, the hero note.
-- **Body** (Manrope 400, 18px, 1.6, tabular numerals): reading text; ledes capped near 46ch, practice text near 52ch.
-- **Body Small** (Manrope 400, 16px, 1.5): section subs, card descriptions, fact and step text.
+- **Display** (800, clamp(44px, 7.4vw, 96px), 1.02, -0.04em): the hero H1 only, centred, balanced wrap.
+- **Statement** (800, clamp(36px, 5.2vw, 72px), 1.05, -0.04em): the turn line on the navy band, preceded by a 700 lead-in at clamp(22px, 2.6vw, 34px) in muted periwinkle.
+- **Headline** (800, clamp(34px, 4.4vw, 58px), 1.06, -0.035em): section H2s, usually centred with a lead beneath.
+- **Title** (800, 19 to 23px, 1.3, -0.015 to -0.02em): card and step headings (services, ways, steps, guides).
+- **Lead** (400, clamp(17px, 1.3vw, 19px), 1.6, ink-2): the paragraph under a section headline; the hero subline runs to clamp(17px, 1.45vw, 20px) at 62ch.
+- **Body** (400, 17px, 1.6; 16px under 640px): running text, max about 64ch.
+- **Body small** (400, 15.5px): card descriptions.
+- **Label** (700, 15px, -0.005em): buttons, nav links (600), pills, tab names, row labels. Sentence case, never uppercase.
+- **Label small** (600 to 800, 14px): field labels, chips, float pills, footer column heads, fine print.
 
 ### Named Rules
-**The Uppercase Display Rule.** Every Chakra Petch heading is uppercase, 700, letter-spacing -0.01em, line-height under 1.05. The statement paragraph is the one sentence-case display use.
+**The Sentence Case Rule.** No uppercase, no wide letter-spacing, no small tracked labels above headings. Labels are sentence case at 14 to 15px bold.
 
-**The Highlighter Rule.** Emphasis inside display type is a cobalt bar behind the word (bar at 0.84em height), wiped in from the left while the letters turn from navy ink to white. Never a colour change alone or a gradient on the letters.
+**The Tight Display Rule.** Anything 34px and above is 800 with tracking between -0.035em and -0.04em; nothing below 19px is tracked tighter than -0.02em.
 
 ## Layout
 
-Sections run full bleed. The container has no max width; content sits inside a fluid gutter of clamp(16px, 4vw, 72px), so hero, sections, band and footer share one left edge at every width. Section padding is tall (clamp(100px, 14vh, 170px) typical), alternating Ground, Ground Deep and Surface grounds separated by hairline top borders, with the navy statement band between services and work and the navy footer to close.
+A centred, single-column rhythm inside a 1200px content width plus a fluid gutter (clamp(20px, 5vw, 64px)). Sections breathe with clamp(80px, 12vh, 136px) vertical padding; section heads sit centred at up to 760px wide with clamp(40px, 6vh, 64px) below them, or split into a row (heading left, text link right) where a link belongs to the heading.
 
-Section openings pair a heading and a short sub on an asymmetric 7:4 grid aligned to the baseline. The hero splits 0.92:1.08 copy to 3D stage, filling the viewport below a 72px sticky nav (64px under 900px). Panels group in grids with 16 to 20px gaps: three facts, four process steps (two under 1100px, one under 560px), a two-column work grid whose first panel spans the full width. Accordion rows use a 1.2:1:40px grid of name, short line and icon.
+Grids: services 3 columns, ways 4, steps 4, guides 2, footer 1.6fr plus three columns, booking card 0.9fr / 1.1fr. Card gaps are 18px; step gaps 28px. At 1080px floats hide, grids drop to 2 columns and the booking card stacks; at 860px the nav becomes a drop panel and the footer goes 2-up; at 640px every grid is single column, hero buttons go full width and product tabs become a horizontal snap-scrolling strip.
 
-Breakpoints are 1100px, 900px (single column, burger menu, 3D tilts flattened on cards), 560px (phone), plus a short-desktop query (min-width 901px, max-height 820px) that tightens the hero. The page never scrolls horizontally; sections holding 3D-tilted cards clip their overflow on the x-axis.
+The nav is 76px, sticky, transparent over the hero and frosted white with a hairline once scrolled. The hero pulls up under it and centres its text at 1080px max.
 
 ## Elevation & Depth
 
-Depth is spatial, not tonal. Real perspective (1000 to 1800px) gives the hero stage, facts, steps, accordion images and work panels a 3D space; elements sit at translateZ distances and tilt with rotateX and rotateY. Raised panels are flat white with the two-light rim as their edge. One shadow exists, a soft navy-tinted drop that grounds floating objects.
+A soft, lifted system. White surfaces float off pale grounds on long, low-opacity shadows tinted with the navy ink, never grey or black. Depth is also built in real 3D in the hero: windows sit on translateZ layers inside a perspective stage and a white fade covers their lower edge.
 
 ### Shadow Vocabulary
-- **Deep Drop** (`box-shadow: 0 30px 60px -28px rgba(11, 21, 48, 0.35), 0 2px 0 rgba(11, 21, 48, 0.06)`): under floating product windows, the hero media card, work cards and tilted accordion images.
-- **Glare** (`radial-gradient(600px circle at var(--gx) var(--gy), rgba(243, 244, 246, 0.24), transparent 45%)`): pale specular that follows the pointer across a work panel's screenshot on hover.
+- **Rest** (`0 1px 2px rgba(11,21,48,.05), 0 12px 32px -12px rgba(11,21,48,.16)`): cards and the services grid at rest; pills and guides on hover.
+- **Lift** (`0 2px 4px rgba(11,21,48,.06), 0 24px 48px -18px rgba(11,21,48,.24)`): the showcase browser, the booking form, ways on hover.
+- **Window** (`0 2px 4px rgba(11,21,48,.05), 0 40px 70px -30px rgba(11,21,48,.35)`): hero product windows.
+- **Float** (`0 14px 30px -16px rgba(11,21,48,.35)` and `0 18px 36px -16px rgba(11,21,48,.28)`): floating pills and activity notes.
+- **Cobalt glow** (`0 8px 20px -8px rgba(43,95,217,.55)`): under filled buttons only.
+- **Ring** (`0 0 0 4px rgba(43,95,217,.12 to .14)`): selected tab and focused field.
 
 ### Named Rules
-**The Two-Light Rim Rule.** Raised panels (product windows, work panels, facts, steps) take a 1px transparent border filled by a border-box gradient at 135 degrees: coral, faint navy (8%) from 38% to 62%, then cobalt. Hovering a window, fact or step turns the angle to 315 degrees over 0.6s so the two lights swap corners; on work panels the angle follows the pointer instead. This rim is the only coloured light on a panel.
+**The Navy Shadow Rule.** Every shadow is tinted with the ink (rgba(11,21,48,...)) or, under a cobalt button, with cobalt. Hard offset shadows and black shadows do not exist here.
 
-**The Recede Rule.** The hero's window stack tilts toward the pointer at rest and, as the hero scrolls out, pulls back up to 280px in depth and turns away. Depth answers the visitor; it never loops on its own.
-
-**The Ink Field Rule.** On the light ground the hero point field is drawn as ink, not added light: normal blending, cobalt in the troughs to coral on the crests, at most 85% opacity, fading with distance and quieted to 28% under the headline column.
+**The Lift On Intent Rule.** Cards in a grid (ways, guides, trust pills) rise 2 to 4px and step up one shadow level on hover; large stages, the band and the booking form never move.
 
 ## Shapes
 
-Square corners throughout (0px), including buttons, inputs, chips, panels, scrollbar thumb and the mobile toggle. The one round form is the three window-chrome dots in product window title bars, part of the window device. Borders are thin and structural: 1px hairlines, 1.5px outlines on inputs, chips and the accordion icon, 2px navy rules opening lists, a 3px cobalt top edge on work cards, a 32x4px cobalt tick above fact headings. Screenshots sit in Bezel frames (6px sides, 20px top; 12px and 30px on work panels). Process numerals are outlined, not filled (1.5px cobalt text stroke).
+Generously rounded, never sharp. Pills (999px) for every button, nav link, trust pill, float label, chip and address field. Panels and cards 20px; product windows and tabs 16px; activity notes 14px; fields 12px; the showcase stage 28px; the navy band and the contact panel 32px. Icon wells are full circles everywhere (showcase tabs, guide cards, floating pills); step numbers are 48px circles with a 2px coloured ring. Borders are 1px hairlines on surfaces and 1.5px on interactive controls (buttons, tabs, fields, chips).
 
 ## Components
 
 ### Buttons
-Heavy, square, cool and magnetic.
-- **Shape:** square (0px).
-- **Primary (nav CTA):** Cobalt fill, white Chakra Petch 700 uppercase 15px at 0.04em, padding 12px 18px, trailing chevron.
-- **Block CTA:** the same treatment full width, Title or CTA Hero size, padding up to 22px 24px; used for the hero action and the form submit.
-- **Hover / Focus:** fill deepens to Cobalt Deep, the chevron slides 4px right; on fine pointers the button drifts toward the cursor (8% x, 25% y). Pressed: down 1px, scale 0.98. Focus: 2px cobalt outline at 3px offset.
-- **Ghost (intro Skip):** Intro Navy ground, On-Navy text, 1px outline at 35%; hover turns border and text coral.
-- **Text link (work panels):** cobalt uppercase label with a 2px cobalt underline; the gap to its chevron widens on hover.
+Soft, confident pills.
+- **Shape:** full pill (999px), 44px minimum height, 54px for the large size.
+- **Solid:** cobalt fill, white 15px 700 label, cobalt glow shadow, an optional arrow icon that slides 3px right on hover.
+- **Hover / Focus:** deep cobalt, rises 1px, glow deepens; focus is a 3px cobalt outline at 3px offset. Disabled is a pale cobalt (#8EA6DE) with no shadow and a progress cursor.
+- **Line:** 70% white fill, ink label, 1.5px #C9D0E6 border; on hover the border turns ink and the fill goes solid white.
+- **Text link:** deep cobalt 700 with a 1.5px underline at 5px offset in 35% cobalt that becomes solid on hover.
 
-### Chips
-- **Style:** square, transparent, 1.5px Hairline Strong outline, navy Manrope 600 15px, padding 10px 14px.
-- **State:** hover outlines cobalt; selected fills cobalt with white text. Static tags use the 13px label face in Mist with a 1px outline and turn cobalt on hover.
+### Trust pills
+White 75% pills with a hairline, a 20px cobalt line icon and a 15px 700 product name. Hover: stronger border, 2px rise, rest shadow. Used for the row of live products under the hero.
+
+### Floating label pills (hero, desktop only)
+White 92% pills with a 34px round pastel icon well and an 800 14px label (LMS, ERP, AI, Stores, Apps). They pop in from 60% scale after the headline, bob on a 6s cycle four times, and drift against the pointer by up to 30px scaled per pill. Hidden below 1080px and never interactive.
+
+### Product windows
+White browser frames: a 34 to 42px chrome bar (#F7F8FC) with three grey dots and a white pill address field in quiet slate, then a real screenshot at 1200 by 692. In the hero, three windows stand in perspective (centre forward, sides turned 14 degrees inward and pushed back), lean with the pointer, straighten as the page scrolls and fade into white at the bottom; the front window cross-fades through products and updates its address. In the showcase a single 20px-radius browser sits on a 28px stage tinted from periwinkle to coral cream.
+
+### Activity notes
+14px-radius white cards with a 10px live dot (green or cobalt) that pings, and a 14px 700 line such as an alert or an order. They take turns appearing beside the hero windows, rising 10px into place.
+
+### Show tabs
+16px-radius white tabs with a 1.5px hairline, a 40px pastel icon well, a 15px 700 name and a 13px quiet sub-line. Selected: cobalt border, #F5F8FF fill and a 4px cobalt ring. Below 640px they scroll horizontally with snap and drop the sub-line.
 
 ### Cards / Containers
-- **Corner Style:** square (0px).
-- **Background:** Surface panels; work cards are Surface plates set inside the panel with a cobalt top edge and the Deep Drop.
-- **Shadow Strategy:** the two-light rim; Deep Drop only for objects floating in depth or tilted out of the page.
-- **Internal Padding:** about 24 to 32px.
-- **Hover:** facts lift 6px, steps lift 8px (both swapping their rim lights), work panels tilt up to 8 degrees with glare and their screenshot scales 1.04.
+- **Corner Style:** 20px.
+- **Background:** white on white or on sky.
+- **Shadow Strategy:** rest shadow, lift on hover (see Elevation).
+- **Border:** 1px hairline.
+- **Internal Padding:** 28px (services cells 30px with 56px bottom for the arrow).
+- **Services grid:** one 20px panel divided into cells by hairlines; each cell is a link with an 800 title, a slate description and a cobalt arrow pinned bottom-left that slides 5px on hover while the cell tints #F7F9FF.
+- **Way card:** title, description and a "fit" line pinned to the bottom above a hairline in deep cobalt 700.
+- **Guide card:** pastel icon well, 800 title, quiet audience line; hover raises 3px with the rest shadow.
+
+### Steps
+Four columns joined by a 2px cobalt to violet to coral line at 35% opacity. Each number is a 48px white circle with a 2px ring stepping cobalt, indigo, violet, coral and a 6px sky halo.
+
+### Statement band
+A 32px-radius navy panel lit by a cobalt glow top-left and a coral glow bottom-right; a muted periwinkle lead-in and a white 800 turn line with its emphasis in night cobalt.
 
 ### Inputs / Fields
-- **Style:** Ground background, 1.5px Hairline Strong border, square, Manrope 500 18px, padding 13px 14px, cobalt caret. Labels in the 13px uppercase label face in Mist above.
-- **Focus:** border turns cobalt, background drops to Ground Deep, no outline ring.
-- **Error:** Signal Error border on user-invalid; error messages in Signal Error, success messages in cobalt.
+- **Style:** 12px radius, 1.5px field stroke, field ground, 16px 500 ink text, cobalt caret; labels are 14px 700 above with optional hints in 500 quiet slate.
+- **Focus:** cobalt border, white ground, 4px cobalt ring; no outline.
+- **Error:** border #C2412F after user interaction; status lines in #B3321F (error) or #1E7A4C (success), 600.
+
+### Chips
+Checkbox chips as pills with a 1.5px field stroke and 14px 600 slate text; checked fills cobalt with white text; focus shows the cobalt outline on the pill.
 
 ### Navigation
-Sticky 72px bar on Ground at 86% with a 14px backdrop blur and a hairline bottom. The navy-and-blue logo (edgevyn-logo-dark.png) sits left at 30px tall; Mist uppercase links right turn navy on hover with a 2px cobalt underline growing from the left; the cobalt CTA comes last. Under 900px the links collapse behind a square 44px burger into a Ground Deep drop-down of 22px bold rows. The footer uses the white-and-blue logo (edgevyn-logo.png) at 40px on navy.
+Logo left, pill links in 15px 600 slate (hover: ink on a 5% ink tint), Book a call solid button right. Transparent over the hero, frosted white (86%, blur 14px) with a hairline once scrolled. Under 860px a two-bar toggle opens a white drop panel with 17px links and a full-width cobalt call to action.
 
-### Product Window (signature)
-A white window with a Ground Deep title bar (three dots, the first cobalt, then the product URL in the label face) over a real screenshot, edged by the two-light rim and floated on Deep Drop. Three windows stack at 70, 140 and 210px depth in the hero; each pushes 40px closer on hover. A cobalt media card anchors the stage's lower right.
+### Footer
+White, hairline top, 56px top padding; brand column with logo and a quiet blurb, three link columns headed in 14px 800 ink with 15px slate links that turn deep cobalt and underline on hover, and a full-width small print row under a hairline.
 
-### Practices Accordion
-A 2px navy rule opens a list of hairline rows. Hovering a row tints it with cobalt at 4%, indents its head 14px and turns it cobalt; the square plus icon rotates into a cobalt-filled minus when open, and the open row reveals text, tags and a screenshot tilted -8 degrees in Y that flattens on hover. Photographs in the panel are greyscale. One row open at a time.
+### Pen-stroke emphasis (signature)
+Emphasised words turn cobalt and sit on a hand-drawn coral stroke (an SVG path, 5px round-capped, slightly rising left to right) sized 0.2em tall under the text, cloned per line fragment so a wrapped phrase gets one stroke per line. In the hero it draws in from 0 to full width after the words land.
 
-### Statement Band
-A full-bleed navy band in Display type. Each old-tool line is set in On-Navy Soft and struck through by a thin coral bar drawn left to right as the band scrolls in; the final line, the turn, stands unstruck in On-Navy.
-
-### Process Steps
-Four rim-lit white steps, each led by an outlined cobalt numeral 01 to 04, a title, short text and a Coral Deep "Out:" line. A 4px track beneath fills with a coral-to-cobalt gradient as the steps scroll past.
-
-### Stack Ring
-Stack names on a slowly turning 3D ring, alternating navy, cobalt and Coral Deep, masked to fade at both edges and hidden as they turn past about 65 degrees. Whichever name faces the visitor lights its row in the adjacent list (cobalt tint at 10%, 12px indent, cobalt underline). It turns only while on screen.
-
-### Hero Wave Field
-A WebGL grid of round points behind the hero (Three.js r149) that ripples continuously and rises under the pointer, drawn under the Ink Field Rule. The camera lifts slightly as the hero scrolls away. It pauses when the hero leaves the screen and renders one still frame under reduced motion; without WebGL the light hero stands on its own.
-
-### Intro Film
-The client's own film plays once per browser session on an Intro Navy overlay, inside a centred 16:9 frame (width min(100vw, 100vh x 16/9), video cover-fitted), so any letterboxing is the film's own navy. A small Intro Navy patch masks the exporter's corner mark (left 87.8%, top 91.2%, 11.8% x 7.6% of the frame). The film runs at 2.2x speed; a 3px cobalt progress line along the bottom tracks film time to the 3.6s mark, and a square Skip button sits top right (Escape also skips). Once film time reaches 3.6s and the page has loaded, or at a 4000ms safety cap, the overlay lifts away as a curtain (clip-path inset to the top, 0.7s, cubic-bezier(0.76, 0, 0.24, 1)), is removed 750ms later, and the hero entrance begins. Skipped entirely under reduced motion.
+### Motion grammar
+- **Ease:** cubic-bezier(.16, 1, .3, 1) for everything that settles.
+- **Hero assembly:** headline words rise 0.45em from a 2 degree tilt and 8px blur, 70ms apart; subline and actions fade up 14px at 0.55s and 0.7s; the pen stroke draws at 1s; pills pop in from 0.9s; windows rise 40px over 1.1s.
+- **Below the fold:** each section block fades up 18px once over 0.9s when it enters.
+- **Loops:** finite (pill bob x4, live-dot ping x6, one product cycle that settles on School ERP) and paused when the hero leaves view.
+- **Pointer:** the hero stage tilts up to 5 degrees and pills drift; both return on pointer leave.
+- **Reduced motion:** all animation and transition off; the settled state is shown, and a safety class settles the hero if animations never run.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** fill every action with Cobalt (#2B5FD9) and set its text in white; hover to Cobalt Deep (#1E4BB8).
-- **Do** edge raised panels with the two-light rim: 1px transparent border, border-box gradient coral, faint navy at 38 to 62%, cobalt; swap the lights on hover.
-- **Do** set headings in uppercase Chakra Petch 700 at -0.01em with line-height 0.88 to 1.05, and emphasise words with the cobalt highlighter bar and white letters.
-- **Do** use Coral Deep (#B8402F), not Coral, for any small coral text on the light ground.
-- **Do** keep corners square (0px) on every control and panel.
-- **Do** run sections full bleed inside the clamp(16px, 4vw, 72px) gutter so all content shares one left edge.
-- **Do** bring sections in by position and tilt (rise about 70px, untilt from -18 degrees, expo-out over 1.1s) with content fully visible from the first frame.
-- **Do** pause continuous effects (wave field, stack ring) when offscreen, and make every effect static under reduced motion.
-- **Do** size hero type and the hero CTA by min(vw, vh) so the action stays in the first viewport on short wide screens.
-- **Do** use the navy logo on light grounds and the white logo on navy.
+- **Do** keep cobalt as the only filled action colour, on pill buttons of 44px minimum height.
+- **Do** set every heading 34px and above in Manrope 800 with -0.035 to -0.04em tracking.
+- **Do** show real product screenshots in browser frames as the main imagery.
+- **Do** use white 20px panels with a hairline and the navy-tinted rest shadow, lifting on hover only for grid cards.
+- **Do** put icons in round pastel wells, each with its own darker ink, drawn as 1.75-stroke line icons.
+- **Do** keep motion rise-and-settle with the shared ease, loops finite, and everything off under reduced motion.
 
 ### Don't:
-- **Don't** fill controls with coral or put navy text on cobalt.
-- **Don't** add coloured blurred glows, gradient text or glassmorphism cards; colour light comes only from the rim, the field, strikes and lines.
-- **Don't** add kickers or eyebrow labels above headings.
-- **Don't** number sections; the 01 to 04 process numerals are the only numbering.
-- **Don't** use side-stripe accents on cards or rounded corners anywhere.
-- **Don't** use any shadow other than the navy-tinted Deep Drop, and only for objects floating in depth.
-- **Don't** add dark grounds beyond the navy statement band and footer.
-- **Don't** use Intro Navy (#000631) outside the intro film overlay.
+- **Don't** fill text with gradients; emphasis is a cobalt word, optionally on the coral pen stroke.
+- **Don't** use coral as a button, a fill or running text.
+- **Don't** use uppercase, wide-tracked labels or small kickers above headings.
+- **Don't** use square corners, hard offset shadows or black/grey shadows.
+- **Don't** bring back the dark kinetic marquee hero or a busy split hero.
+- **Don't** add a second typeface.

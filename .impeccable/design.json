@@ -1,188 +1,194 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-26T00:00:00Z",
+  "generatedAt": "2026-12-13T00:00:00Z",
   "title": "Design System: Edgevyn",
   "extensions": {
     "colorMeta": {
-      "accent": { "role": "primary", "displayName": "Cobalt", "canonical": "#2B5FD9", "tonalRamp": ["#0A1838", "#11275C", "#183A86", "#1E4BB8", "#2B5FD9", "#5A84E4", "#97B2EF", "#D6E2FA"] },
-      "accent-deep": { "role": "primary", "displayName": "Cobalt Deep", "canonical": "#1E4BB8", "tonalRamp": ["#0A1838", "#11275C", "#183A86", "#1E4BB8", "#2B5FD9", "#5A84E4", "#97B2EF", "#D6E2FA"] },
-      "on-accent": { "role": "primary", "displayName": "On-Accent", "canonical": "#FFFFFF", "tonalRamp": ["#0B1530", "#2A3650", "#4A5670", "#7A8498", "#A9B1C2", "#E3E9F3", "#F6F8FC", "#FFFFFF"] },
-      "second": { "role": "secondary", "displayName": "Coral", "canonical": "#FF6B5B", "tonalRamp": ["#3A0F0A", "#5E1A12", "#8A2A1E", "#B8402F", "#E5573F", "#FF6B5B", "#FFA196", "#FFD8D2"] },
-      "second-soft": { "role": "secondary", "displayName": "Coral Deep", "canonical": "#B8402F", "tonalRamp": ["#3A0F0A", "#5E1A12", "#8A2A1E", "#B8402F", "#E5573F", "#FF6B5B", "#FFA196", "#FFD8D2"] },
-      "bg": { "role": "neutral", "displayName": "Ground", "canonical": "#F6F8FC", "tonalRamp": ["#0B1530", "#2A3650", "#4A5670", "#7A8498", "#A9B1C2", "#E3E9F3", "#EBF0F8", "#F6F8FC"] },
-      "bg-deep": { "role": "neutral", "displayName": "Ground Deep", "canonical": "#EBF0F8", "tonalRamp": ["#0B1530", "#2A3650", "#4A5670", "#7A8498", "#A9B1C2", "#E3E9F3", "#EBF0F8", "#F6F8FC"] },
-      "surface": { "role": "neutral", "displayName": "Surface", "canonical": "#FFFFFF", "tonalRamp": ["#0B1530", "#2A3650", "#4A5670", "#7A8498", "#A9B1C2", "#E3E9F3", "#F6F8FC", "#FFFFFF"] },
-      "surface-2": { "role": "neutral", "displayName": "Bezel", "canonical": "#E3E9F3", "tonalRamp": ["#0B1530", "#2A3650", "#4A5670", "#7A8498", "#A9B1C2", "#E3E9F3", "#EBF0F8", "#F6F8FC"] },
-      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "rgba(11, 21, 48, 0.10)", "tonalRamp": ["rgba(11,21,48,0.04)", "rgba(11,21,48,0.06)", "rgba(11,21,48,0.10)", "rgba(11,21,48,0.16)", "rgba(11,21,48,0.22)", "rgba(11,21,48,0.35)", "rgba(11,21,48,0.5)", "rgba(11,21,48,0.7)"] },
-      "line-strong": { "role": "neutral", "displayName": "Hairline Strong", "canonical": "rgba(11, 21, 48, 0.22)", "tonalRamp": ["rgba(11,21,48,0.04)", "rgba(11,21,48,0.06)", "rgba(11,21,48,0.10)", "rgba(11,21,48,0.16)", "rgba(11,21,48,0.22)", "rgba(11,21,48,0.35)", "rgba(11,21,48,0.5)", "rgba(11,21,48,0.7)"] },
-      "text": { "role": "neutral", "displayName": "Navy Ink", "canonical": "#0B1530", "tonalRamp": ["#050A18", "#0B1530", "#2A3650", "#4A5670", "#7A8498", "#A9B1C2", "#E3E9F3", "#F6F8FC"] },
-      "mist": { "role": "neutral", "displayName": "Mist", "canonical": "#4A5670", "tonalRamp": ["#050A18", "#0B1530", "#2A3650", "#4A5670", "#7A8498", "#A9B1C2", "#E3E9F3", "#F6F8FC"] },
-      "navy": { "role": "neutral", "displayName": "Navy", "canonical": "#0B1530", "tonalRamp": ["#050A18", "#0B1530", "#2A3650", "#4A5670", "#7A8498", "#A9B1C2", "#E3E9F3", "#F6F8FC"] },
-      "on-navy": { "role": "neutral", "displayName": "On-Navy", "canonical": "#F2F5FB", "tonalRamp": ["#0B1530", "#2A3650", "#4A5670", "#7A8498", "#A9B1C2", "#D3DAE6", "#E6EBF4", "#F2F5FB"] },
-      "on-navy-soft": { "role": "neutral", "displayName": "On-Navy Soft", "canonical": "rgba(242, 245, 251, 0.72)", "tonalRamp": ["rgba(242,245,251,0.08)", "rgba(242,245,251,0.14)", "rgba(242,245,251,0.24)", "rgba(242,245,251,0.35)", "rgba(242,245,251,0.5)", "rgba(242,245,251,0.62)", "rgba(242,245,251,0.72)", "rgba(242,245,251,0.9)"] },
-      "intro-navy": { "role": "neutral", "displayName": "Intro Navy", "canonical": "#000631", "tonalRamp": ["#00020f", "#000631", "#0a1350", "#1a2470", "#2f3a91", "#5560b0", "#8a92cf", "#c8ccec"] },
-      "signal-error": { "role": "neutral", "displayName": "Signal Error", "canonical": "#C62828", "tonalRamp": ["#330909", "#5a1010", "#851818", "#C62828", "#DE4F4F", "#EC8282", "#F5B5B5", "#FCE3E3"] }
+      "ink": { "role": "neutral", "displayName": "Night Navy Ink", "canonical": "#0B1530", "tonalRamp": ["#050A18", "#0B1530", "#1B2747", "#3A4566", "#5B6585", "#8C94AE", "#C3CBE6", "#EEF1FA"] },
+      "ink-2": { "role": "neutral", "displayName": "Slate Ink", "canonical": "#3A4566", "tonalRamp": ["#0B1530", "#1B2747", "#2A3556", "#3A4566", "#5B6585", "#8C94AE", "#C3CBE6", "#EEF1FA"] },
+      "ink-3": { "role": "neutral", "displayName": "Quiet Slate", "canonical": "#5B6585", "tonalRamp": ["#0B1530", "#1B2747", "#3A4566", "#5B6585", "#7A83A0", "#A3AAC2", "#D0D5E6", "#F0F2F8"] },
+      "cobalt": { "role": "primary", "displayName": "Signal Cobalt", "canonical": "#2B5FD9", "tonalRamp": ["#0A1838", "#11275C", "#183A86", "#1E4BB8", "#2B5FD9", "#5A84E4", "#9DB7FF", "#DCE6FF"] },
+      "cobalt-deep": { "role": "primary", "displayName": "Deep Cobalt", "canonical": "#1E4BB8", "tonalRamp": ["#0A1838", "#11275C", "#183A86", "#1E4BB8", "#2B5FD9", "#5A84E4", "#9DB7FF", "#DCE6FF"] },
+      "violet": { "role": "tertiary", "displayName": "Dusk Violet", "canonical": "#6A4FD6", "tonalRamp": ["#1A1240", "#2C1F6E", "#3F2C9E", "#5238C2", "#6A4FD6", "#8F7AE2", "#BDB0EF", "#E8E1FF"] },
+      "coral": { "role": "secondary", "displayName": "Pen Coral", "canonical": "#E5533F", "tonalRamp": ["#3A120C", "#6B2016", "#962E20", "#B8402F", "#E5533F", "#EE8577", "#F6B9AF", "#FFE3DD"] },
+      "sky": { "role": "neutral", "displayName": "Pale Sky", "canonical": "#F4F5FF", "tonalRamp": ["#8C94AE", "#B5BCD6", "#D9DEF0", "#E2E6F3", "#ECEFFD", "#F4F5FF", "#F8F9FF", "#FFFFFF"] },
+      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "#E2E6F3", "tonalRamp": ["#5B6585", "#8C94AE", "#B9C2DE", "#C3CBE6", "#D5DBEC", "#E2E6F3", "#EEF1FA", "#F7F8FC"] },
+      "line-strong": { "role": "neutral", "displayName": "Hairline Strong", "canonical": "#C3CBE6" },
+      "field-stroke": { "role": "neutral", "displayName": "Field Stroke", "canonical": "#D5DBEC" },
+      "field-bg": { "role": "neutral", "displayName": "Field Ground", "canonical": "#FBFCFF" },
+      "chrome": { "role": "neutral", "displayName": "Window Chrome", "canonical": "#F7F8FC" },
+      "white": { "role": "neutral", "displayName": "White", "canonical": "#FFFFFF" },
+      "cobalt-on-navy": { "role": "primary", "displayName": "Night Cobalt", "canonical": "#9DB7FF" },
+      "well-cobalt": { "role": "neutral", "displayName": "Cobalt Well", "canonical": "#DCE6FF" },
+      "well-coral": { "role": "neutral", "displayName": "Coral Well", "canonical": "#FFE3DD" },
+      "well-coral-ink": { "role": "neutral", "displayName": "Coral Well Ink", "canonical": "#B8402F" },
+      "well-violet": { "role": "neutral", "displayName": "Violet Well", "canonical": "#E8E1FF" },
+      "well-violet-ink": { "role": "neutral", "displayName": "Violet Well Ink", "canonical": "#5238C2" },
+      "well-rose": { "role": "neutral", "displayName": "Rose Well", "canonical": "#FFE1EC" },
+      "well-rose-ink": { "role": "neutral", "displayName": "Rose Well Ink", "canonical": "#B3275F" },
+      "well-amber": { "role": "neutral", "displayName": "Amber Well", "canonical": "#FFEFD6" },
+      "well-amber-ink": { "role": "neutral", "displayName": "Amber Well Ink", "canonical": "#9A5A0B" },
+      "well-green": { "role": "neutral", "displayName": "Green Well", "canonical": "#DDF3E8" },
+      "well-green-ink": { "role": "neutral", "displayName": "Green Well Ink", "canonical": "#1E7A4C" }
     },
     "typographyMeta": {
-      "display-xl": { "displayName": "Display XL", "purpose": "The closing call only." },
-      "hero": { "displayName": "Hero", "purpose": "The hero headline; sized by min(vw, vh) so short wide screens keep the action in view." },
-      "display": { "displayName": "Display", "purpose": "Section headings, the statement band, outlined process numerals." },
-      "statement": { "displayName": "Statement", "purpose": "The sentence-case who-we-are paragraph that lights word by word on scroll." },
-      "title": { "displayName": "Title", "purpose": "Practice names, card and step titles, fact headings, media card title, contact CTA." },
-      "cta-hero": { "displayName": "CTA Hero", "purpose": "The hero's full-width Book a call block, height-aware like the headline." },
-      "nav": { "displayName": "Nav", "purpose": "Uppercase menu links (400) and the nav CTA (700)." },
-      "label": { "displayName": "Label", "purpose": "Uppercase 13px tags, field labels, window titles, work category lines, step outputs, footer heads." },
-      "body": { "displayName": "Body", "purpose": "Reading text, 18px/1.6 with tabular numerals." },
-      "body-sm": { "displayName": "Body Small", "purpose": "Section subs, card descriptions, fact and step text." }
+      "display": { "displayName": "Display", "purpose": "The hero H1 only." },
+      "statement": { "displayName": "Statement", "purpose": "The turn line on the navy band." },
+      "headline": { "displayName": "Headline", "purpose": "Section H2s, centred with a lead." },
+      "title": { "displayName": "Title", "purpose": "Card, step and guide headings (19 to 23px)." },
+      "lead": { "displayName": "Lead", "purpose": "Paragraph under a section headline, ink-2." },
+      "body": { "displayName": "Body", "purpose": "Running text; 16px under 640px." },
+      "body-sm": { "displayName": "Body small", "purpose": "Card descriptions." },
+      "label": { "displayName": "Label", "purpose": "Buttons, pills, tab names, row labels; sentence case." },
+      "label-sm": { "displayName": "Label small", "purpose": "Field labels, chips, float pills, footer heads." }
     },
     "shadows": [
-      { "name": "deep-drop", "value": "0 30px 60px -28px rgba(11, 21, 48, 0.35), 0 2px 0 rgba(11, 21, 48, 0.06)", "purpose": "Soft navy-tinted drop grounding objects in depth: hero product windows, the hero media card, work cards, tilted accordion screenshots." },
-      { "name": "two-light-rim", "value": "border: 1px solid transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(var(--ang, 135deg), #FF6B5B, rgba(11,21,48,0.08) 38%, rgba(11,21,48,0.08) 62%, #2B5FD9) border-box", "purpose": "The edge of every raised panel; hover turns --ang to 315deg (registered with @property, 0.6s) to swap the lights; on work panels the angle follows the pointer." },
-      { "name": "glare", "value": "radial-gradient(600px circle at var(--gx) var(--gy), rgba(243, 244, 246, 0.24), transparent 45%)", "purpose": "Pale specular following the pointer across a work panel's screenshot on hover." }
+      { "name": "rest", "value": "0 1px 2px rgba(11,21,48,.05), 0 12px 32px -12px rgba(11,21,48,.16)", "purpose": "Cards and the services grid at rest; pills and guides on hover." },
+      { "name": "lift", "value": "0 2px 4px rgba(11,21,48,.06), 0 24px 48px -18px rgba(11,21,48,.24)", "purpose": "Showcase browser, booking form, ways on hover." },
+      { "name": "window", "value": "0 2px 4px rgba(11,21,48,.05), 0 40px 70px -30px rgba(11,21,48,.35)", "purpose": "Hero product windows." },
+      { "name": "float", "value": "0 14px 30px -16px rgba(11,21,48,.35)", "purpose": "Floating label pills." },
+      { "name": "note", "value": "0 18px 36px -16px rgba(11,21,48,.28)", "purpose": "Activity notes." },
+      { "name": "cobalt-glow", "value": "0 8px 20px -8px rgba(43,95,217,.55)", "purpose": "Under filled cobalt buttons only; 0 12px 26px -10px rgba(43,95,217,.6) on hover." },
+      { "name": "ring", "value": "0 0 0 4px rgba(43,95,217,.14)", "purpose": "Focused field and (at .12) selected tab." }
     ],
     "motion": [
-      { "name": "ease-standard", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Default easing for hovers, tilts, lifts, rim swaps and underline grows (expo-out character)." },
-      { "name": "ease-curtain", "value": "cubic-bezier(0.76, 0, 0.24, 1)", "purpose": "The intro overlay's 0.7s clip-path lift (overlay removed 750ms after)." },
-      { "name": "intro-timing", "value": "playbackRate 2.2; lift when film time >= 3.6s and page loaded; safety cap 4000ms", "purpose": "Keeps the once-per-session intro short." },
-      { "name": "highlight-wipe", "value": "background-size 0% to 100% 0.84em, text #0B1530 to #FFFFFF, 0.8s expo.out (hero: delay 0.55s, stagger 0.14s; contact: at 65% viewport)", "purpose": "The cobalt highlighter bar wiping in behind marked words." },
-      { "name": "section-rise", "value": "y 70px, rotateX -18deg to 0, 1.1s expo.out, stagger 0.1s, at 82% viewport", "purpose": "Section entrances by position and tilt; content is never hidden by opacity." },
-      { "name": "hero-recede", "value": "--recede 0 to 1 scrubbed over the hero: translateY -70px, translateZ -280px, rotateX +16deg, rotateY -26deg", "purpose": "The hero window stack pulls back in depth as the page scrolls." },
-      { "name": "pointer-tilt", "value": "hero stack rotateY -16deg +/- 11deg, rotateX 8deg +/- 7deg; work panels up to 8deg Y, 6deg X; 0.5 to 0.6s transition", "purpose": "Depth answers the pointer on fine-pointer devices only." },
-      { "name": "smooth-scroll", "value": "Lenis lerp 0.1, driven by the GSAP ticker; anchor scroll 1.4s", "purpose": "Ties scroll-scrubbed effects together; stopped during the intro." },
-      { "name": "reduced-motion", "value": "all transitions 0.01ms; no GSAP; field renders one still frame; ring and intro skipped", "purpose": "The page reads complete and still." }
+      { "name": "ease", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Every settling transition and entrance." },
+      { "name": "state", "value": ".2s to .3s", "purpose": "Hover and state transitions on buttons, pills, cards." },
+      { "name": "word-rise", "value": "word .9s ease, 70ms stagger, from translateY(.45em) rotate(2deg) blur(8px)", "purpose": "Hero headline assembly." },
+      { "name": "fade-up", "value": "fadeup .9s ease, from translateY(14px)", "purpose": "Hero subline (.55s) and actions (.7s)." },
+      { "name": "pen-draw", "value": "draw 1s ease 1s, background-size 0% to 100%", "purpose": "Coral pen stroke under the hero emphasis." },
+      { "name": "pill-pop", "value": "flin .8s ease from scale .6, delay .9s + d*.25s", "purpose": "Floating label pills entering." },
+      { "name": "bob", "value": "bob 6s ease-in-out x4, -10px and +/-2deg", "purpose": "Floating pill idle loop, finite." },
+      { "name": "window-rise", "value": "rise 1.1s ease from translate 0 40px", "purpose": "Hero windows entering; sides delayed .15s." },
+      { "name": "ping", "value": "ping 1.8s ease x6", "purpose": "Live dot on activity notes." },
+      { "name": "reveal", "value": "opacity 0 + translateY(18px) to settled over .9s, once", "purpose": "One fade-and-rise per section below the hero." },
+      { "name": "pointer-lean", "value": "stage rotateY up to 5deg, rotateX up to 4deg; pills drift up to 30px * d; .8s to .9s ease back", "purpose": "Hero depth response to pointer." },
+      { "name": "reduced-motion", "value": "all animation none, transitions .01ms", "purpose": "Settled state only." }
     ],
     "breakpoints": [
-      { "name": "phone", "value": "560px" },
-      { "name": "tablet", "value": "900px" },
-      { "name": "steps-two-up", "value": "1100px" },
-      { "name": "short-desktop", "value": "(min-width: 901px) and (max-height: 820px)" }
+      { "name": "lg", "value": "1080px", "purpose": "Floats hide, grids go 2-up, booking card stacks." },
+      { "name": "md", "value": "860px", "purpose": "Nav becomes a drop panel; footer 2-up." },
+      { "name": "sm", "value": "640px", "purpose": "Single column, full-width hero buttons, scrolling tabs." }
     ]
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "Solid Button",
       "kind": "button",
-      "refersTo": "button-primary",
-      "description": "Nav CTA: the cobalt action fill with white text and a sliding chevron.",
-      "html": "<a class=\"ds-btn-primary\" href=\"#\">Book a call <svg class=\"ds-chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg></a>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px; font-family: var(--display, 'Chakra Petch', sans-serif); font-weight: 700; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; color: #FFFFFF; background: #2B5FD9; border: 0; border-radius: 0; cursor: pointer; transition: background-color 0.25s cubic-bezier(0.16,1,0.3,1), transform 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { background: #1E4BB8; } .ds-btn-primary:hover .ds-chev { transform: translateX(4px); } .ds-btn-primary:active { transform: translateY(1px) scale(0.99); } .ds-btn-primary:focus-visible { outline: 2px solid #2B5FD9; outline-offset: 3px; } .ds-chev { width: 0.9em; height: 0.9em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: square; transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); }"
+      "refersTo": "button-solid",
+      "description": "Cobalt pill for every primary action, with an optional arrow that slides on hover.",
+      "html": "<a class=\"ds-btn ds-btn-solid\" href=\"#\">Book a call <svg class=\"ds-i\" viewBox=\"0 0 24 24\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: Manrope, system-ui, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: -.005em; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: background-color .25s cubic-bezier(.16,1,.3,1), border-color .25s cubic-bezier(.16,1,.3,1), transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s cubic-bezier(.16,1,.3,1); } .ds-btn-solid { background: #2B5FD9; color: #fff; box-shadow: 0 8px 20px -8px rgba(43,95,217,.55); } .ds-btn-solid:hover { background: #1E4BB8; transform: translateY(-1px); box-shadow: 0 12px 26px -10px rgba(43,95,217,.6); } .ds-btn-solid:active { transform: translateY(0); } .ds-btn:focus-visible { outline: 3px solid #2B5FD9; outline-offset: 3px; } .ds-i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s cubic-bezier(.16,1,.3,1); } .ds-btn:hover .ds-i { transform: translateX(3px); }"
     },
     {
-      "name": "Block CTA",
+      "name": "Line Button",
       "kind": "button",
-      "refersTo": "button-block",
-      "description": "Full-width hero and form action, sized by min(vw, vh).",
-      "html": "<button class=\"ds-btn-block\" type=\"button\">Book a call <svg class=\"ds-chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg></button>",
-      "css": ".ds-btn-block { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; padding: clamp(14px, 2.2vh, 22px) 24px; font-family: var(--display, 'Chakra Petch', sans-serif); font-weight: 700; font-size: clamp(22px, min(2.4vw, 3.6vh), 36px); letter-spacing: 0.04em; text-transform: uppercase; color: #FFFFFF; background: #2B5FD9; border: 0; border-radius: 0; cursor: pointer; transition: background-color 0.25s cubic-bezier(0.16,1,0.3,1), transform 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-btn-block:hover { background: #1E4BB8; } .ds-btn-block:hover .ds-chev { transform: translateX(4px); } .ds-btn-block:active { transform: translateY(1px) scale(0.99); } .ds-btn-block:focus-visible { outline: 2px solid #2B5FD9; outline-offset: 3px; } .ds-chev { width: 0.9em; height: 0.9em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: square; transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); }"
+      "refersTo": "button-line",
+      "description": "Outline pill for the secondary action beside a solid button.",
+      "html": "<a class=\"ds-btn-line\" href=\"#\">See our products</a>",
+      "css": ".ds-btn-line { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 20px; border-radius: 999px; font-family: Manrope, system-ui, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: -.005em; text-decoration: none; background: rgba(255,255,255,.7); color: #0B1530; border: 1.5px solid #C9D0E6; transition: border-color .25s cubic-bezier(.16,1,.3,1), background-color .25s cubic-bezier(.16,1,.3,1); } .ds-btn-line:hover { border-color: #0B1530; background: #fff; } .ds-btn-line:focus-visible { outline: 3px solid #2B5FD9; outline-offset: 3px; }"
     },
     {
-      "name": "Ghost Button",
-      "kind": "button",
-      "refersTo": "button-ghost",
-      "description": "Outlined square button on Intro Navy (the intro Skip) that turns coral on hover.",
-      "html": "<div class=\"ds-ghost-wrap\"><button class=\"ds-btn-ghost\" type=\"button\">Skip intro</button></div>",
-      "css": ".ds-ghost-wrap { display: inline-block; padding: 24px; background: #000631; } .ds-btn-ghost { font-family: var(--display, 'Chakra Petch', sans-serif); font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #F2F5FB; background: #000631; border: 1px solid rgba(242,245,251,0.35); border-radius: 0; padding: 10px 16px; cursor: pointer; transition: border-color 0.2s, color 0.2s; } .ds-btn-ghost:hover { border-color: #FF6B5B; color: #FF6B5B; } .ds-btn-ghost:focus-visible { outline: 2px solid #FF6B5B; outline-offset: 3px; }"
-    },
-    {
-      "name": "Choice Chip",
-      "kind": "chip",
-      "refersTo": "chip",
-      "description": "Square checkbox chip in the booking form; selected fills cobalt with white text.",
-      "html": "<label class=\"ds-chip\"><input type=\"checkbox\" checked><span>Web app</span></label> <label class=\"ds-chip\"><input type=\"checkbox\"><span>Mobile app</span></label>",
-      "css": ".ds-chip { position: relative; display: inline-block; cursor: pointer; } .ds-chip input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .ds-chip span { display: inline-block; padding: 10px 14px; border: 1.5px solid rgba(11,21,48,0.22); border-radius: 0; font-family: var(--body, Manrope, sans-serif); font-weight: 600; font-size: 15px; color: #0B1530; transition: background-color 0.2s, border-color 0.2s, color 0.2s; } .ds-chip:hover span { border-color: #2B5FD9; } .ds-chip input:checked + span { background: #2B5FD9; border-color: #2B5FD9; color: #FFFFFF; } .ds-chip input:focus-visible + span { outline: 2px solid #2B5FD9; outline-offset: 2px; }"
-    },
-    {
-      "name": "Text Field",
-      "kind": "input",
-      "refersTo": "input",
-      "description": "Square field on Ground with an uppercase Mist label; focus turns the border cobalt.",
-      "html": "<label class=\"ds-field\"><span>Your name</span><input type=\"text\" placeholder=\"Name\"></label>",
-      "css": ".ds-field { display: grid; gap: 6px; } .ds-field > span { font-family: var(--display, 'Chakra Petch', sans-serif); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5670; } .ds-field input { width: 100%; font: 500 18px/1.4 var(--body, Manrope, sans-serif); color: #0B1530; background: #F6F8FC; border: 1.5px solid rgba(11,21,48,0.22); border-radius: 0; padding: 13px 14px; caret-color: #2B5FD9; transition: border-color 0.2s, background-color 0.2s; } .ds-field input:hover { border-color: #4A5670; } .ds-field input:focus { outline: none; border-color: #2B5FD9; background: #EBF0F8; } .ds-field input:user-invalid { border-color: #C62828; }"
-    },
-    {
-      "name": "Navigation Bar",
+      "name": "Navigation",
       "kind": "nav",
-      "refersTo": "button-primary",
-      "description": "Sticky blurred light bar: Mist uppercase links with a growing cobalt underline, cobalt CTA last.",
-      "html": "<nav class=\"ds-nav\"><strong class=\"ds-nav-logo\">edgevyn</strong><div class=\"ds-nav-menu\"><a href=\"#\">About</a><a href=\"#\">Services</a><a href=\"#\">Work</a></div><a class=\"ds-nav-cta\" href=\"#\">Book a call</a></nav>",
-      "css": ".ds-nav { display: flex; align-items: center; gap: 28px; height: 72px; padding: 0 clamp(16px, 4vw, 72px); background: rgba(246,248,252,0.86); backdrop-filter: blur(14px) saturate(1.3); border-bottom: 1px solid rgba(11,21,48,0.10); color: #0B1530; } .ds-nav-logo { font-family: var(--body, Manrope, sans-serif); font-size: 22px; } .ds-nav-menu { margin-left: auto; display: flex; gap: 6px; } .ds-nav-menu a { position: relative; padding: 8px 12px; font-family: var(--display, 'Chakra Petch', sans-serif); font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; color: #4A5670; transition: color 0.2s; } .ds-nav-menu a::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; background: #2B5FD9; transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.35s cubic-bezier(0.16,1,0.3,1); } .ds-nav-menu a:hover { color: #0B1530; } .ds-nav-menu a:hover::after { transform: scaleX(1); } .ds-nav-menu a:focus-visible { outline: 2px solid #2B5FD9; outline-offset: 3px; } .ds-nav-cta { padding: 12px 18px; font-family: var(--display, 'Chakra Petch', sans-serif); font-weight: 700; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; color: #FFFFFF; background: #2B5FD9; transition: background-color 0.25s; } .ds-nav-cta:hover { background: #1E4BB8; }"
+      "refersTo": "nav-link",
+      "description": "Slim 76px bar: logo left, pill links, cobalt call to action right; frosted once scrolled.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-logo\">Edgevyn</span><span class=\"ds-nav-menu\"><a href=\"#\">Products</a><a href=\"#\">Services</a><a href=\"#\">About</a><a href=\"#\">Guides</a></span><a class=\"ds-nav-cta\" href=\"#\">Book a call</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 32px; height: 76px; padding: 0 24px; background: rgba(255,255,255,.86); backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 #E2E6F3; font-family: Manrope, system-ui, sans-serif; } .ds-nav-logo { font-weight: 800; font-size: 20px; letter-spacing: -.03em; color: #0B1530; } .ds-nav-menu { display: flex; gap: 6px; margin-left: auto; } .ds-nav-menu a { padding: 8px 14px; border-radius: 999px; font-size: 15px; font-weight: 600; color: #3A4566; text-decoration: none; transition: color .2s, background-color .2s; } .ds-nav-menu a:hover { color: #0B1530; background: rgba(11,21,48,.05); } .ds-nav-menu a:focus-visible, .ds-nav-cta:focus-visible { outline: 3px solid #2B5FD9; outline-offset: 3px; } .ds-nav-cta { padding: 10px 20px; border-radius: 999px; background: #2B5FD9; color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 20px -8px rgba(43,95,217,.55); } .ds-nav-cta:hover { background: #1E4BB8; }"
     },
     {
-      "name": "Rim-Lit Panel",
-      "kind": "card",
-      "refersTo": "panel",
-      "description": "White fact or step panel edged by the two-light rim; lifts and swaps its lights on hover.",
-      "html": "<div class=\"ds-panel\"><span class=\"ds-panel-num\">01</span><h3>Understand</h3><p>We start with the business problem, not the stack.</p><span class=\"ds-panel-out\">Out: a clear problem</span></div>",
-      "css": "@property --ds-ang { syntax: '<angle>'; inherits: false; initial-value: 135deg; } .ds-panel { --ds-ang: 135deg; display: flex; flex-direction: column; gap: 12px; max-width: 320px; padding: 30px 26px 28px; color: #0B1530; border: 1px solid transparent; border-radius: 0; background: linear-gradient(#FFFFFF, #FFFFFF) padding-box, linear-gradient(var(--ds-ang), #FF6B5B, rgba(11,21,48,0.08) 38%, rgba(11,21,48,0.08) 62%, #2B5FD9) border-box; transition: transform 0.5s cubic-bezier(0.16,1,0.3,1), --ds-ang 0.6s cubic-bezier(0.16,1,0.3,1); } .ds-panel:hover { transform: translateY(-8px); --ds-ang: 315deg; } .ds-panel-num { font-family: var(--display, 'Chakra Petch', sans-serif); font-weight: 700; font-size: 72px; line-height: 0.9; color: transparent; -webkit-text-stroke: 1.5px #2B5FD9; } .ds-panel h3 { margin: 8px 0 0; font-family: var(--display, 'Chakra Petch', sans-serif); font-weight: 700; font-size: 28px; line-height: 1.02; text-transform: uppercase; letter-spacing: -0.01em; } .ds-panel p { margin: 0; font-family: var(--body, Manrope, sans-serif); font-size: 16px; color: #4A5670; } .ds-panel-out { margin-top: auto; padding-top: 18px; font-family: var(--display, 'Chakra Petch', sans-serif); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #B8402F; }"
+      "name": "Trust Pill",
+      "kind": "chip",
+      "refersTo": "trust-pill",
+      "description": "Linked product name with a cobalt line icon, in the row under the hero.",
+      "html": "<a class=\"ds-trust\" href=\"#\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 10l9-5 9 5-9 5-9-5zM7 12v5c3 2 7 2 10 0v-5\"/></svg>Gradus Mind LMS</a>",
+      "css": ".ds-trust { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 10px 14px; border-radius: 999px; background: rgba(255,255,255,.75); border: 1px solid #E2E6F3; font-family: Manrope, system-ui, sans-serif; font-size: 15px; font-weight: 700; color: #0B1530; text-decoration: none; transition: border-color .2s, transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s cubic-bezier(.16,1,.3,1); } .ds-trust svg { width: 20px; height: 20px; fill: none; stroke: #2B5FD9; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; } .ds-trust:hover { border-color: #C3CBE6; transform: translateY(-2px); box-shadow: 0 1px 2px rgba(11,21,48,.05), 0 12px 32px -12px rgba(11,21,48,.16); } .ds-trust:focus-visible { outline: 3px solid #2B5FD9; outline-offset: 3px; }"
+    },
+    {
+      "name": "Floating Label Pill",
+      "kind": "custom",
+      "refersTo": "float-pill",
+      "description": "Decorative hero pill with a round pastel icon well; desktop only, bobs and drifts with the pointer.",
+      "html": "<span class=\"ds-fl\"><i class=\"ds-fl-ic\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 10l9-5 9 5-9 5-9-5zM7 12v5c3 2 7 2 10 0v-5\"/></svg></i>LMS</span>",
+      "css": ".ds-fl { display: inline-flex; align-items: center; gap: 9px; padding: 6px 14px 6px 6px; border-radius: 999px; background: rgba(255,255,255,.92); border: 1px solid #E2E6F3; box-shadow: 0 14px 30px -16px rgba(11,21,48,.35); font-family: Manrope, system-ui, sans-serif; font-size: 14px; font-weight: 800; letter-spacing: -.005em; color: #0B1530; animation: ds-bob 6s ease-in-out 4; } .ds-fl-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #DCE6FF; color: #1E4BB8; } .ds-fl-ic svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; } @keyframes ds-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } } @media (prefers-reduced-motion: reduce) { .ds-fl { animation: none; } }"
     },
     {
       "name": "Product Window",
-      "kind": "custom",
-      "refersTo": "panel",
-      "description": "Signature floating window: title bar with dots and URL over a screenshot, rim-lit, on the soft navy drop.",
-      "html": "<div class=\"ds-stage\"><a class=\"ds-win\" href=\"#\"><span class=\"ds-win-bar\"><i></i><i></i><i></i><span>lms.gradusmind.com</span></span><span class=\"ds-win-shot\"></span></a></div>",
-      "css": ".ds-stage { perspective: 1800px; padding: 32px; background: #F6F8FC; } .ds-win { display: block; width: 320px; text-decoration: none; border: 1px solid transparent; background: linear-gradient(#FFFFFF, #FFFFFF) padding-box, linear-gradient(135deg, #FF6B5B, rgba(11,21,48,0.08) 38%, rgba(11,21,48,0.08) 62%, #2B5FD9) border-box; box-shadow: 0 30px 60px -28px rgba(11,21,48,0.35), 0 2px 0 rgba(11,21,48,0.06); transform: rotateX(8deg) rotateY(-16deg); transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); } .ds-win:hover { transform: rotateX(8deg) rotateY(-16deg) translateZ(40px); } .ds-win:focus-visible { outline: 2px solid #2B5FD9; outline-offset: 3px; } .ds-win-bar { display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: #EBF0F8; border-bottom: 1px solid rgba(11,21,48,0.10); } .ds-win-bar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(11,21,48,0.2); } .ds-win-bar i:first-child { background: #2B5FD9; } .ds-win-bar span { margin-left: 8px; font-family: var(--display, 'Chakra Petch', sans-serif); font-size: 13px; color: #4A5670; } .ds-win-shot { display: block; aspect-ratio: 1200 / 692; background: linear-gradient(180deg, #E3E9F3, #FFFFFF); }"
-    },
-    {
-      "name": "Work Card",
       "kind": "card",
-      "refersTo": "work-card",
-      "description": "White plate with a cobalt top edge on the soft navy drop, set inside a tilting work panel.",
-      "html": "<div class=\"ds-work-card\"><h3>Cafe Studio</h3><p>Plan a cafe, count the seats, then walk through it in 3D.</p><a class=\"ds-work-link\" href=\"#\">Open the demo</a><span class=\"ds-work-index\">Food and hospitality</span></div>",
-      "css": ".ds-work-card { display: flex; flex-direction: column; gap: 10px; max-width: 420px; padding: 24px 26px 22px; background: #FFFFFF; border-top: 3px solid #2B5FD9; color: #0B1530; box-shadow: 0 30px 60px -28px rgba(11,21,48,0.35), 0 2px 0 rgba(11,21,48,0.06); } .ds-work-card h3 { margin: 0; font-family: var(--display, 'Chakra Petch', sans-serif); font-weight: 700; font-size: 30px; line-height: 1; text-transform: uppercase; letter-spacing: -0.01em; } .ds-work-card p { margin: 0; font-family: var(--body, Manrope, sans-serif); font-size: 16px; line-height: 1.5; color: #4A5670; } .ds-work-link { align-self: flex-start; display: inline-flex; gap: 8px; margin-top: 6px; padding: 8px 0 6px; font-family: var(--display, 'Chakra Petch', sans-serif); font-weight: 700; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; color: #2B5FD9; border-bottom: 2px solid #2B5FD9; transition: gap 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-work-link:hover { gap: 14px; } .ds-work-link:focus-visible { outline: 2px solid #2B5FD9; outline-offset: 3px; } .ds-work-index { padding-top: 12px; border-top: 1px solid rgba(11,21,48,0.10); font-family: var(--display, 'Chakra Petch', sans-serif); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5670; }"
+      "refersTo": "card",
+      "description": "Browser frame holding a real product screenshot: chrome bar, three dots, pill address.",
+      "html": "<figure class=\"ds-browser\"><div class=\"ds-browser-bar\"><i></i><i></i><i></i><span>gradusmind.com</span></div><div class=\"ds-browser-screen\"></div></figure>",
+      "css": ".ds-browser { margin: 0; max-width: 520px; border-radius: 20px; overflow: hidden; background: #fff; border: 1px solid rgba(11,21,48,.06); box-shadow: 0 2px 4px rgba(11,21,48,.06), 0 24px 48px -18px rgba(11,21,48,.24); font-family: Manrope, system-ui, sans-serif; } .ds-browser-bar { display: flex; align-items: center; gap: 7px; height: 42px; padding: 0 16px; background: #F7F8FC; border-bottom: 1px solid #E2E6F3; } .ds-browser-bar i { width: 11px; height: 11px; border-radius: 50%; background: #DCE0EC; } .ds-browser-bar span { margin-left: 14px; padding: 4px 14px; border-radius: 999px; background: #fff; border: 1px solid #E2E6F3; font-size: 13px; color: #5B6585; } .ds-browser-screen { aspect-ratio: 1200 / 692; background: linear-gradient(160deg, #EEF1FF, #F8F6FF 50%, #FFF2EF); }"
     },
     {
-      "name": "Statement Band",
+      "name": "Show Tab",
+      "kind": "chip",
+      "refersTo": "show-tab",
+      "description": "Product switcher tab with icon well, name and audience line; selected gets a cobalt ring.",
+      "html": "<button class=\"ds-tab\" aria-selected=\"true\"><span class=\"ds-mini\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 10l9-5 9 5-9 5-9-5z\"/></svg></span><span><b>Gradus Mind LMS</b><small>Colleges and academies</small></span></button> <button class=\"ds-tab\" aria-selected=\"false\"><span class=\"ds-mini ds-coral\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 20V9l8-5 8 5v11H4z\"/></svg></span><span><b>School ERP</b><small>Schools</small></span></button>",
+      "css": ".ds-tab { display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; border-radius: 16px; border: 1.5px solid #E2E6F3; background: #fff; font-family: Manrope, system-ui, sans-serif; text-align: left; cursor: pointer; color: #0B1530; transition: border-color .2s, background-color .2s, box-shadow .25s cubic-bezier(.16,1,.3,1); } .ds-tab b { display: block; font-size: 15px; font-weight: 700; line-height: 1.35; } .ds-tab small { display: block; font-size: 13px; color: #5B6585; line-height: 1.4; } .ds-tab:hover { border-color: #C3CBE6; } .ds-tab[aria-selected=\"true\"] { border-color: #2B5FD9; background: #F5F8FF; box-shadow: 0 0 0 4px rgba(43,95,217,.12); } .ds-tab:focus-visible { outline: 3px solid #2B5FD9; outline-offset: 3px; } .ds-mini { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #DCE6FF; color: #1E4BB8; } .ds-mini.ds-coral { background: #FFE3DD; color: #B8402F; } .ds-mini svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }"
+    },
+    {
+      "name": "Way Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White 20px panel with title, description and a deep cobalt fit line; lifts on hover.",
+      "html": "<article class=\"ds-way\"><h3>MVP sprint</h3><p>From an idea to a first version real users can try.</p><p class=\"ds-fit\">For new products and internal tools</p></article>",
+      "css": ".ds-way { display: flex; flex-direction: column; gap: 12px; max-width: 280px; padding: 28px; border-radius: 20px; background: #fff; border: 1px solid #E2E6F3; box-shadow: 0 1px 2px rgba(11,21,48,.05), 0 12px 32px -12px rgba(11,21,48,.16); font-family: Manrope, system-ui, sans-serif; color: #0B1530; transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s cubic-bezier(.16,1,.3,1); } .ds-way:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(11,21,48,.06), 0 24px 48px -18px rgba(11,21,48,.24); } .ds-way h3 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.02em; } .ds-way p { margin: 0; font-size: 15.5px; line-height: 1.6; color: #3A4566; } .ds-way .ds-fit { margin-top: auto; padding-top: 14px; border-top: 1px solid #E2E6F3; font-size: 14px; font-weight: 700; color: #1E4BB8; }"
+    },
+    {
+      "name": "Booking Field and Chips",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "12px field with cobalt focus ring, and pill checkbox chips that fill cobalt when checked.",
+      "html": "<label class=\"ds-field\"><span>Your name</span><input placeholder=\"Priya\"></label><div class=\"ds-chips\"><label class=\"ds-chip\"><input type=\"checkbox\" checked><span>ERP</span></label><label class=\"ds-chip\"><input type=\"checkbox\"><span>Online store</span></label></div>",
+      "css": ".ds-field { display: grid; gap: 7px; max-width: 320px; font-family: Manrope, system-ui, sans-serif; font-size: 14px; font-weight: 700; color: #0B1530; } .ds-field input { padding: 13px 14px; border-radius: 12px; border: 1.5px solid #D5DBEC; background: #FBFCFF; font: inherit; font-size: 16px; font-weight: 500; color: #0B1530; caret-color: #2B5FD9; transition: border-color .2s, box-shadow .2s, background-color .2s; } .ds-field input:hover { border-color: #B9C2DE; } .ds-field input:focus { outline: none; border-color: #2B5FD9; background: #fff; box-shadow: 0 0 0 4px rgba(43,95,217,.14); } .ds-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; font-family: Manrope, system-ui, sans-serif; } .ds-chip { position: relative; } .ds-chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; } .ds-chip span { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1.5px solid #D5DBEC; font-size: 14px; font-weight: 600; color: #3A4566; transition: all .2s cubic-bezier(.16,1,.3,1); } .ds-chip input:hover + span { border-color: #B9C2DE; } .ds-chip input:checked + span { background: #2B5FD9; border-color: #2B5FD9; color: #fff; } .ds-chip input:focus-visible + span { outline: 3px solid #2B5FD9; outline-offset: 2px; }"
+    },
+    {
+      "name": "Pen-Stroke Headline",
       "kind": "custom",
-      "refersTo": "statement-band",
-      "description": "Full-bleed navy band; old-tool lines are struck through in coral, the turn line stands.",
-      "html": "<div class=\"ds-band\"><span class=\"ds-band-old\">Registers.</span><span class=\"ds-band-old\">Spreadsheets.</span><span class=\"ds-band-turn\">One system that runs.</span></div>",
-      "css": ".ds-band { display: grid; padding: 48px 32px; background: #0B1530; color: #F2F5FB; font-family: var(--display, 'Chakra Petch', sans-serif); font-weight: 700; font-size: 44px; line-height: 0.95; text-transform: uppercase; letter-spacing: -0.01em; } .ds-band-old { position: relative; justify-self: start; color: rgba(242,245,251,0.72); } .ds-band-old::after { content: ''; position: absolute; left: -0.04em; right: -0.04em; top: 50%; height: 0.07em; background: #FF6B5B; transform-origin: 0 50%; transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); } .ds-band:hover .ds-band-old::after { transform: scaleX(0); } .ds-band-turn { margin-top: 0.3em; color: #F2F5FB; }"
+      "refersTo": "",
+      "description": "Manrope 800 headline whose emphasis words turn cobalt on a hand-drawn coral stroke, one per line fragment.",
+      "html": "<h2 class=\"ds-h2\">Let's build <span class=\"ds-grad\">yours</span></h2>",
+      "css": ".ds-h2 { margin: 0; font-family: Manrope, system-ui, sans-serif; font-size: 52px; font-weight: 800; line-height: 1.06; letter-spacing: -.035em; color: #0B1530; } .ds-grad { color: #2B5FD9; padding-bottom: .06em; background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M3 14C60 6 140 4 297 9' fill='none' stroke='%23E5533F' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E\") left 100% / 100% .2em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }"
     }
   ],
   "narrative": {
-    "northStar": "Light & Cobalt",
-    "overview": "The site is a bright, cool room with two lights in it. A near-white ground holds white panels and a cool blue-grey alternate band; navy ink carries the type. Cobalt is the key light and the only colour an action is ever filled with, always with white text on it. Coral is the warm second light: it draws rims, strikes and the crests of the hero's point field, and it never fills a control. Two navy bands (the statement and the footer) are the only dark grounds, so the page reads clearly apart from the dark product apps it shows.\n\nDepth is the material. Real product windows float at three distances in CSS 3D, tilt toward the pointer and recede as the page scrolls; work panels tilt under a soft glare; every raised panel is edged by a one-pixel rim running from coral in one corner to cobalt in the other, and hovering a panel swaps the two lights. Floating objects sit on one soft navy-tinted shadow. Type is squared and loud: Chakra Petch in uppercase at poster scale with tight leading, Manrope for reading text at a generous 18px, and words that matter set in white on cobalt highlighter bars. Layout runs edge to edge inside one fluid gutter.\n\nMotion moves things through space, not in and out of visibility. Sections rise and untilt; the statement band crosses out the old tools line by line; a ring of stack names turns and lights the matching row beside it; smooth scroll ties it together. Under reduced motion all of it stops and the page reads complete and still.",
+    "northStar": "Clear Sky",
+    "overview": "A calm, open, light world. The ground runs from white into a pale periwinkle, with a faint navy dot grid and soft washes of cobalt light (left and centre) and coral light (right) that fade before they reach the edges. Navy ink sits on top in one typeface, Manrope, heavy and tightly tracked at display sizes and plain and roomy at reading sizes. Everything is centred, generous and quiet, so the loud things are few: one huge headline, cobalt pill buttons, and Edgevyn's own running products shown as real browser windows.\n\nProof is shown, never drawn. The signature object is the product window: a white browser frame with a soft chrome bar, a pill address field and a real screenshot. In the hero three of them stand in depth and lean with the pointer; in the showcase one sits on a softly tinted stage and switches with tabs. Surfaces are white panels with hairline borders and soft, navy-tinted shadows; corners are generously rounded, and every action and tag is a full pill.\n\nMotion is rise-and-settle: things arrive from slightly below, slightly blurred or slightly small, and settle once. Loops are finite and pause off screen. Reduced motion turns all of it off and shows the settled state.",
     "keyCharacteristics": [
-      "Near-white ground, white panels, navy ink; cobalt as the single action fill with white text on it.",
-      "Coral as the warm counter-light: rims, strikes, the point field, small outputs.",
-      "Navy only for the statement band and footer; Intro Navy only for the intro film.",
-      "Uppercase Chakra Petch display at poster scale; Manrope 18px body with tabular numerals.",
-      "Square corners everywhere; depth from perspective, the two-light rim and one soft navy shadow.",
-      "Full-bleed sections with a clamp gutter; no centred max-width column.",
-      "Motion is position, tilt and depth; reduced motion freezes everything into a complete static page."
+      "White-to-periwinkle ground with a masked dot grid and cobalt/coral light washes",
+      "Manrope only: 800 with tight negative tracking for display, 400 body at 17px",
+      "Cobalt is the action and emphasis colour; coral appears only as the pen stroke and as a light wash",
+      "Real product windows (browser frames with real screenshots) as the main imagery",
+      "White 20px panels, hairline borders, soft navy-tinted shadows",
+      "Pills for every button, tag, chip and floating label",
+      "Rise-and-settle motion, finite loops, nothing under reduced motion"
     ],
     "rules": [
-      { "name": "The One Fill Rule", "body": "Cobalt is the only colour a clickable thing is filled with, and its text is always white. Coral never fills a control.", "section": "colors" },
-      { "name": "The Two Lights Rule", "body": "Colour light enters only through the rim, the point field, strikes and lines: cobalt from one side, coral from the other. There are no coloured blurred glows, no gradient text and no glass cards.", "section": "colors" },
-      { "name": "The Navy Bands Rule", "body": "The light ground is broken only by navy: the statement band and the footer. On navy, coral takes over the accent jobs (heads, underlines, hovers, focus) and cobalt stays out.", "section": "colors" },
-      { "name": "The Uppercase Display Rule", "body": "Every Chakra Petch heading is uppercase, 700, letter-spacing -0.01em, line-height under 1.05. The statement paragraph is the one sentence-case display use.", "section": "typography" },
-      { "name": "The Highlighter Rule", "body": "Emphasis inside display type is a cobalt bar behind the word (bar at 0.84em height), wiped in from the left while the letters turn from navy ink to white. Never a colour change alone or a gradient on the letters.", "section": "typography" },
-      { "name": "The Two-Light Rim Rule", "body": "Raised panels (product windows, work panels, facts, steps) take a 1px transparent border filled by a border-box gradient at 135 degrees: coral, faint navy (8%) from 38% to 62%, then cobalt. Hovering a window, fact or step turns the angle to 315 degrees over 0.6s so the two lights swap corners; on work panels the angle follows the pointer instead. This rim is the only coloured light on a panel.", "section": "elevation" },
-      { "name": "The Recede Rule", "body": "The hero's window stack tilts toward the pointer at rest and, as the hero scrolls out, pulls back up to 280px in depth and turns away. Depth answers the visitor; it never loops on its own.", "section": "elevation" },
-      { "name": "The Ink Field Rule", "body": "On the light ground the hero point field is drawn as ink, not added light: normal blending, cobalt in the troughs to coral on the crests, at most 85% opacity, fading with distance and quieted to 28% under the headline column.", "section": "elevation" }
+      { "name": "The One Signal Rule", "body": "Cobalt is the only colour that means \"do this\". Buttons, selected chips, selected tabs and focus are cobalt; nothing else is filled with a saturated colour.", "section": "colors" },
+      { "name": "The Coral Is Light Rule", "body": "Coral appears as a pen stroke or a blurred wash, never as a filled surface, a button or running text.", "section": "colors" },
+      { "name": "The Two Strokes Rule", "body": "The coral pen stroke marks at most one phrase per page region: the hero's closing words and the closing \"yours\" of the booking section. Every other emphasis is a cobalt word with no stroke.", "section": "colors" },
+      { "name": "The Sentence Case Rule", "body": "No uppercase, no wide letter-spacing, no small tracked labels above headings. Labels are sentence case at 14 to 15px bold.", "section": "typography" },
+      { "name": "The Tight Display Rule", "body": "Anything 34px and above is 800 with tracking between -0.035em and -0.04em; nothing below 19px is tracked tighter than -0.02em.", "section": "typography" },
+      { "name": "The Navy Shadow Rule", "body": "Every shadow is tinted with the ink (rgba(11,21,48,...)) or, under a cobalt button, with cobalt. Hard offset shadows and black shadows do not exist here.", "section": "elevation" },
+      { "name": "The Lift On Intent Rule", "body": "Cards in a grid (ways, guides, trust pills) rise 2 to 4px and step up one shadow level on hover; large stages, the band and the booking form never move.", "section": "elevation" }
     ],
     "dos": [
-      "Do fill every action with Cobalt (#2B5FD9) and set its text in white; hover to Cobalt Deep (#1E4BB8).",
-      "Do edge raised panels with the two-light rim: 1px transparent border, border-box gradient coral, faint navy at 38 to 62%, cobalt; swap the lights on hover.",
-      "Do set headings in uppercase Chakra Petch 700 at -0.01em with line-height 0.88 to 1.05, and emphasise words with the cobalt highlighter bar and white letters.",
-      "Do use Coral Deep (#B8402F), not Coral, for any small coral text on the light ground.",
-      "Do keep corners square (0px) on every control and panel.",
-      "Do run sections full bleed inside the clamp(16px, 4vw, 72px) gutter so all content shares one left edge.",
-      "Do bring sections in by position and tilt (rise about 70px, untilt from -18 degrees, expo-out over 1.1s) with content fully visible from the first frame.",
-      "Do pause continuous effects (wave field, stack ring) when offscreen, and make every effect static under reduced motion.",
-      "Do size hero type and the hero CTA by min(vw, vh) so the action stays in the first viewport on short wide screens.",
-      "Do use the navy logo on light grounds and the white logo on navy."
+      "Do keep cobalt as the only filled action colour, on pill buttons of 44px minimum height.",
+      "Do set every heading 34px and above in Manrope 800 with -0.035 to -0.04em tracking.",
+      "Do show real product screenshots in browser frames as the main imagery.",
+      "Do use white 20px panels with a hairline and the navy-tinted rest shadow, lifting on hover only for grid cards.",
+      "Do put icons in round or softly rounded pastel wells, each with its own darker ink, drawn as 1.75-stroke line icons.",
+      "Do keep motion rise-and-settle with the shared ease, loops finite, and everything off under reduced motion."
     ],
     "donts": [
-      "Don't fill controls with coral or put navy text on cobalt.",
-      "Don't add coloured blurred glows, gradient text or glassmorphism cards; colour light comes only from the rim, the field, strikes and lines.",
-      "Don't add kickers or eyebrow labels above headings.",
-      "Don't number sections; the 01 to 04 process numerals are the only numbering.",
-      "Don't use side-stripe accents on cards or rounded corners anywhere.",
-      "Don't use any shadow other than the navy-tinted Deep Drop, and only for objects floating in depth.",
-      "Don't add dark grounds beyond the navy statement band and footer.",
-      "Don't use Intro Navy (#000631) outside the intro film overlay."
+      "Don't fill text with gradients; emphasis is a cobalt word, optionally on the coral pen stroke.",
+      "Don't use coral as a button, a fill or running text.",
+      "Don't use uppercase, wide-tracked labels or small kickers above headings.",
+      "Don't use square corners, hard offset shadows or black/grey shadows.",
+      "Don't bring back the dark kinetic marquee hero or a busy split hero.",
+      "Don't add a second typeface."
     ]
   }
 }
