@@ -4,41 +4,49 @@
     "ignoreFiles": [],
     "ignoreValues": [
       {
-        "rule": "cramped-padding",
-        "value": "*",
-        "files": [
-          "index.html"
-        ],
-        "createdAt": "2026-11-26T06:05:38.335Z",
-        "reason": "agent decision: editorial hairline grid from the pinned monodrift reference; columns align flush to rules by design, every cell keeps internal padding on its open side"
-      },
-      {
         "rule": "buried-raster",
         "value": "*",
         "files": [
           "index.html"
         ],
         "createdAt": "2026-11-29T12:47:02.921Z",
-        "reason": "Claude: the showcase crossfades five screenshots; the four inactive ones sit at opacity 0 until their tab is selected, then fade to full opacity"
+        "reason": "Claude: the products showcase crossfades five screenshots and the hero's front window cycles four; inactive ones sit at opacity 0 until shown"
       },
       {
         "rule": "design-system-font",
         "value": "inter tight",
         "createdAt": "2026-12-03T10:20:12.725Z",
-        "reason": "user chose the Kinetic design (Inter Tight display/body, JetBrains Mono labels); DESIGN.md still documents an older palette"
+        "reason": "user chose the Kinetic design (Inter Tight display/body, JetBrains Mono labels); DESIGN.md still documents an older palette",
+        "files": [
+          "about/**",
+          "products/**",
+          "services/**",
+          "insights/**",
+          "privacy/**",
+          "terms/**",
+          "404.html"
+        ]
       },
       {
         "rule": "design-system-font",
         "value": "jetbrains mono",
         "createdAt": "2026-12-03T10:20:12.885Z",
-        "reason": "user chose the Kinetic design (Inter Tight display/body, JetBrains Mono labels); DESIGN.md still documents an older palette"
+        "reason": "user chose the Kinetic design (Inter Tight display/body, JetBrains Mono labels); DESIGN.md still documents an older palette",
+        "files": [
+          "about/**",
+          "products/**",
+          "services/**",
+          "insights/**",
+          "privacy/**",
+          "terms/**",
+          "404.html"
+        ]
       },
       {
         "rule": "cream-palette",
         "value": "*",
         "files": [
           "about/**",
-          "index.html",
           "products/**",
           "services/**"
         ],
@@ -55,15 +63,6 @@
         ],
         "createdAt": "2026-12-03T10:20:13.195Z",
         "reason": "inner pages have no marquee element; the rule matches the shared kinetic.css animation used only by the homepage hero"
-      },
-      {
-        "rule": "marquee",
-        "value": "*",
-        "files": [
-          "index.html"
-        ],
-        "createdAt": "2026-12-03T10:38:26.116Z",
-        "reason": "user chose the Kinetic design with its moving hero headlines"
       },
       {
         "rule": "marquee",

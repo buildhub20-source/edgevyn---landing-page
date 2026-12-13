@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="kinetic">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,401 +19,222 @@
   <meta name="twitter:title" content="Edgevyn | Software Development Company in Coimbatore">
   <meta name="twitter:description" content="Web apps, ERP and LMS platforms, online stores, AI tools and mobile apps, engineered for scale and security.">
   <meta name="twitter:image" content="https://edgevyn.com/assets/og/edgevyn.jpg">
-  <meta name="theme-color" content="#F2F1EC">
+  <meta name="theme-color" content="#F4F5FF">
   <link rel="icon" href="assets/brand/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="kinetic.css">
-  <link rel="stylesheet" href="services.css">
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="home.css">
+  <script>!function(d){try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!navigator.webdriver){d.classList.add("anim");setTimeout(function(){d.classList.add("anim-done")},2600)}}catch(e){}}(document.documentElement)</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://edgevyn.com/#org","name":"Edgevyn","url":"https://edgevyn.com/","logo":"https://edgevyn.com/assets/brand/edgevyn-logo-dark.png","email":"business@edgevyn.com","telephone":"+917639379929","address":{"@type":"PostalAddress","addressLocality":"Coimbatore","addressRegion":"Tamil Nadu","addressCountry":"IN"},"contactPoint":[{"@type":"ContactPoint","contactType":"sales","telephone":"+917639379929","email":"business@edgevyn.com","areaServed":"IN","availableLanguage":["English","Tamil"]}],"subOrganization":[{"@type":"Organization","@id":"https://gradusmind.com/#organization","name":"GradusMind","url":"https://gradusmind.com"}],"description":"Edgevyn is a software company that builds web apps, ERP, CRM and LMS platforms, online stores, AI tools and mobile apps, from early-stage MVPs to enterprise systems.","areaServed":"IN","knowsAbout":["Web application development","ERP development","CRM development","LMS development","E-commerce development","AI and automation","Mobile app development","Cloud and DevOps","UI/UX design","Software testing"]},{"@type":"WebSite","@id":"https://edgevyn.com/#site","url":"https://edgevyn.com/","name":"Edgevyn","publisher":{"@id":"https://edgevyn.com/#org"}},{"@type":"SoftwareApplication","name":"Gradus Mind LMS","url":"https://edgevyn.com/products/gradus-mind-lms/","sameAs":"https://gradusmind.com","applicationCategory":"EducationalApplication","operatingSystem":"Web","publisher":{"@id":"https://edgevyn.com/#org"}},{"@type":"SoftwareApplication","name":"School ERP","url":"https://edgevyn.com/products/school-erp/","sameAs":"https://schoolerpmanagement.netlify.app/login","applicationCategory":"BusinessApplication","operatingSystem":"Web","publisher":{"@id":"https://edgevyn.com/#org"}},{"@type":"SoftwareApplication","name":"Cafe Studio","url":"https://edgevyn.com/products/cafe-studio/","sameAs":"https://cafestudiogm.netlify.app","applicationCategory":"DesignApplication","operatingSystem":"Web","publisher":{"@id":"https://edgevyn.com/#org"}},{"@type":"SoftwareApplication","name":"Vastra Boutique","url":"https://edgevyn.com/products/vastra-boutique/","sameAs":"https://vastra-boutique-demo-a4f40325.netlify.app","applicationCategory":"ShoppingApplication","operatingSystem":"Web","publisher":{"@id":"https://edgevyn.com/#org"}},{"@type":"SoftwareApplication","name":"The Patisserie","url":"https://edgevyn.com/products/the-patisserie/","sameAs":"https://the-patisserie-karur-erode.netlify.app","applicationCategory":"ShoppingApplication","operatingSystem":"Web","publisher":{"@id":"https://edgevyn.com/#org"}}]}</script>
-  <script>
-    /* Intro plays once per browser session; skipped for reduced motion or ?intro=0 */
-    (function () {
-      var d = document.documentElement, show = true;
-      try {
-        show = !sessionStorage.getItem("ev-intro") &&
-               !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-               !/[?&]intro=0/.test(location.search);
-      } catch (e) {}
-      if (show) d.classList.add("intro-on");
-      /* Kinetic is the live design; ?theme=linen | walnut | crimson | mint | onyx | emerald | aurora | rosegold | light previews the others */
-      var t = /[?&]theme=([a-z]+)/.exec(location.search); d.setAttribute("data-theme", t ? t[1] : "kinetic");
-      /* "What we build" visual: dots by default; ?services=layers | logos | flip preview the others */
-      var sv = /[?&]services=([a-z]+)/.exec(location.search); d.setAttribute("data-services", sv ? sv[1] : "dots");
-    })();
-  </script></head>
+</head>
 <body>
-  <div class="intro" data-intro>
-    <div class="intro-frame" aria-hidden="true">
-      <video class="intro-video" src="assets/video/intro.mp4" muted playsinline preload="auto"></video>
-      <span class="intro-patch"></span>
-    </div>
-    <span class="intro-bar" aria-hidden="true"><i data-intro-bar></i></span>
-    <button class="intro-skip" type="button" data-intro-skip>Skip intro</button>
-  </div>  <a class="skip" href="#main">Skip to content</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 9.5 12 5l9.5 4.5L12 14 2.5 9.5Z"/><path d="M6.5 11.6v4.2c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.2"/><path d="M21.5 9.5v5"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><path d="M3 20.5h18"/><path d="M5 20.5v-9l7-4.5 7 4.5v9"/><path d="M10 20.5v-4.5h4v4.5"/><path d="M12 7V3.5h3.5"/><circle cx="12" cy="11.5" r="1.4"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4.5 9h12v5.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V9Z"/><path d="M16.5 10.5h1.2a2.6 2.6 0 0 1 0 5.2h-1.5"/><path d="M8 3.5c-.8 1 .8 2 0 3M11.5 3.5c-.8 1 .8 2 0 3"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12.5H6L5 8Z"/><path d="M9 10.5V6.5a3 3 0 0 1 6 0v4"/></symbol>
+    <symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 20.5h16"/><path d="M5 20.5v-6.5h14v6.5"/><path d="M7 14v-3.5h10V14"/><path d="M5 17c1.2 1 2.3 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0"/><path d="M12 10.5V8"/><path d="M12 6.2c-.9-.6-.7-1.7 0-2.7.7 1 .9 2.1 0 2.7Z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5c.6 3.9 2.6 5.9 6.5 6.5-3.9.6-5.9 2.6-6.5 6.5-.6-3.9-2.6-5.9-6.5-6.5 3.9-.6 5.9-2.6 6.5-6.5Z"/><path d="M18.5 15.5c.3 1.6 1.1 2.4 2.7 2.7-1.6.3-2.4 1.1-2.7 2.7-.3-1.6-1.1-2.4-2.7-2.7 1.6-.3 2.4-1.1 2.7-2.7Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav" data-nav>
-    <a class="nav-logo" href="#top" aria-label="Edgevyn, back to top">
-      <img src="assets/brand/edgevyn-logo.png" width="656" height="142" alt="Edgevyn">
-    </a>
-    <nav class="nav-menu" id="nav-menu" aria-label="Main">
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#products">Products</a>
-      <a href="#process">Process</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="nav-cta" href="#contact"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg> Book a call</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
-      <span class="sr-only">Menu</span><span class="bars" aria-hidden="true"><i></i><i></i></span>
-    </button>
+    <div class="nav-in">
+      <a class="nav-logo" href="#top" aria-label="Edgevyn, back to top"><img src="assets/brand/edgevyn-logo-dark.png" width="656" height="142" alt="Edgevyn"></a>
+      <nav class="nav-menu" id="nav-menu" aria-label="Main">
+        <a href="#products">Products</a>
+        <a href="#services">Services</a>
+        <a href="#ways">How we work</a>
+        <a href="/insights/">Insights</a>
+        <a href="/about/">About</a>
+        <a class="nav-menu-cta" href="#contact">Book a call</a>
+      </nav>
+      <a class="btn btn-solid nav-cta" href="#contact">Book a call</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle><span class="sr-only">Menu</span><span class="bars" aria-hidden="true"><i></i><i></i></span></button>
+    </div>
   </header>
 
   <main id="main">
-    <!-- Hero: kinetic type, word swap, product showcase -->
-    <section class="hero hero-k" id="top" aria-labelledby="hero-title">
-      <canvas class="hero-field" data-hero-field aria-hidden="true"></canvas>
-      <div class="marq" data-marq aria-hidden="true"><div class="marq-track"><span>We build</span><span class="o">software</span><span>We build</span><span class="o">software</span><span>We build</span><span class="o">software</span><span>We build</span><span class="o">software</span></div></div>
-      <div class="marq marq-rev" data-marq data-dir="-1" aria-hidden="true"><div class="marq-track"><span class="o">that runs</span><span>business</span><span class="o">that runs</span><span>business</span><span class="o">that runs</span><span>business</span><span class="o">that runs</span><span>business</span></div></div>
-      <div class="hero-mid">
-        <h1 class="hero-swap" id="hero-title" aria-label="Edgevyn builds your ERP, LMS, online store, mobile app and AI tools.">Edgevyn builds your <span class="swap" aria-hidden="true"><span>ERP.</span><span>LMS.</span><span>online store.</span><span>mobile app.</span><span>AI tools.</span></span></h1>
-        <div class="hero-side">
-          <p class="hero-lede">Web apps, ERP and LMS platforms, online stores, AI tools and mobile apps, engineered for scale and security. From a first MVP to a large enterprise system.</p>
-          <a class="block-cta" href="#contact">Book a call <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
+    <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
+      <div class="floats" aria-hidden="true" data-floats>
+        <span class="fl f1" style="--d:1"><i class="fl-ic c1"><svg><use href="#i-cap"/></svg></i>LMS</span>
+        <span class="fl f2" style="--d:.7"><i class="fl-ic c2"><svg><use href="#i-school"/></svg></i>ERP</span>
+        <span class="fl f3" style="--d:1.2"><i class="fl-ic c3"><svg><use href="#i-spark"/></svg></i>AI</span>
+        <span class="fl f4" style="--d:.8"><i class="fl-ic c4"><svg><use href="#i-bag"/></svg></i>Stores</span>
+        <span class="fl f5" style="--d:.6"><i class="fl-ic c6"><svg><use href="#i-phone"/></svg></i>Apps</span>
+      </div>
+      <div class="hero-in">
+        <h1 id="hero-title" class="hero-title"><span class="w" style="--i:0">Edgevyn</span> <span class="w" style="--i:1">builds</span> <span class="w" style="--i:2">software</span> <span class="w" style="--i:3">that</span> <span class="grad"><span class="w" style="--i:4">runs</span> <span class="w" style="--i:5">your</span> <span class="w" style="--i:6">business</span></span></h1>
+        <p class="hero-sub">Custom web apps, ERP, CRM and LMS platforms, online stores, AI tools and mobile apps. Built in Coimbatore for businesses, schools and colleges across India, from a first MVP to an enterprise system.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid btn-lg" href="#contact">Book a call <svg class="i"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-line btn-lg" href="#products">See our products</a>
         </div>
       </div>
-      <div class="show" id="products" data-show>
-        <div class="show-side">
-          <h2 class="show-title">Five products, running today</h2>
-          <div class="show-tabs" role="tablist" aria-label="Five products we built and run">
-            <button class="show-tab" type="button" role="tab" id="st0" aria-controls="sp" aria-selected="true" tabindex="0" data-i="0" data-url="gradusmind.com" data-href="https://gradusmind.com"><b>Gradus Mind LMS</b><small>Education</small><span class="show-prog" aria-hidden="true"><i></i></span></button>
-            <button class="show-tab" type="button" role="tab" id="st1" aria-controls="sp" aria-selected="false" tabindex="-1" data-i="1" data-url="schoolerpmanagement.netlify.app" data-href="https://schoolerpmanagement.netlify.app/login"><b>School ERP</b><small>Schools</small><span class="show-prog" aria-hidden="true"><i></i></span></button>
-            <button class="show-tab" type="button" role="tab" id="st2" aria-controls="sp" aria-selected="false" tabindex="-1" data-i="2" data-url="cafestudiogm.netlify.app" data-href="https://cafestudiogm.netlify.app" data-embed><b>Cafe Studio</b><small>Hospitality</small><span class="show-prog" aria-hidden="true"><i></i></span></button>
-            <button class="show-tab" type="button" role="tab" id="st3" aria-controls="sp" aria-selected="false" tabindex="-1" data-i="3" data-url="vastra-boutique-demo-a4f40325.netlify.app" data-href="https://vastra-boutique-demo-a4f40325.netlify.app" data-embed><b>Vastra Boutique</b><small>Retail</small><span class="show-prog" aria-hidden="true"><i></i></span></button>
-            <button class="show-tab" type="button" role="tab" id="st4" aria-controls="sp" aria-selected="false" tabindex="-1" data-i="4" data-url="the-patisserie-karur-erode.netlify.app" data-href="https://the-patisserie-karur-erode.netlify.app" data-embed><b>The Patisserie</b><small>Bakeries</small><span class="show-prog" aria-hidden="true"><i></i></span></button>
-          </div>
-          <div class="show-detail" data-detail="0">
-            <p class="show-desc">One learning platform for colleges, institutes and corporate academies.</p>
-            <ul class="show-feats"><li>Courses and live classes in one place</li><li>Coding tests with automatic grading</li><li>Certificates employers can verify</li><li>Learning health and leaderboards for admins</li></ul>
-            <div class="show-btns"><a class="show-open" href="https://gradusmind.com" target="_blank" rel="noopener">Open Gradus Mind LMS <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a><a class="show-more" href="/products/gradus-mind-lms/">Product details</a></div>
-          </div>
-          <div class="show-detail" data-detail="1" hidden>
-            <p class="show-desc">Fees, attendance, transport, stock and purchasing from one system.</p>
-            <ul class="show-feats"><li>Fee collection and attendance</li><li>Stock, vendors and purchase approvals</li><li>Reorder alerts before stock runs out</li><li>Parent and driver apps in English and Tamil</li></ul>
-            <div class="show-btns"><a class="show-open" href="https://schoolerpmanagement.netlify.app/login" target="_blank" rel="noopener">Open School ERP <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a><a class="show-more" href="/products/school-erp/">Product details</a></div>
-          </div>
-          <div class="show-detail" data-detail="2" hidden>
-            <p class="show-desc">Plan a cafe before you build it, down to the last chair.</p>
-            <ul class="show-feats"><li>Place real fittings on a measured plan</li><li>Seats, area and supply cost update live</li><li>Lighting and clearance checks</li><li>Walk through the finished cafe in 3D</li></ul>
-            <div class="show-btns"><a class="show-open" href="https://cafestudiogm.netlify.app" target="_blank" rel="noopener">Open Cafe Studio <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a><a class="show-more" href="/products/cafe-studio/">Product details</a></div>
-          </div>
-          <div class="show-detail" data-detail="3" hidden>
-            <p class="show-desc">A phone-first store for boutiques and saree shops.</p>
-            <ul class="show-feats"><li>UPI, cards and cash on delivery</li><li>Size alerts and easy exchange</li><li>Book a store visit online</li><li>Same-day delivery in town</li></ul>
-            <div class="show-btns"><a class="show-open" href="https://vastra-boutique-demo-a4f40325.netlify.app" target="_blank" rel="noopener">Open Vastra Boutique <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a><a class="show-more" href="/products/vastra-boutique/">Product details</a></div>
-          </div>
-          <div class="show-detail" data-detail="4" hidden>
-            <p class="show-desc">An online cake shop for a bakery with two kitchens.</p>
-            <ul class="show-feats"><li>Two kitchens on one site</li><li>Eggless options on every cake</li><li>A 3D cake designer</li><li>Orders on WhatsApp and wedding enquiries</li></ul>
-            <div class="show-btns"><a class="show-open" href="https://the-patisserie-karur-erode.netlify.app" target="_blank" rel="noopener">Open The Patisserie <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a><a class="show-more" href="/products/the-patisserie/">Product details</a></div>
-          </div>
-        </div>
-        <div class="show-stage">
-          <div class="show-frame" id="sp" role="tabpanel" aria-labelledby="st0" data-show-frame>
-            <div class="show-head"><span class="show-url" data-show-url>gradusmind.com</span><span class="show-live" data-show-live hidden>Live demo</span></div>
-            <div class="show-screens" data-show-screens>
-              <img class="is-on" src="assets/shots/lms.jpg" width="1200" height="692" alt="Gradus Mind LMS, our learning platform for colleges and corporate academies.">
-              <img class="" src="assets/shots/erp-app.jpg" width="1200" height="692" alt="School ERP dashboard with vendors, stock value, reorder alerts and the purchase pipeline." loading="lazy">
-              <img class="" src="assets/shots/cafe.jpg" width="1200" height="692" alt="Cafe Studio, a cafe floor planner with live seat and cost numbers." loading="lazy">
-              <img class="" src="assets/shots/vastra.jpg" width="1200" height="692" alt="Vastra Boutique, a phone-first online store for boutiques and saree shops." loading="lazy">
-              <img class="" src="assets/shots/patisserie.jpg" width="1200" height="692" alt="The Patisserie, an online cake shop with two kitchens on one site." loading="lazy">
-            </div>
-          </div>
-        </div>
+      <div class="hero-stage" aria-hidden="true" data-stage>
+        <div class="win win-l"><div class="win-bar"><i></i><i></i><i></i><span>lms.gradusmind.com</span></div><img src="assets/shots/lms-app.jpg" width="1200" height="692" alt=""></div>
+        <div class="win win-r"><div class="win-bar"><i></i><i></i><i></i><span>cafestudiogm.netlify.app</span></div><img src="assets/shots/cafe.jpg" width="1200" height="692" alt=""></div>
+        <div class="win win-c"><div class="win-bar"><i></i><i></i><i></i><span data-cycle-url>schoolerpmanagement.netlify.app</span></div><div class="win-shots" data-cycle>
+          <img class="is-on" src="assets/shots/erp-app.jpg" width="1200" height="692" alt="" data-url="schoolerpmanagement.netlify.app">
+          <img src="assets/shots/vastra.jpg" width="1200" height="692" alt="" loading="lazy" data-url="vastra-boutique-demo-a4f40325.netlify.app">
+          <img src="assets/shots/patisserie.jpg" width="1200" height="692" alt="" loading="lazy" data-url="the-patisserie-karur-erode.netlify.app">
+          <img src="assets/shots/lms.jpg" width="1200" height="692" alt="" loading="lazy" data-url="gradusmind.com">
+        </div></div>
+        <p class="note note-l" data-note="l"><span class="note-dot"></span><span data-note-text>Attendance alert sent to parents</span></p>
+        <p class="note note-r" data-note="r"><span class="note-dot"></span><span data-note-text>New order received on WhatsApp</span></p>
+      </div>
+      <div class="trust">
+        <p class="trust-label">Five products built and running today</p>
+        <ul class="trust-row">
+          <li><a href="/products/gradus-mind-lms/"><svg><use href="#i-cap"/></svg>Gradus Mind LMS</a></li>
+          <li><a href="/products/school-erp/"><svg><use href="#i-school"/></svg>School ERP</a></li>
+          <li><a href="/products/cafe-studio/"><svg><use href="#i-cup"/></svg>Cafe Studio</a></li>
+          <li><a href="/products/vastra-boutique/"><svg><use href="#i-bag"/></svg>Vastra Boutique</a></li>
+          <li><a href="/products/the-patisserie/"><svg><use href="#i-cake"/></svg>The Patisserie</a></li>
+        </ul>
       </div>
     </section>
 
-    <!-- About -->
-    <section class="about" id="about" aria-labelledby="about-title">
+    <section class="sec products" id="products" aria-labelledby="products-title">
       <div class="wrap">
-        <h2 id="about-title" class="sr-only">Who we are</h2>
-        <p class="statement" data-reveal-words>Edgevyn is a software company. We build scalable, secure, high-performance software for any business, from early-stage MVPs to large enterprise systems. We start with the business problem, choose the right technology, engineer for scale and security, and stay on so the software stays maintainable as you grow.</p>
-        <dl class="facts">
-          <div class="fact">
-            <dt>End to end</dt>
-            <dd>From the first conversation to long-term maintenance: design, build, testing, launch and support.</dd>
+        <div class="sec-head center">
+          <h2 id="products-title" class="h2">Real software, <span class="hl">live today</span></h2>
+          <p class="lead">We build for clients the way we build for ourselves. Open any of our products and try it.</p>
+        </div>
+        <div class="show" data-show>
+          <div class="show-tabs" role="tablist" aria-label="Our products">
+            <button class="show-tab" type="button" role="tab" id="st0" aria-controls="sp" aria-selected="true" tabindex="0" data-i="0"><span class="mini c1"><svg><use href="#i-cap"/></svg></span><span><b>Gradus Mind LMS</b><small>Colleges and academies</small></span></button>
+            <button class="show-tab" type="button" role="tab" id="st1" aria-controls="sp" aria-selected="false" tabindex="-1" data-i="1"><span class="mini c2"><svg><use href="#i-school"/></svg></span><span><b>School ERP</b><small>Schools</small></span></button>
+            <button class="show-tab" type="button" role="tab" id="st2" aria-controls="sp" aria-selected="false" tabindex="-1" data-i="2"><span class="mini c5"><svg><use href="#i-cup"/></svg></span><span><b>Cafe Studio</b><small>Cafes and restaurants</small></span></button>
+            <button class="show-tab" type="button" role="tab" id="st3" aria-controls="sp" aria-selected="false" tabindex="-1" data-i="3"><span class="mini c4"><svg><use href="#i-bag"/></svg></span><span><b>Vastra Boutique</b><small>Boutiques and saree shops</small></span></button>
+            <button class="show-tab" type="button" role="tab" id="st4" aria-controls="sp" aria-selected="false" tabindex="-1" data-i="4"><span class="mini c6"><svg><use href="#i-cake"/></svg></span><span><b>The Patisserie</b><small>Bakeries</small></span></button>
           </div>
-          <div class="fact">
-            <dt>We run our own products</dt>
-            <dd>An LMS, a school ERP and three commerce and planning apps are live today. We build for clients the way we build for ourselves.</dd>
+          <div class="show-panel" id="sp" role="tabpanel" aria-labelledby="st0">
+            <figure class="browser">
+              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span data-show-url>gradusmind.com</span></div>
+              <div class="browser-screens" data-show-screens>
+                <img class="is-on" src="assets/shots/lms.jpg" width="1200" height="692" alt="Gradus Mind LMS home page at gradusmind.com.">
+                <img src="assets/shots/erp-app.jpg" width="1200" height="692" loading="lazy" alt="School ERP dashboard with vendors, stock value, reorder alerts and the purchase pipeline.">
+                <img src="assets/shots/cafe.jpg" width="1200" height="692" loading="lazy" alt="Cafe Studio floor plan with fittings, seats and live cost numbers.">
+                <img src="assets/shots/vastra.jpg" width="1200" height="692" loading="lazy" alt="Vastra Boutique online store home page.">
+                <img src="assets/shots/patisserie.jpg" width="1200" height="692" loading="lazy" alt="The Patisserie online cake shop home page.">
+              </div>
+            </figure>
+            <div class="show-info">
+              <div class="show-detail" data-detail="0"><p>One learning platform for colleges, institutes and corporate academies: courses, live classes, coding tests and certificates employers can verify.</p><div class="show-links"><a class="btn btn-solid" href="https://gradusmind.com" target="_blank" rel="noopener">Open Gradus Mind <svg class="i"><use href="#i-arrow"/></svg></a><a class="txt-link" href="/products/gradus-mind-lms/">Product details</a></div></div>
+              <div class="show-detail" data-detail="1" hidden><p>Fees by UPI, attendance with parent alerts, transport with live GPS, stock and purchasing, with parent and driver apps in English and Tamil.</p><div class="show-links"><a class="btn btn-solid" href="https://schoolerpmanagement.netlify.app/login" target="_blank" rel="noopener">Open School ERP <svg class="i"><use href="#i-arrow"/></svg></a><a class="txt-link" href="/products/school-erp/">Product details</a></div></div>
+              <div class="show-detail" data-detail="2" hidden><p>Plan a cafe before you build it: place real fittings, watch seats and cost update live, then walk through it in 3D.</p><div class="show-links"><a class="btn btn-solid" href="https://cafestudiogm.netlify.app" target="_blank" rel="noopener">Open Cafe Studio <svg class="i"><use href="#i-arrow"/></svg></a><a class="txt-link" href="/products/cafe-studio/">Product details</a></div></div>
+              <div class="show-detail" data-detail="3" hidden><p>A phone-first store for boutiques and saree shops, with UPI and COD, store-visit booking and same-day local delivery.</p><div class="show-links"><a class="btn btn-solid" href="https://vastra-boutique-demo-a4f40325.netlify.app" target="_blank" rel="noopener">Open Vastra Boutique <svg class="i"><use href="#i-arrow"/></svg></a><a class="txt-link" href="/products/vastra-boutique/">Product details</a></div></div>
+              <div class="show-detail" data-detail="4" hidden><p>An online cake shop with two kitchens on one site, eggless options, a 3D cake designer and WhatsApp ordering.</p><div class="show-links"><a class="btn btn-solid" href="https://the-patisserie-karur-erode.netlify.app" target="_blank" rel="noopener">Open The Patisserie <svg class="i"><use href="#i-arrow"/></svg></a><a class="txt-link" href="/products/the-patisserie/">Product details</a></div></div>
+            </div>
           </div>
-          <div class="fact">
-            <dt>Built for how India works</dt>
-            <dd>English and Tamil, UPI and cash on delivery, WhatsApp and SMS alerts, same-day local delivery rules: built in, not bolted on.</dd>
-          </div>
-        </dl>
+        </div>
       </div>
     </section>
 
-    <!-- Services -->
-    <section class="services" id="services" aria-labelledby="services-title">
+    <section class="sec about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <h2 id="about-title" class="h2">One team, from the first call to <span class="hl">years of support</span></h2>
+        <div>
+          <p class="lead">Edgevyn is a software company in Coimbatore. We start with the business problem, choose the right technology, engineer for scale and security, and stay on so the software keeps up as you grow.</p>
+          <dl class="facts">
+            <div><dt>End to end</dt><dd>Design, build, testing, launch and long-term maintenance with one team.</dd></div>
+            <div><dt>We run our own products</dt><dd>An LMS, a school ERP and three commerce and planning apps are live today.</dd></div>
+            <div><dt>Built for how India works</dt><dd>English and Tamil, UPI and cash on delivery, WhatsApp and SMS alerts, built in.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec services" id="services" aria-labelledby="services-title">
       <div class="wrap">
-        <div class="section-top">
-          <h2 id="services-title" class="display">What we build</h2>
-          <p class="section-sub">Nine practices, one team. Pick the one closest to your problem.</p>
+        <div class="sec-head center">
+          <h2 id="services-title" class="h2">What we build</h2>
+          <p class="lead">Nine practices, one team. Start with the one closest to your problem.</p>
         </div>
-        <div class="acc" data-accordion>
-          <div class="acc-item is-open">
-            <h3><button class="acc-head" aria-expanded="true" aria-controls="s1" id="s1h"><span class="acc-name">Web and full-stack</span><span class="acc-short">Custom web apps and admin dashboards</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" id="s1" role="region" aria-labelledby="s1h">
-              <div class="acc-inner">
-                <div class="acc-text">
-                  <p>Custom web apps and admin dashboards with React, Next.js and Vue.js on the front, Java Spring Boot, Node.js and .NET behind them, and REST APIs and third-party integrations in between.</p>
-                  <ul class="tags"><li>React</li><li>Next.js</li><li>Vue.js</li><li>Spring Boot</li><li>Node.js</li><li>.NET</li></ul>
-                  <a class="acc-more" href="/services/web-development/">More about web application development <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
-                </div>
-                <img class="screen" src="assets/shots/cafe.jpg" width="1200" height="692" loading="lazy" alt="Cafe Studio, a web app we built: a cafe floor plan with live seat and cost numbers.">
-              </div>
-            </div>
-          </div>
-          <div class="acc-item">
-            <h3><button class="acc-head" aria-expanded="false" aria-controls="s2" id="s2h"><span class="acc-name">Enterprise software</span><span class="acc-short">ERP, CRM and LMS solutions</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" id="s2" role="region" aria-labelledby="s2h" hidden>
-              <div class="acc-inner">
-                <div class="acc-text">
-                  <p>ERP, CRM and LMS solutions, multi-tenant SaaS, business process automation, system integrations and legacy modernization, so one system replaces the registers and spreadsheets.</p>
-                  <ul class="tags"><li>ERP</li><li>CRM</li><li>LMS</li><li>Multi-tenant SaaS</li><li>Automation</li></ul>
-                  <a class="acc-more" href="/services/erp-crm-lms-development/">More about eRP, CRM and LMS development <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
-                </div>
-                <img class="screen" src="assets/shots/erp-app.jpg" width="1200" height="692" loading="lazy" alt="School ERP inventory and procurement dashboard: vendors, open requests, stock value, reorder alerts and the purchase pipeline.">
-              </div>
-            </div>
-          </div>
-          <div class="acc-item">
-            <h3><button class="acc-head" aria-expanded="false" aria-controls="s3" id="s3h"><span class="acc-name">E-commerce and websites</span><span class="acc-short">Online stores and business websites</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" id="s3" role="region" aria-labelledby="s3h" hidden>
-              <div class="acc-inner">
-                <div class="acc-text">
-                  <p>Online stores built for smooth buying and growth, and modern, responsive business websites that work on the phone first.</p>
-                  <ul class="tags"><li>Storefronts</li><li>UPI and COD</li><li>Order tracking</li><li>Business sites</li></ul>
-                  <a class="acc-more" href="/services/ecommerce-website-development/">More about e-commerce and website development <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
-                </div>
-                <img class="photo" src="assets/photos/photo-f86486063-960.jpg" width="960" height="637" loading="lazy" alt="Shelves of folded silk sarees in a shop.">
-              </div>
-            </div>
-          </div>
-          <div class="acc-item">
-            <h3><button class="acc-head" aria-expanded="false" aria-controls="s4" id="s4h"><span class="acc-name">AI and automation</span><span class="acc-short">LLM apps, RAG, chatbots and agents</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" id="s4" role="region" aria-labelledby="s4h" hidden>
-              <div class="acc-inner">
-                <div class="acc-text">
-                  <p>LLM-powered apps, RAG systems, chatbots and virtual assistants, AI agents and multi-agent workflows, and automated document processing. AI that assists; people stay in control of the decisions.</p>
-                  <ul class="tags"><li>LLM apps</li><li>RAG</li><li>Chatbots</li><li>AI agents</li><li>Document processing</li></ul>
-                  <a class="acc-more" href="/services/ai-automation/">More about aI and automation solutions <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
-                </div>
-                <img class="screen" src="assets/shots/lms-app.jpg" width="1200" height="692" loading="lazy" alt="Gradus Mind LMS admin dashboard: learning health, completion, active learners and a leaderboard of category champions.">
-              </div>
-            </div>
-          </div>
-          <div class="acc-item">
-            <h3><button class="acc-head" aria-expanded="false" aria-controls="s5" id="s5h"><span class="acc-name">Mobile apps</span><span class="acc-short">Android, iOS and cross-platform</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" id="s5" role="region" aria-labelledby="s5h" hidden>
-              <div class="acc-inner">
-                <div class="acc-text">
-                  <p>Android, iOS and cross-platform apps with their backends and APIs, including installable web apps that need no app-store download.</p>
-                  <ul class="tags"><li>Android</li><li>iOS</li><li>Cross-platform</li><li>PWA</li></ul>
-                  <a class="acc-more" href="/services/mobile-app-development/">More about mobile app development <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
-                </div>
-                <img class="screen" src="assets/shots/vastra.jpg" width="1200" height="692" loading="lazy" alt="Vastra Boutique, a phone-first online store we built.">
-              </div>
-            </div>
-          </div>
-          <div class="acc-item">
-            <h3><button class="acc-head" aria-expanded="false" aria-controls="s6" id="s6h"><span class="acc-name">Backend and distributed systems</span><span class="acc-short">Microservices and high-performance APIs</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" id="s6" role="region" aria-labelledby="s6h" hidden>
-              <div class="acc-inner">
-                <div class="acc-text">
-                  <p>Microservices, high-performance APIs, event-driven and multithreaded processing, caching, authentication and role-based access.</p>
-                  <ul class="tags"><li>Microservices</li><li>Event-driven</li><li>Caching</li><li>Auth and roles</li></ul>
-                  <a class="acc-more" href="/services/backend-development/">More about backend and distributed systems <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
-                </div>
-                <img class="photo" src="assets/photos/photo-f61684334-960.jpg" width="960" height="695" loading="lazy" alt="Hands on a laptop keyboard with code on the screen.">
-              </div>
-            </div>
-          </div>
-          <div class="acc-item">
-            <h3><button class="acc-head" aria-expanded="false" aria-controls="s7" id="s7h"><span class="acc-name">Cloud, DevOps and data</span><span class="acc-short">AWS, Azure, CI/CD and databases</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" id="s7" role="region" aria-labelledby="s7h" hidden>
-              <div class="acc-inner">
-                <div class="acc-text">
-                  <p>AWS and Azure, CI/CD, Docker, monitoring and observability; PostgreSQL, MySQL, SQL Server, MongoDB and Redis; data migration and analytics pipelines.</p>
-                  <ul class="tags"><li>AWS</li><li>Azure</li><li>Docker</li><li>CI/CD</li><li>PostgreSQL</li><li>MongoDB</li><li>Redis</li></ul>
-                  <a class="acc-more" href="/services/cloud-devops-data/">More about cloud, DevOps and data <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
-                </div>
-                <img class="photo" src="assets/photos/photo-f44808038-960.jpg" width="960" height="640" loading="lazy" alt="Rows of server racks in a data centre.">
-              </div>
-            </div>
-          </div>
-          <div class="acc-item">
-            <h3><button class="acc-head" aria-expanded="false" aria-controls="s8" id="s8h"><span class="acc-name">UI/UX and product design</span><span class="acc-short">Prototypes and design systems</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" id="s8" role="region" aria-labelledby="s8h" hidden>
-              <div class="acc-inner">
-                <div class="acc-text">
-                  <p>Prototyping, design systems and accessible, user-centred interfaces, designed with the people who will use them every day.</p>
-                  <ul class="tags"><li>Prototyping</li><li>Design systems</li><li>Accessibility</li></ul>
-                  <a class="acc-more" href="/services/ui-ux-design/">More about uI/UX and product design <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
-                </div>
-                <img class="screen" src="assets/shots/patisserie.jpg" width="1200" height="692" loading="lazy" alt="The Patisserie, an online cake shop we designed and built.">
-              </div>
-            </div>
-          </div>
-          <div class="acc-item">
-            <h3><button class="acc-head" aria-expanded="false" aria-controls="s9" id="s9h"><span class="acc-name">Quality, security and support</span><span class="acc-short">Testing, security and long-term teams</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" id="s9" role="region" aria-labelledby="s9h" hidden>
-              <div class="acc-inner">
-                <div class="acc-text">
-                  <p>Automated unit, integration and end-to-end testing, secure architecture, performance and load testing, then maintenance, new features and dedicated long-term teams.</p>
-                  <ul class="tags"><li>Automated tests</li><li>Load testing</li><li>Secure architecture</li><li>Maintenance</li></ul>
-                  <a class="acc-more" href="/services/testing-security-support/">More about software testing, security and support <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
-                </div>
-                <img class="photo" src="assets/photos/photo-f61684334-500.jpg" width="500" height="362" loading="lazy" alt="Hands on a laptop keyboard with code on the screen.">
-              </div>
-            </div>
-          </div>
-        </div>
+        <ul class="svc">
+          <li><a href="/services/web-development/"><b>Web and full-stack</b><span>Custom web apps and admin dashboards with React, Next.js, Spring Boot, Node.js and .NET.</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/services/erp-crm-lms-development/"><b>ERP, CRM and LMS</b><span>One system in place of registers and spreadsheets, including multi-tenant SaaS.</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/services/ecommerce-website-development/"><b>E-commerce and websites</b><span>Phone-first online stores with UPI and COD, and fast business websites.</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/services/ai-automation/"><b>AI and automation</b><span>LLM apps, RAG systems, chatbots, AI agents and document processing.</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/services/mobile-app-development/"><b>Mobile apps</b><span>Android, iOS and cross-platform apps, plus installable web apps.</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/services/backend-development/"><b>Backend and distributed systems</b><span>Microservices, high-performance APIs, caching, auth and roles.</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/services/cloud-devops-data/"><b>Cloud, DevOps and data</b><span>AWS and Azure, CI/CD, Docker, PostgreSQL, MongoDB and Redis.</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/services/ui-ux-design/"><b>UI/UX and product design</b><span>Prototypes, design systems and accessible interfaces.</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="/services/testing-security-support/"><b>Quality, security and support</b><span>Automated and load testing, secure architecture and long-term teams.</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+        </ul>
       </div>
     </section>
 
-    <!-- Statement band -->
-    <section class="band" aria-label="What we replace">
-      <p class="band-text">
-        <span class="line"><span>Registers.</span></span>
-        <span class="line"><span>Spreadsheets.</span></span>
-        <span class="line"><span>WhatsApp threads.</span></span>
-        <span class="line band-turn"><span>We turn them into one system that runs.</span></span>
-      </p>
-    </section>
-
-    <!-- Ways to work with us: a pinned sideways track on wide screens, a stack on phones -->
-    <section class="ways" id="ways" aria-labelledby="ways-title">
-      <div class="ways-pin" data-ways-pin>
-        <div class="wrap section-top ways-head">
-          <h2 id="ways-title" class="display">Ways to work with us</h2>
-          <p class="section-sub">Four ways to start, from a first version to a team that stays. Pick the one that fits where you are.</p>
-        </div>
-        <div class="ways-track" data-ways>
-          <article class="way">
-            <span class="way-word" aria-hidden="true">MVP</span>
-            <div class="way-body">
-              <h3>MVP sprint</h3>
-              <p class="way-lede">From an idea to a first version real users can try.</p>
-              <ul class="way-list"><li>A short discovery workshop on the problem</li><li>A clickable prototype before any code</li><li>The first release, built to grow</li><li>Launch support and the next steps</li></ul>
-              <p class="way-fit"><b>Fits:</b> New products and internal tools that need to prove themselves first.</p>
-            </div>
-          </article>
-          <article class="way">
-            <span class="way-word" aria-hidden="true">PROJECT</span>
-            <div class="way-body">
-              <h3>Fixed-scope project</h3>
-              <p class="way-lede">A defined system, a defined plan.</p>
-              <ul class="way-list"><li>Requirements and a plan agreed up front</li><li>Demos at every milestone</li><li>Automated tests and load testing</li><li>Handover with documentation</li></ul>
-              <p class="way-fit"><b>Fits:</b> An ERP, an LMS, a store or an integration with a clear scope.</p>
-            </div>
-          </article>
-          <article class="way">
-            <span class="way-word" aria-hidden="true">TEAM</span>
-            <div class="way-body">
-              <h3>Dedicated team</h3>
-              <p class="way-lede">Engineers who stay with your product.</p>
-              <ul class="way-list"><li>Developers, testers and a designer as needed</li><li>Working to your roadmap and priorities</li><li>Code reviews and secure architecture</li><li>One team that knows your system</li></ul>
-              <p class="way-fit"><b>Fits:</b> Products that keep growing and need people who know them.</p>
-            </div>
-          </article>
-          <article class="way">
-            <span class="way-word" aria-hidden="true">SUPPORT</span>
-            <div class="way-body">
-              <h3>Maintenance and support</h3>
-              <p class="way-lede">Keep it running as you grow.</p>
-              <ul class="way-list"><li>Monitoring and quick fixes</li><li>Security and dependency updates</li><li>Performance tuning as usage grows</li><li>New features when you need them</li></ul>
-              <p class="way-fit"><b>Fits:</b> Systems already live, built by us or by someone else.</p>
-            </div>
-          </article>
-          <article class="way way-cta">
-            <div class="way-body">
-              <h3>Not sure which fits?</h3>
-              <p class="way-lede">Tell us the problem on a short call and we'll suggest the way to start.</p>
-              <a class="block-cta" href="#contact">Book a call <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
-            </div>
-          </article>
-        </div>
-        <div class="ways-bar" aria-hidden="true"><span data-ways-fill></span></div>
-      </div>
-    </section>
-
-    <!-- Process -->
-    <section class="process" id="process" aria-labelledby="process-title">
+    <section class="band-wrap" aria-label="What we replace">
       <div class="wrap">
-        <div class="section-top">
-          <h2 id="process-title" class="display">How a build runs</h2>
-          <p class="section-sub">The same four steps whether it is a first MVP or an enterprise system.</p>
+        <div class="band">
+          <p class="band-text"><span>Registers.</span> <span>Spreadsheets.</span> <span>WhatsApp threads.</span></p>
+          <p class="band-turn">We turn them into <span class="hl-light">one system that runs.</span></p>
         </div>
-        <ol class="steps" data-steps>
-          <li class="step">
-            <span class="step-num">01</span>
-            <h3>Understand</h3>
-            <p>We learn how the work runs today, on paper, in spreadsheets or in chat groups, before we write any code.</p>
-            <span class="step-out">Out: a clear problem</span>
-          </li>
-          <li class="step">
-            <span class="step-num">02</span>
-            <h3>Choose</h3>
-            <p>The right technology for the job: the frontend, backend, database and cloud that fit your scale and budget.</p>
-            <span class="step-out">Out: the plan and stack</span>
-          </li>
-          <li class="step">
-            <span class="step-num">03</span>
-            <h3>Engineer</h3>
-            <p>Built for scale and security: role-based access, audit trails, automated tests from unit to end-to-end, and load testing.</p>
-            <span class="step-out">Out: tested software</span>
-          </li>
-          <li class="step">
-            <span class="step-num">04</span>
-            <h3>Deliver and support</h3>
-            <p>Launched and kept maintainable as you grow, with maintenance, new features and a dedicated long-term team when you need one.</p>
-            <span class="step-out">Out: a system that runs</span>
-          </li>
+      </div>
+    </section>
+
+    <section class="sec ways" id="ways" aria-labelledby="ways-title">
+      <div class="wrap">
+        <div class="sec-head center">
+          <h2 id="ways-title" class="h2">Four ways to start</h2>
+          <p class="lead">From a first version to a team that stays. Pick the one that fits where you are.</p>
+        </div>
+        <div class="ways-grid">
+          <article class="way"><h3>MVP sprint</h3><p>From an idea to a first version real users can try: a discovery workshop, a clickable prototype, then a first release built to grow.</p><p class="fit">For new products and internal tools</p></article>
+          <article class="way"><h3>Fixed-scope project</h3><p>A defined system and a defined plan, with demos at every milestone, automated tests and a documented handover.</p><p class="fit">For an ERP, LMS, store or integration</p></article>
+          <article class="way"><h3>Dedicated team</h3><p>Developers, testers and a designer who stay with your product and work to your roadmap.</p><p class="fit">For products that keep growing</p></article>
+          <article class="way"><h3>Maintenance and support</h3><p>Monitoring, quick fixes, security updates and new features, for systems built by us or someone else.</p><p class="fit">For systems already live</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec process" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="sec-head center">
+          <h2 id="process-title" class="h2">How a build runs</h2>
+          <p class="lead">The same four steps for a first MVP or an enterprise system.</p>
+        </div>
+        <ol class="steps">
+          <li><span class="num">1</span><h3>Understand</h3><p>We learn how the work runs today, on paper, in spreadsheets or in chat groups, before we write any code.</p></li>
+          <li><span class="num">2</span><h3>Choose</h3><p>The frontend, backend, database and cloud that fit your scale and budget.</p></li>
+          <li><span class="num">3</span><h3>Engineer</h3><p>Role-based access, audit trails, automated tests from unit to end-to-end, and load testing.</p></li>
+          <li><span class="num">4</span><h3>Deliver and support</h3><p>Launched and kept maintainable, with new features and a long-term team when you need one.</p></li>
         </ol>
-        <div class="steps-line" aria-hidden="true"><span data-steps-fill></span></div>
+        <div class="stack" aria-label="Technologies we use">
+          <p class="stack-label">What we build with</p>
+          <ul><li>React</li><li>Next.js</li><li>Vue.js</li><li>Spring Boot</li><li>Node.js</li><li>.NET</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Redis</li><li>AWS</li><li>Azure</li><li>Docker</li><li>Android</li><li>iOS</li><li>LLMs and RAG</li></ul>
+        </div>
       </div>
     </section>
 
-    <!-- Stack -->
-    <section class="stack" aria-labelledby="stack-title">
-      <div class="wrap stack-wrap">
-        <div class="stack-head"><h2 id="stack-title" class="display">What we build with</h2></div>
-        <dl class="stack-list">
-          <div data-row="front"><dt>Frontend</dt><dd>React · Next.js · Vue.js</dd></div>
-          <div data-row="back"><dt>Backend</dt><dd>Java Spring Boot · Node.js · .NET</dd></div>
-          <div data-row="data"><dt>Data</dt><dd>PostgreSQL · MySQL · SQL Server · MongoDB · Redis</dd></div>
-          <div data-row="cloud"><dt>Cloud</dt><dd>AWS · Azure · Docker · CI/CD</dd></div>
-          <div><dt>Mobile</dt><dd>Android · iOS · Cross-platform · PWA</dd></div>
-          <div><dt>AI</dt><dd>LLMs · RAG · Chatbots · Agents</dd></div>
-        </dl>
+    <section class="sec guides" aria-labelledby="guides-title">
+      <div class="wrap">
+        <div class="sec-head row">
+          <h2 id="guides-title" class="h2">Guides from what we build</h2>
+          <a class="txt-link" href="/insights/">All guides <svg class="i"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="guide-grid">
+          <a class="guide" href="/insights/school-fee-collection-upi/"><span class="mini c2"><svg><use href="#i-school"/></svg></span><b>How Tamil Nadu schools can collect fees by UPI and stop chasing receipts</b><span>For principals and school administrators</span></a>
+          <a class="guide" href="/insights/choosing-an-lms-for-engineering-colleges/"><span class="mini c1"><svg><use href="#i-cap"/></svg></span><b>Choosing an LMS for an engineering college: a checklist for principals and TPOs</b><span>For colleges and training institutes</span></a>
+        </div>
       </div>
-      <div class="ring-scene" aria-hidden="true"><div class="ring" data-ring style="--n:12"><span style="--i:0" data-row="front">React</span><span style="--i:1" data-row="front">Next.js</span><span style="--i:2" data-row="front">Vue.js</span><span style="--i:3" data-row="back">Spring Boot</span><span style="--i:4" data-row="back">Node.js</span><span style="--i:5" data-row="back">.NET</span><span style="--i:6" data-row="data">PostgreSQL</span><span style="--i:7" data-row="data">MongoDB</span><span style="--i:8" data-row="data">Redis</span><span style="--i:9" data-row="cloud">AWS</span><span style="--i:10" data-row="cloud">Azure</span><span style="--i:11" data-row="cloud">Docker</span></div></div>
     </section>
 
-    <!-- Contact -->
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-wrap">
+    <section class="sec contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-card">
         <div class="contact-intro">
-          <h2 id="contact-title" class="display display-xl">Let's build <mark>yours.</mark></h2>
-          <p>Tell us what you need built, or which of our products you'd like to see. We'll call you to set up a time.</p>
-          <p class="contact-mail">Prefer to talk now? <a href="https://wa.me/917639379929?text=Hello%20Edgevyn%2C%20I%20would%20like%20to%20talk%20about%20a%20software%20build." target="_blank" rel="noopener">Message us on WhatsApp</a> or call <a href="tel:+917639379929">+91 76393 79929</a></p>
-          <p class="contact-mail">Prefer email? Write to <a href="mailto:business@edgevyn.com">business@edgevyn.com</a></p>
+          <h2 id="contact-title" class="h2">Let's build <span class="grad">yours</span></h2>
+          <p class="lead">Tell us what you need built, or which product you'd like to see. We'll call you to set up a time.</p>
+          <ul class="reach">
+            <li><a href="https://wa.me/917639379929?text=Hello%20Edgevyn%2C%20I%20would%20like%20to%20talk%20about%20a%20software%20build." target="_blank" rel="noopener">Message us on WhatsApp</a></li>
+            <li><a href="tel:+917639379929">+91 76393 79929</a></li>
+            <li><a href="mailto:business@edgevyn.com">business@edgevyn.com</a></li>
+            <li>Coimbatore, Tamil Nadu, India</li>
+          </ul>
         </div>
         <form class="contact-form" name="booking" action="mailto:business@edgevyn.com" method="POST" enctype="text/plain" novalidate data-booking data-mail="business@edgevyn.com" data-whatsapp="917639379929" data-endpoint="">
           <p class="hp"><label>Leave empty <input name="company-url" tabindex="-1" autocomplete="off"></label></p>
@@ -433,7 +254,7 @@
             <label class="chip"><input type="checkbox" name="interest" value="The Patisserie"><span>The Patisserie</span></label>
           </fieldset>
           <label class="field field-area"><span>Anything we should know? <em>(optional)</em></span><textarea name="message" rows="3"></textarea></label>
-          <button class="block-cta" type="submit"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg> <span data-label>Book a call</span></button>
+          <button class="btn btn-solid btn-lg" type="submit"><span data-label>Book a call</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           <p class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -442,31 +263,17 @@
 
   <footer class="foot">
     <div class="wrap foot-grid">
-      <a class="foot-logo" href="#top" aria-label="Edgevyn, back to top"><img src="assets/brand/edgevyn-logo.png" width="656" height="142" alt="Edgevyn"></a>
-      <p class="foot-line">Scalable, secure software for any business, from MVP to enterprise.<a class="foot-mail" href="mailto:business@edgevyn.com">business@edgevyn.com</a><a class="foot-mail" href="tel:+917639379929">+91 76393 79929</a><a class="foot-mail" href="https://wa.me/917639379929?text=Hello%20Edgevyn%2C%20I%20would%20like%20to%20talk%20about%20a%20software%20build." target="_blank" rel="noopener">WhatsApp</a><span class="foot-city">Coimbatore, Tamil Nadu, India</span></p>
-      <nav class="foot-col" aria-label="Footer">
-        <p class="foot-head">Company</p>
-        <a href="/about/">About</a><a href="/insights/">Insights</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Book a call</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
-      </nav>
-      <nav class="foot-col" aria-label="Live products">
-        <p class="foot-head">Products</p>
-        <a href="/products/gradus-mind-lms/">Gradus Mind LMS</a>
-        <a href="/products/school-erp/">School ERP</a>
-        <a href="/products/cafe-studio/">Cafe Studio</a>
-        <a href="/products/vastra-boutique/">Vastra Boutique</a>
-        <a href="/products/the-patisserie/">The Patisserie</a>
-      </nav>
-      <p class="foot-small">&copy; <span data-year>2026</span> Edgevyn. Photos via Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg" target="_blank" rel="noopener">Carl Lender</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Shelves_from_a_Saree_shop_(6543977625).jpg" target="_blank" rel="noopener">screaming_monkey</a> (CC BY-SA 2.0), <a href="https://commons.wikimedia.org/wiki/File:Programmer_at_work_(Unsplash).jpg" target="_blank" rel="noopener">Crew</a> (CC0).</p>
+      <div class="foot-brand">
+        <a class="foot-logo" href="#top" aria-label="Edgevyn, back to top"><img src="assets/brand/edgevyn-logo-dark.png" width="656" height="142" alt="Edgevyn" loading="lazy"></a>
+        <p>Software development company in Coimbatore, Tamil Nadu. Scalable, secure software for any business, from MVP to enterprise.</p>
+      </div>
+      <nav aria-label="Company"><p class="foot-head">Company</p><a href="/about/">About</a><a href="/insights/">Insights</a><a href="#ways">How we work</a><a href="#contact">Book a call</a></nav>
+      <nav aria-label="Services"><p class="foot-head">Services</p><a href="/services/web-development/">Web development</a><a href="/services/erp-crm-lms-development/">ERP, CRM and LMS</a><a href="/services/ecommerce-website-development/">E-commerce</a><a href="/services/mobile-app-development/">Mobile apps</a><a href="/services/ai-automation/">AI and automation</a></nav>
+      <nav aria-label="Products"><p class="foot-head">Products</p><a href="/products/gradus-mind-lms/">Gradus Mind LMS</a><a href="/products/school-erp/">School ERP</a><a href="/products/cafe-studio/">Cafe Studio</a><a href="/products/vastra-boutique/">Vastra Boutique</a><a href="/products/the-patisserie/">The Patisserie</a></nav>
+      <p class="foot-small">&copy; <span data-year>2026</span> Edgevyn · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
     </div>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="main.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js" defer></script>
-  <script src="field.js" defer></script>
-  <script src="viz.js" defer></script>
-  <script src="services.js" defer></script>
+  <script src="home.js" defer></script>
 </body>
 </html>
