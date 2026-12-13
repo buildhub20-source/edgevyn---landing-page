@@ -124,10 +124,10 @@ function servicePage(s) {
   const url = `${SITE}/services/${s.slug}/`;
   const trail = [["Home", "/"], ["Services", "/#services"], [s.h1, `/services/${s.slug}/`]];
   const ld = { "@context": "https://schema.org", "@graph": [ORG, crumbLd(trail),
-    { "@type": "Service", name: s.title, serviceType: s.title, description: s.desc, url, provider: { "@id": `${SITE}/#org` }, areaServed: "IN" },
+    { "@type": "Service", name: s.title, serviceType: s.title, description: s.desc, url, provider: { "@id": `${SITE}/#org` }, areaServed: [{ "@type": "City", name: "Coimbatore" }, { "@type": "State", name: "Tamil Nadu" }, { "@type": "Country", name: "India" }] },
     { "@type": "FAQPage", mainEntity: s.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] };
   const others = SERVICES.filter((o) => o.slug !== s.slug);
-  return head({ title: `${s.title} | Edgevyn`, desc: s.desc, url, image: `${SITE}/assets/og/edgevyn.jpg`, imageAlt: "Edgevyn: we build software that runs your business.", ld }) + `
+  return head({ title: `${s.seoTitle || s.title} | Edgevyn`, desc: s.desc, url, image: `${SITE}/assets/og/edgevyn.jpg`, imageAlt: "Edgevyn: we build software that runs your business.", ld }) + `
   <main id="main" class="page">
     <section class="p-hero">
       <div class="wrap">
@@ -184,9 +184,10 @@ function productPage(p) {
   const trail = [["Home", "/"], ["Products", "/#products"], [p.name, `/products/${p.slug}/`]];
   const ld = { "@context": "https://schema.org", "@graph": [ORG, crumbLd(trail),
     { "@type": "SoftwareApplication", name: p.name, description: p.desc, url, sameAs: p.live, applicationCategory: p.schema, operatingSystem: "Web",
-      image: `${SITE}/assets/shots/${p.shots[0][0]}`, publisher: { "@id": `${SITE}/#org` } }] };
+      image: `${SITE}/assets/shots/${p.shots[0][0]}`, publisher: { "@id": `${SITE}/#org` } },
+    ...(p.faq ? [{ "@type": "FAQPage", mainEntity: p.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] : [])] };
   const others = PRODUCTS.filter((o) => o.slug !== p.slug);
-  return head({ title: `${p.title} | Edgevyn`, desc: p.desc, url, image: `${SITE}/assets/shots/${p.shots[0][0]}`, imageAlt: p.shots[0][1], ld }) + `
+  return head({ title: `${p.seoTitle || p.title} | Edgevyn`, desc: p.desc, url, image: `${SITE}/assets/shots/${p.shots[0][0]}`, imageAlt: p.shots[0][1], ld }) + `
   <main id="main" class="page">
     <section class="p-hero p-hero-product">
       <div class="wrap">
@@ -208,6 +209,14 @@ function productPage(p) {
       </div>
     </section>
 
+${p.details ? `
+    <section class="p-sec" aria-labelledby="all-title">
+      <div class="wrap p-split">
+        <h2 id="all-title" class="p-h2">Everything in ${esc(p.name)}</h2>
+        <ul class="p-feats">${p.details.map((f) => `<li class="rv">${esc(f)}</li>`).join("")}</ul>
+      </div>
+    </section>
+` : ""}
     <section class="p-sec p-sec-tint" aria-labelledby="for-title">
       <div class="wrap p-split">
         <h2 id="for-title" class="p-h2">Made for</h2>
@@ -222,6 +231,14 @@ ${p.shots.length > 1 ? `
       </div>
     </section>` : ""}
 
+${p.faq ? `
+    <section class="p-sec" aria-labelledby="pfaq-title">
+      <div class="wrap p-split">
+        <h2 id="pfaq-title" class="p-h2">Questions</h2>
+        <div class="p-faq">${p.faq.map(([q, a]) => `<details class="rv"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+      </div>
+    </section>
+` : ""}
     <section class="p-sec" aria-labelledby="svc-title">
       <div class="wrap">
         <h2 id="svc-title" class="p-h2">Services behind it</h2>

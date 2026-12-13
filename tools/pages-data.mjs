@@ -21,7 +21,7 @@ const FAQ_START = ["How do we start?", "Book a short call and tell us the proble
 
 export const SERVICES = [
   {
-    slug: "web-development", short: "Web and full-stack",
+    slug: "web-development", seoTitle: "Web Application Development Company in Coimbatore", short: "Web and full-stack",
     title: "Web Application Development", h1: "Web application development",
     desc: "Custom web apps and admin dashboards built with React, Next.js, Vue.js, Spring Boot, Node.js and .NET by Edgevyn, from first MVP to enterprise scale.",
     lede: "Custom web apps and admin dashboards with React, Next.js and Vue.js on the front, Java Spring Boot, Node.js and .NET behind them, and REST APIs and third-party integrations in between.",
@@ -38,7 +38,7 @@ export const SERVICES = [
     faq: [["Can you take over or rebuild an existing web app?", "Yes. We first learn how the current system and your team work, then either extend it or plan a staged rebuild so nothing stops while it changes."], FAQ_STACK, FAQ_SUPPORT]
   },
   {
-    slug: "erp-crm-lms-development", short: "Enterprise software",
+    slug: "erp-crm-lms-development", seoTitle: "ERP, CRM and LMS Development in Coimbatore, India", short: "Enterprise software",
     title: "ERP, CRM and LMS Development", h1: "ERP, CRM and LMS development",
     desc: "Edgevyn builds ERP, CRM and LMS platforms, multi-tenant SaaS and business automation, so one system replaces registers and spreadsheets.",
     lede: "ERP, CRM and LMS solutions, multi-tenant SaaS, business process automation, system integrations and legacy modernization, so one system replaces the registers and spreadsheets.",
@@ -55,7 +55,7 @@ export const SERVICES = [
     faq: [["Can it replace our spreadsheets and registers?", "Yes, that is usually where we start. We map how the work runs today, on paper, in spreadsheets or in chat groups, then build one system that replaces them."], FAQ_STACK, FAQ_SUPPORT]
   },
   {
-    slug: "ecommerce-website-development", short: "E-commerce and websites",
+    slug: "ecommerce-website-development", seoTitle: "E-commerce Website Development in Coimbatore", short: "E-commerce and websites",
     title: "E-commerce and Website Development", h1: "E-commerce and website development",
     desc: "Phone-first online stores with UPI, cards and cash on delivery, order tracking and local delivery, plus fast business websites, built by Edgevyn.",
     lede: "Online stores built for smooth buying and growth, and modern, responsive business websites that work on the phone first.",
@@ -72,7 +72,7 @@ export const SERVICES = [
     faq: [["Can customers pay with UPI and cash on delivery?", "Yes. Our stores support UPI, cards and cash on delivery, as Vastra Boutique does."], FAQ_SUPPORT, FAQ_START]
   },
   {
-    slug: "ai-automation", short: "AI and automation",
+    slug: "ai-automation", seoTitle: "AI Development in Coimbatore: Chatbots, RAG, Agents", short: "AI and automation",
     title: "AI and Automation Solutions", h1: "AI and automation solutions",
     desc: "LLM-powered apps, RAG systems, chatbots, AI agents and document processing from Edgevyn. AI that assists while people stay in control.",
     lede: "LLM-powered apps, RAG systems, chatbots and virtual assistants, AI agents and multi-agent workflows, and automated document processing. AI that assists; people stay in control of the decisions.",
@@ -89,7 +89,7 @@ export const SERVICES = [
     faq: [["Will the AI make decisions on its own?", "No. We build AI that assists; people stay in control of the decisions, with the sources behind each answer shown."], FAQ_STACK, FAQ_START]
   },
   {
-    slug: "mobile-app-development", short: "Mobile apps",
+    slug: "mobile-app-development", seoTitle: "Mobile App Development Company in Coimbatore", short: "Mobile apps",
     title: "Mobile App Development", h1: "Mobile app development",
     desc: "Android, iOS and cross-platform apps with their backends and APIs, plus installable web apps that need no app store, built by Edgevyn.",
     lede: "Android, iOS and cross-platform apps with their backends and APIs, including installable web apps that need no app-store download.",
@@ -106,7 +106,7 @@ export const SERVICES = [
     faq: [["Do we need an app-store app?", "Not always. An installable web app works on any phone without an app-store download. We recommend native or cross-platform apps only when you need them."], FAQ_STACK, FAQ_SUPPORT]
   },
   {
-    slug: "backend-development", short: "Backend and distributed systems",
+    slug: "backend-development", seoTitle: "Backend and Microservices Development in India", short: "Backend and distributed systems",
     title: "Backend and Distributed Systems Development", h1: "Backend and distributed systems",
     desc: "Microservices, high-performance APIs, event-driven processing, caching, authentication and role-based access, engineered by Edgevyn.",
     lede: "Microservices, high-performance APIs, event-driven and multithreaded processing, caching, authentication and role-based access.",
@@ -123,7 +123,7 @@ export const SERVICES = [
     faq: [["Can you make a slow system faster?", "Yes. Performance and load testing show where the time goes; caching, query tuning and event-driven processing usually follow."], FAQ_STACK, FAQ_SUPPORT]
   },
   {
-    slug: "cloud-devops-data", short: "Cloud, DevOps and data",
+    slug: "cloud-devops-data", seoTitle: "Cloud, DevOps and Data Engineering Services in India", short: "Cloud, DevOps and data",
     title: "Cloud, DevOps and Data Services", h1: "Cloud, DevOps and data",
     desc: "AWS and Azure, CI/CD, Docker, monitoring, PostgreSQL, MySQL, SQL Server, MongoDB and Redis, data migration and analytics pipelines by Edgevyn.",
     lede: "AWS and Azure, CI/CD, Docker, monitoring and observability; PostgreSQL, MySQL, SQL Server, MongoDB and Redis; data migration and analytics pipelines.",
@@ -140,7 +140,7 @@ export const SERVICES = [
     faq: [["Can you move our data from an old system?", "Yes. Data migration is part of our cloud and data work: we move it, check it, and keep the old system running until the new one is proven."], FAQ_SUPPORT, FAQ_START]
   },
   {
-    slug: "ui-ux-design", short: "UI/UX and product design",
+    slug: "ui-ux-design", seoTitle: "UI/UX Design Company in Coimbatore", short: "UI/UX and product design",
     title: "UI/UX and Product Design", h1: "UI/UX and product design",
     desc: "Prototyping, design systems and accessible, user-centred interfaces from Edgevyn, designed with the people who will use them every day.",
     lede: "Prototyping, design systems and accessible, user-centred interfaces, designed with the people who will use them every day.",
@@ -157,7 +157,7 @@ export const SERVICES = [
     faq: [["Can you design before we commit to building?", "Yes. A clickable prototype comes before any code, so you can try the idea with real users first."], FAQ_SUPPORT, FAQ_START]
   },
   {
-    slug: "testing-security-support", short: "Quality, security and support",
+    slug: "testing-security-support", seoTitle: "Software Testing and Support Services in Coimbatore", short: "Quality, security and support",
     title: "Software Testing, Security and Support", h1: "Software testing, security and support",
     desc: "Automated unit, integration and end-to-end testing, load testing, secure architecture, maintenance and dedicated long-term teams from Edgevyn.",
     lede: "Automated unit, integration and end-to-end testing, secure architecture, performance and load testing, then maintenance, new features and dedicated long-term teams.",
@@ -177,7 +177,7 @@ export const SERVICES = [
 
 export const PRODUCTS = [
   {
-    slug: "gradus-mind-lms", name: "Gradus Mind LMS", category: "Education", schema: "EducationalApplication",
+    slug: "gradus-mind-lms", seoTitle: "Gradus Mind: LMS for Colleges and Institutes in India", name: "Gradus Mind LMS", category: "Education", schema: "EducationalApplication",
     live: "https://gradusmind.com", liveLabel: "gradusmind.com",
     title: "Gradus Mind LMS: Learning Platform for Colleges and Academies",
     desc: "Gradus Mind is the learning platform Edgevyn built and runs: courses, live classes, coding tests and certificates employers can verify.",
@@ -185,10 +185,12 @@ export const PRODUCTS = [
     shots: [["lms.jpg", "Gradus Mind LMS home page at gradusmind.com."], ["lms-app.jpg", "Gradus Mind LMS admin dashboard: learning health, completion, active learners and a leaderboard."]],
     features: ["Courses and live classes in one place", "Coding tests with automatic grading", "Certificates employers can verify", "Learning health and leaderboards for admins"],
     for: "Colleges, institutes and corporate academies that run courses and assessments.",
+    details: ["Each institute gets its own branded portal at yourinstitute.gradusmind.com", "A private PostgreSQL database for every institute", "Coding assessments with an in-browser editor and test cases", "Proctored exams", "AI grading suggestions that the instructor approves", "Branded certificates with public QR verification", "Live classes, chat and gamification"],
+    faq: [["Does each institute get its own portal?", "Yes. Every institute gets its own branded address, like yourinstitute.gradusmind.com, and its own private database."], ["Can it run coding exams?", "Yes. Learners write code in the browser and it is checked against test cases, with proctoring for exams."], ["Does the AI decide the grades?", "No. The AI suggests a grade with reasons, and the instructor approves or changes it."], ["Can employers check a certificate?", "Yes. Every certificate carries a QR code and an ID that anyone can verify online."]],
     services: ["erp-crm-lms-development", "web-development"]
   },
   {
-    slug: "school-erp", name: "School ERP", category: "Schools", schema: "BusinessApplication",
+    slug: "school-erp", seoTitle: "School ERP Software for Tamil Nadu Schools", name: "School ERP", category: "Schools", schema: "BusinessApplication",
     live: "https://schoolerpmanagement.netlify.app/login", liveLabel: "Open the demo",
     title: "School ERP: Fees, Attendance, Transport and Stock in One System",
     desc: "Edgevyn's School ERP handles fees, attendance, transport, stock and purchasing, with reorder alerts and parent and driver apps in English and Tamil.",
@@ -196,10 +198,12 @@ export const PRODUCTS = [
     shots: [["erp-app.jpg", "School ERP inventory and procurement dashboard: vendors, open requests, stock value, reorder alerts and the purchase pipeline."]],
     features: ["Fee collection and attendance", "Stock, vendors and purchase approvals", "Reorder alerts before stock runs out", "Parent and driver apps in English and Tamil"],
     for: "Schools that want one system instead of registers, spreadsheets and chat groups.",
+    details: ["English and Tamil throughout", "Fee collection with Razorpay and UPI, QR receipts and Tally export", "Attendance with same-morning alerts to parents", "Transport with live GPS tracking and a driver app", "Library, hostel, assets and HR", "Stationery, uniforms, stock, vendors and purchase approvals", "Installable parent and driver apps, with SMS, WhatsApp, email and push alerts"],
+    faq: [["Does the School ERP work in Tamil?", "Yes. It was built for Tamil Nadu schools and works in English and Tamil, including the parent and driver apps."], ["Can parents pay fees online?", "Yes. Fees can be paid through Razorpay and UPI, receipts carry a QR code, and fee data exports to Tally."], ["Are parents told when a child is absent?", "Yes. Parents get an alert the same morning by SMS, WhatsApp, email or app notification."], ["Can we track school buses?", "Yes. Transport has live GPS tracking, with a driver app and a parent app."]],
     services: ["erp-crm-lms-development", "mobile-app-development"]
   },
   {
-    slug: "cafe-studio", name: "Cafe Studio", category: "Food and hospitality", schema: "DesignApplication",
+    slug: "cafe-studio", seoTitle: "Cafe Studio: Cafe Floor Planner with 3D Walkthrough", name: "Cafe Studio", category: "Food and hospitality", schema: "DesignApplication",
     live: "https://cafestudiogm.netlify.app", liveLabel: "Open Cafe Studio",
     title: "Cafe Studio: Plan Your Cafe Floor in 2D and 3D",
     desc: "Cafe Studio by Edgevyn: place real fittings on a measured plan, watch seats, area and cost update live, then walk through the cafe in 3D.",
@@ -207,10 +211,12 @@ export const PRODUCTS = [
     shots: [["cafe.jpg", "Cafe Studio floor plan with fittings, seating and live area, cover and cost numbers."]],
     features: ["Place real fittings on a measured plan", "Seats, area and supply cost update live", "Lighting and clearance checks", "Walk through the finished cafe in 3D"],
     for: "Cafe owners and designers planning a new space or a refit.",
+    details: ["About 80 real fittings to place on a measured plan", "Live seat count and space per seat", "Supply cost in rupees as you plan", "Lighting load and clearance checks", "A real-time 3D walkthrough with noon, evening and night lighting", "Opens in the browser with no login"],
+    faq: [["Who is Cafe Studio for?", "Cafe and restaurant owners, interior designers and F&B consultants planning a new space or a refit."], ["What does it calculate?", "Seat count, space per seat, supply cost in rupees and lighting load, all updated as you place fittings."], ["Do I need an account?", "No. Cafe Studio opens in the browser with no login."]],
     services: ["web-development", "ui-ux-design"]
   },
   {
-    slug: "vastra-boutique", name: "Vastra Boutique", category: "Retail", schema: "ShoppingApplication",
+    slug: "vastra-boutique", seoTitle: "Vastra: Online Store for Boutiques and Saree Shops", name: "Vastra Boutique", category: "Retail", schema: "ShoppingApplication",
     live: "https://vastra-boutique-demo-a4f40325.netlify.app", liveLabel: "Open the store",
     title: "Vastra Boutique: Phone-first Online Store for Boutiques",
     desc: "Vastra Boutique is a phone-first online store by Edgevyn for boutiques and saree shops, with UPI and COD, store-visit booking and same-day delivery.",
@@ -218,10 +224,12 @@ export const PRODUCTS = [
     shots: [["vastra.jpg", "Vastra Boutique online store home page with featured collections."]],
     features: ["UPI, cards and cash on delivery", "Size alerts and easy exchange", "Book a store visit online", "Same-day delivery in town"],
     for: "Boutiques, saree shops and clothing stores selling online and in person.",
+    details: ["Phone-first storefront", "UPI, cards and cash on delivery", "OTP login, with no password to remember", "Size guides and notify-me alerts", "7-day returns", "Store-visit booking and blouse stitching orders", "Same-day local delivery rules", "Admin panel for the owner and staff"],
+    faq: [["Can customers pay with UPI and cash on delivery?", "Yes. The store takes UPI, cards and cash on delivery."], ["Can customers book a visit to the shop?", "Yes. Customers can book a store visit and place blouse stitching orders online."], ["Can we get a store like this for our shop?", "Yes. Edgevyn builds online stores for boutiques and clothing shops. Book a call and tell us how your shop sells today."]],
     services: ["ecommerce-website-development", "mobile-app-development"]
   },
   {
-    slug: "the-patisserie", name: "The Patisserie", category: "Bakeries", schema: "ShoppingApplication",
+    slug: "the-patisserie", seoTitle: "The Patisserie: Bakery Website with 3D Cake Designer", name: "The Patisserie", category: "Bakeries", schema: "ShoppingApplication",
     live: "https://the-patisserie-karur-erode.netlify.app", liveLabel: "Open the shop",
     title: "The Patisserie: Online Cake Shop with a 3D Cake Designer",
     desc: "The Patisserie is an online cake shop built by Edgevyn: two kitchens on one site, eggless options, a 3D cake designer and wedding enquiries.",
@@ -229,6 +237,8 @@ export const PRODUCTS = [
     shots: [["patisserie.jpg", "The Patisserie online cake shop home page."]],
     features: ["Two kitchens on one site", "Eggless options on every cake", "A 3D cake designer", "Orders on WhatsApp and wedding enquiries"],
     for: "Bakeries and cake shops taking orders online.",
+    details: ["Menu with eggless options", "Hand-piped message preview on the cake", "A 3D cake designer", "Wedding enquiries with tasting and a fixed quote", "Same-day and midnight delivery", "Two kitchens on one site", "Ordering on WhatsApp"],
+    faq: [["Can customers design their own cake?", "Yes. A 3D cake designer lets customers build the cake and preview the piped message before ordering."], ["Can one site serve two kitchens?", "Yes. The Patisserie runs two kitchens on one site, each with its own delivery area."], ["Can we get a cake shop website like this?", "Yes. Edgevyn builds online shops for bakeries and cake shops. Book a call and tell us how you take orders today."]],
     services: ["ecommerce-website-development", "ui-ux-design"]
   }
 ];
