@@ -175,15 +175,19 @@
   const hero = document.querySelector("[data-hero]");
   const stage = document.querySelector("[data-stage]");
   if (hero && stage && fine) {
+    const floats = [...document.querySelectorAll("[data-floats] .fl")];
     let raf = 0;
     hero.addEventListener("pointermove", (e) => {
       const r = hero.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
       const y = (e.clientY - r.top) / r.height - 0.5;
       cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => { stage.style.setProperty("--sy", `${(x * 5).toFixed(2)}deg`); stage.style.setProperty("--sx", `${(-y * 4).toFixed(2)}deg`); });
+      raf = requestAnimationFrame(() => {
+        stage.style.setProperty("--sy", `${(x * 5).toFixed(2)}deg`); stage.style.setProperty("--sx", `${(-y * 4).toFixed(2)}deg`);
+        floats.forEach((f) => { const d = parseFloat(f.style.getPropertyValue("--d")) || 1; f.style.setProperty("--px", `${(-x * 30 * d).toFixed(1)}px`); f.style.setProperty("--py", `${(-y * 24 * d).toFixed(1)}px`); });
+      });
     });
-    hero.addEventListener("pointerleave", () => { stage.style.setProperty("--sy", "0deg"); stage.style.setProperty("--sx", "0deg"); });
+    hero.addEventListener("pointerleave", () => { stage.style.setProperty("--sy", "0deg"); stage.style.setProperty("--sx", "0deg"); floats.forEach((f) => { f.style.setProperty("--px", "0px"); f.style.setProperty("--py", "0px"); }); });
   }
 
   // ---- One soft rise per section block as it enters ----
