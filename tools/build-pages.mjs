@@ -6,6 +6,8 @@ import path from "node:path";
 import { SITE, EMAIL, PHONE, WHATSAPP, CITY, PROCESS, SERVICES, PRODUCTS, ABOUT, LEGAL } from "./pages-data.mjs";
 
 const TODAY = new Date().toISOString().slice(0, 10);
+// Date shown on the Privacy and Terms pages. Change it only when their text changes.
+const POLICY_UPDATED = "2026-12-06";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const chev = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>';
 const svc = (slug) => SERVICES.find((s) => s.slug === slug);
@@ -14,7 +16,8 @@ const tel = PHONE.replace(/ /g, "");
 const wa = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 const ORG = { "@type": "Organization", "@id": `${SITE}/#org`, name: "Edgevyn", url: `${SITE}/`, logo: `${SITE}/assets/brand/edgevyn-logo-dark.png`, email: EMAIL, telephone: tel,
   address: { "@type": "PostalAddress", addressLocality: CITY, addressRegion: "Tamil Nadu", addressCountry: "IN" },
-  contactPoint: [{ "@type": "ContactPoint", contactType: "sales", telephone: tel, email: EMAIL, areaServed: "IN", availableLanguage: ["English", "Tamil"] }] };
+  contactPoint: [{ "@type": "ContactPoint", contactType: "sales", telephone: tel, email: EMAIL, areaServed: "IN", availableLanguage: ["English", "Tamil"] }],
+  subOrganization: [{ "@type": "Organization", "@id": "https://gradusmind.com/#organization", name: "GradusMind", url: "https://gradusmind.com" }] };
 
 function head({ title, desc, url, image, imageAlt, ld }) {
   return `<!doctype html>
@@ -299,7 +302,7 @@ function legalPage(l) {
         ${crumbs(trail)}
         <h1 class="p-h1">${esc(l.h1)}</h1>
         <p class="p-lede">${esc(l.lede)}</p>
-        <p class="p-meta">Last updated ${TODAY}.</p>
+        <p class="p-meta">Last updated ${POLICY_UPDATED}.</p>
       </div>
     </section>
 
