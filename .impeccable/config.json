@@ -15,8 +15,6 @@
       {
         "rule": "design-system-font",
         "value": "inter tight",
-        "createdAt": "2026-12-03T10:20:12.725Z",
-        "reason": "user chose the Kinetic design (Inter Tight display/body, JetBrains Mono labels); DESIGN.md still documents an older palette",
         "files": [
           "about/**",
           "products/**",
@@ -25,13 +23,13 @@
           "privacy/**",
           "terms/**",
           "404.html"
-        ]
+        ],
+        "createdAt": "2026-12-03T10:20:12.725Z",
+        "reason": "user chose the Kinetic design (Inter Tight display/body, JetBrains Mono labels); DESIGN.md still documents an older palette"
       },
       {
         "rule": "design-system-font",
         "value": "jetbrains mono",
-        "createdAt": "2026-12-03T10:20:12.885Z",
-        "reason": "user chose the Kinetic design (Inter Tight display/body, JetBrains Mono labels); DESIGN.md still documents an older palette",
         "files": [
           "about/**",
           "products/**",
@@ -40,7 +38,9 @@
           "privacy/**",
           "terms/**",
           "404.html"
-        ]
+        ],
+        "createdAt": "2026-12-03T10:20:12.885Z",
+        "reason": "user chose the Kinetic design (Inter Tight display/body, JetBrains Mono labels); DESIGN.md still documents an older palette"
       },
       {
         "rule": "cream-palette",
@@ -72,6 +72,15 @@
         ],
         "createdAt": "2026-12-06T07:37:52.441Z",
         "reason": "No marquee in 404.html: the page has no marq-track or any looping element (verified by grep of its markup and class list); the rule is matching the shared kinetic.css the page links, where .marq-track serves the homepage hero only."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-13T15:27:31.133Z",
+        "reason": "user confirmed: asked the homepage to keep the inner pages' Kinetic paper ground #F2F1EC (13 Dec 2026, screenshot of the web development page)"
       }
     ]
   }
