@@ -4,11 +4,19 @@
 import fs from "node:fs";
 import path from "node:path";
 import { SITE, EMAIL, PHONE, WHATSAPP, CITY, PROCESS, SERVICES, PRODUCTS, ABOUT, LEGAL } from "./pages-data.mjs";
+import { INSIGHTS } from "./insights-data.mjs";
 
 const TODAY = new Date().toISOString().slice(0, 10);
 // Date shown on the Privacy and Terms pages. Change it only when their text changes.
 const POLICY_UPDATED = "2026-12-06";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const inline = (t) => esc(t)
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, txt, href) => /^https?:/.test(href) ? `<a href="${href}" target="_blank" rel="noopener">${txt}</a>` : `<a href="${href}">${txt}</a>`)
+  .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+const block = (b) => typeof b === "string" ? `<p>${inline(b)}</p>`
+  : b.ul ? `<ul>${b.ul.map((i) => `<li>${inline(i)}</li>`).join("")}</ul>`
+  : `<ol>${b.ol.map((i) => `<li>${inline(i)}</li>`).join("")}</ol>`;
+const longDate = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const chev = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>';
 const svc = (slug) => SERVICES.find((s) => s.slug === slug);
 const prod = (slug) => PRODUCTS.find((p) => p.slug === slug);
@@ -84,6 +92,7 @@ const footer = () => `
         <p class="foot-head">Products</p>
         ${PRODUCTS.map((p) => `<a href="/products/${p.slug}/">${esc(p.name)}</a>`).join("\n        ")}
         <a href="/about/">About Edgevyn</a>
+        <a href="/insights/">Insights</a>
       </nav>
       <p class="foot-small">&copy; <span data-year>2026</span> Edgevyn. ${LEGAL.map((l) => `<a href="/${l.slug}/">${esc(l.nav)}</a>`).join(" ")}</p>
     </div>
@@ -239,6 +248,14 @@ ${p.faq ? `
       </div>
     </section>
 ` : ""}
+${INSIGHTS.some((g) => g.product === p.slug) ? `
+    <section class="p-sec" aria-labelledby="guide-title">
+      <div class="wrap">
+        <h2 id="guide-title" class="p-h2">Guides</h2>
+        <ul class="p-links">${INSIGHTS.filter((g) => g.product === p.slug).map((g) => `<li><a href="/insights/${g.slug}/">${esc(g.h1)} ${chev}</a></li>`).join("")}</ul>
+      </div>
+    </section>
+` : ""}
     <section class="p-sec" aria-labelledby="svc-title">
       <div class="wrap">
         <h2 id="svc-title" class="p-h2">Services behind it</h2>
@@ -307,6 +324,76 @@ ${ctaBlock("Let's build yours.")}
 ` + footer();
 }
 
+function articlePage(g) {
+  const url = `${SITE}/insights/${g.slug}/`;
+  const trail = [["Home", "/"], ["Insights", "/insights/"], [g.h1, `/insights/${g.slug}/`]];
+  const p = prod(g.product);
+  const image = `${SITE}/assets/shots/${p.shots[0][0]}`;
+  const ld = { "@context": "https://schema.org", "@graph": [ORG, crumbLd(trail),
+    { "@type": "Article", headline: g.h1, description: g.desc, url, mainEntityOfPage: url, image, datePublished: g.published, dateModified: g.updated || g.published,
+      author: { "@id": `${SITE}/#org` }, publisher: { "@id": `${SITE}/#org` }, about: { "@type": "SoftwareApplication", name: p.name, url: `${SITE}/products/${p.slug}/` } }] };
+  return head({ title: `${g.title} | Edgevyn`, desc: g.desc, url, image, imageAlt: p.shots[0][1], ld }) + `
+  <main id="main" class="page">
+    <section class="p-hero">
+      <div class="wrap">
+        ${crumbs(trail)}
+        <p class="p-kicker">Guide</p>
+        <h1 class="p-h1">${esc(g.h1)}</h1>
+        <p class="p-lede">${esc(g.lede)}</p>
+        <p class="p-meta">By Edgevyn · <time datetime="${g.published}">${longDate(g.published)}</time></p>
+      </div>
+    </section>
+
+    <article class="p-sec">
+      <div class="wrap p-prose p-article">
+        ${g.sections.map(([h, blocks]) => `<h2>${esc(h)}</h2>${blocks.map(block).join("")}`).join("\n        ")}
+      </div>
+    </article>
+
+    <section class="p-sec p-sec-tint" aria-labelledby="rel-title">
+      <div class="wrap">
+        <h2 id="rel-title" class="p-h2">Related</h2>
+        <ul class="p-links"><li><a href="/products/${p.slug}/">${esc(p.name)} ${chev}</a></li><li><a href="/services/${g.service}/">${esc(svc(g.service).h1)} ${chev}</a></li>${INSIGHTS.filter((o) => o.slug !== g.slug).map((o) => `<li><a href="/insights/${o.slug}/">${esc(o.title)} ${chev}</a></li>`).join("")}</ul>
+      </div>
+    </section>
+${ctaBlock("Want this running in your institution? Let's talk.")}
+  </main>
+` + footer();
+}
+
+function insightsIndex() {
+  const url = `${SITE}/insights/`;
+  const trail = [["Home", "/"], ["Insights", "/insights/"]];
+  const desc = "Practical guides from Edgevyn for schools, colleges and businesses in India choosing and running software: fees, learning platforms, online stores and custom builds.";
+  const ld = { "@context": "https://schema.org", "@graph": [ORG, crumbLd(trail),
+    { "@type": "CollectionPage", name: "Insights", description: desc, url, publisher: { "@id": `${SITE}/#org` },
+      hasPart: INSIGHTS.map((g) => ({ "@type": "Article", headline: g.h1, url: `${SITE}/insights/${g.slug}/`, datePublished: g.published })) }] };
+  return head({ title: "Insights: Software Guides for Schools and Businesses | Edgevyn", desc, url, image: `${SITE}/assets/og/edgevyn.jpg`, imageAlt: "Edgevyn: we build software that runs your business.", ld }) + `
+  <main id="main" class="page">
+    <section class="p-hero">
+      <div class="wrap">
+        ${crumbs(trail)}
+        <h1 class="p-h1">Insights</h1>
+        <p class="p-lede">Practical guides from the systems we build and run: for school administrators, college principals and TPOs, and business owners choosing software.</p>
+      </div>
+    </section>
+
+    <section class="p-sec" aria-labelledby="ins-title">
+      <div class="wrap">
+        <h2 id="ins-title" class="sr-only">All guides</h2>
+        <div class="p-cards">${[...INSIGHTS].sort((a, b) => b.published.localeCompare(a.published)).map((g) => { const p = prod(g.product); return `
+          <a class="p-card rv" href="/insights/${g.slug}/">
+            <img src="/assets/shots/${p.shots[0][0]}" width="1200" height="692" loading="lazy" alt="${esc(p.shots[0][1])}">
+            <span class="p-card-body"><b>${esc(g.h1)}</b><span>${esc(g.desc)}</span><em>Read the guide ${chev}</em></span>
+          </a>`; }).join("")}
+        </div>
+      </div>
+    </section>
+${ctaBlock("Have a problem software should solve? Tell us.")}
+  </main>
+` + footer();
+}
+
 function legalPage(l) {
   const url = `${SITE}/${l.slug}/`;
   const trail = [["Home", "/"], [l.h1, `/${l.slug}/`]];
@@ -370,10 +457,12 @@ const write = (rel, html) => { const f = path.join(process.cwd(), rel); fs.mkdir
 SERVICES.forEach((s) => write(`services/${s.slug}/index.html`, servicePage(s)));
 PRODUCTS.forEach((p) => write(`products/${p.slug}/index.html`, productPage(p)));
 write("about/index.html", aboutPage());
+write("insights/index.html", insightsIndex());
+INSIGHTS.forEach((g) => write(`insights/${g.slug}/index.html`, articlePage(g)));
 LEGAL.forEach((l) => write(`${l.slug}/index.html`, legalPage(l)));
 write("404.html", notFoundPage());
 
-const urls = ["/", "/about/", ...SERVICES.map((s) => `/services/${s.slug}/`), ...PRODUCTS.map((p) => `/products/${p.slug}/`), ...LEGAL.map((l) => `/${l.slug}/`)];
+const urls = ["/", "/about/", ...SERVICES.map((s) => `/services/${s.slug}/`), ...PRODUCTS.map((p) => `/products/${p.slug}/`), "/insights/", ...INSIGHTS.map((g) => `/insights/${g.slug}/`), ...LEGAL.map((l) => `/${l.slug}/`)];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${TODAY}</lastmod>\n  </url>`).join("\n")}

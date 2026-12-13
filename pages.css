@@ -82,6 +82,14 @@
 .p-prose p:last-child { margin-bottom: 0; }
 .p-prose a { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--line-strong); overflow-wrap: anywhere; }
 .p-prose a:hover { border-color: var(--accent); color: var(--accent); }
+.p-prose h2 { font-family: var(--display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; font-size: clamp(24px, 2.2vw, 34px); margin: clamp(36px, 6vh, 60px) 0 16px; }
+.p-prose h2:first-child { margin-top: 0; }
+.p-prose ul, .p-prose ol { margin: 0 0 18px; padding-left: 1.3em; }
+.p-prose ul { list-style: disc; }
+.p-prose ol { list-style: decimal; }
+.p-prose li { font-size: clamp(16px, 1.15vw, 18px); line-height: 1.6; color: var(--mist); margin: 0 0 10px; padding-left: 0.2em; }
+.p-prose li::marker { color: var(--accent); font-weight: 700; }
+.p-prose strong { color: var(--text); font-weight: 700; }
 
 @media (max-width: 1000px) {
   .p-grid, .p-grid-4, .p-steps, .p-cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
