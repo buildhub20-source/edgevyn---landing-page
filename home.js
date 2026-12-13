@@ -108,30 +108,6 @@
 
   if (reduce || navigator.webdriver) return; // automation and screenshots see the settled page
 
-  // ---- Headline: split into words so they rise in one after another ----
-  const title = document.getElementById("hero-title");
-  if (title && root.classList.contains("anim")) {
-    title.setAttribute("aria-label", title.textContent);
-    let i = 0;
-    const wrapWords = (node) => {
-      [...node.childNodes].forEach((n) => {
-        if (n.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach((part) => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-            const w = document.createElement("span");
-            w.className = "w"; w.setAttribute("aria-hidden", "true"); w.style.setProperty("--i", i++); w.textContent = part;
-            frag.appendChild(w);
-          });
-          n.replaceWith(frag);
-        } else if (n.nodeType === 1) wrapWords(n);
-      });
-    };
-    wrapWords(title);
-    setTimeout(() => root.classList.add("hero-ready"), 30);
-  }
-
   // ---- Front window cycles through the products; activity notes take turns ----
   const cycle = document.querySelector("[data-cycle]");
   const cycleUrl = document.querySelector("[data-cycle-url]");
@@ -141,26 +117,40 @@
     ["l", "Fee paid by UPI, receipt sent"], ["r", "Certificate verified by an employer"],
     ["l", "School bus location updated"], ["r", "Cake design saved with message"]
   ];
-  let tick = 0;
+  // One full pass through the products and notes, then settle back on School ERP.
+  // Pauses while the hero is off screen.
+  let tick = 0, timer = 0, done = false, began = false;
+  const imgs = cycle ? [...cycle.children] : [];
+  const showShot = (k) => {
+    const cur = imgs.findIndex((im) => im.classList.contains("is-on"));
+    if (cur === k) return;
+    imgs[cur].classList.remove("is-on"); imgs[k].classList.add("is-on");
+    if (cycleUrl) { cycleUrl.style.opacity = "0"; setTimeout(() => { cycleUrl.textContent = imgs[k].dataset.url; cycleUrl.style.opacity = "1"; }, 300); }
+  };
   const step = () => {
-    if (document.hidden) return;
-    if (cycle && tick % 2 === 1) {
-      const imgs = [...cycle.children];
-      const cur = imgs.findIndex((im) => im.classList.contains("is-on"));
-      const next = imgs[(cur + 1) % imgs.length];
-      imgs[cur].classList.remove("is-on"); next.classList.add("is-on");
-      if (cycleUrl) { cycleUrl.style.opacity = "0"; setTimeout(() => { cycleUrl.textContent = next.dataset.url; cycleUrl.style.opacity = "1"; }, 300); }
-    }
-    const [side, text] = lines[tick % lines.length];
-    const n = notes[side];
-    if (n && getComputedStyle(n).display !== "none") {
-      n.classList.remove("is-on");
-      setTimeout(() => { n.querySelector("[data-note-text]").textContent = text; n.classList.add("is-on"); }, 350);
-      setTimeout(() => n.classList.remove("is-on"), 3000);
+    if (tick >= lines.length + 2) { done = true; clearInterval(timer); if (imgs.length) showShot(0); return; }
+    if (imgs.length && tick % 2 === 1) showShot(Math.min((tick + 1) / 2, imgs.length - 1) % imgs.length);
+    if (tick < lines.length) {
+      const [side, text] = lines[tick];
+      const n = notes[side];
+      if (n && getComputedStyle(n).display !== "none") {
+        n.classList.remove("is-on");
+        setTimeout(() => { n.querySelector("[data-note-text]").textContent = text; n.classList.add("is-on"); }, 350);
+        setTimeout(() => n.classList.remove("is-on"), 3000);
+      }
     }
     tick++;
   };
-  setTimeout(() => { step(); setInterval(step, 1900); }, 1500);
+  const start = () => { if (began && !done && !timer) timer = setInterval(step, 1900); };
+  const stop = () => { clearInterval(timer); timer = 0; };
+  const heroEl = document.querySelector("[data-hero]");
+  if (heroEl && "IntersectionObserver" in window) {
+    new IntersectionObserver(([en]) => {
+      root.classList.toggle("hero-off", !en.isIntersecting);
+      if (en.isIntersecting) start(); else stop();
+    }, { threshold: 0.15 }).observe(heroEl);
+  }
+  setTimeout(() => { began = true; step(); if (!root.classList.contains("hero-off")) start(); }, 1500);
 
   // ---- Side windows straighten as the hero scrolls away ----
   const stageEl = document.querySelector("[data-stage]");
