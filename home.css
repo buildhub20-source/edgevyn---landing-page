@@ -46,6 +46,18 @@ svg.i { width: 18px; height: 18px; flex: none; }
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M3 14C60 6 140 4 297 9' fill='none' stroke='%23E5533F' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") left 100% / 100% .2em no-repeat;
   -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .grad-light { color: #9DB7FF; }
+.anim .hero-title .grad { background-size: 0% .2em; transition: background-size 1s var(--ease) 1s; }
+.anim.hero-ready .hero-title .grad { background-size: 100% .2em; }
+.anim .hero-title { visibility: hidden; }
+.anim.hero-ready .hero-title, .anim.anim-done .hero-title { visibility: visible; }
+.anim .hero-title .w { display: inline-block; opacity: 0; transform: translateY(.45em) rotate(2deg); filter: blur(8px); animation: word .9s var(--ease) forwards; animation-delay: calc(var(--i) * 70ms + 80ms); }
+@keyframes word { to { opacity: 1; transform: none; filter: blur(0); } }
+.anim .hero-sub, .anim .hero-actions { opacity: 0; animation: fadeup .9s var(--ease) forwards; }
+.anim .hero-sub { animation-delay: .55s; } .anim .hero-actions { animation-delay: .7s; }
+@keyframes fadeup { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+/* Safety net: if animations never run (paused tab, old browser), show the settled hero */
+.anim-done .hero-title .w, .anim-done .hero-sub, .anim-done .hero-actions { animation: none; opacity: 1; transform: none; filter: none; }
+.anim-done .hero-title .grad { background-size: 100% .2em; }
 
 /* Buttons */
 .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 20px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 700; letter-spacing: -.005em; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: background-color .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease); white-space: nowrap; }
@@ -94,12 +106,27 @@ svg.i { width: 18px; height: 18px; flex: none; }
   transform: rotateX(var(--sx, 0deg)) rotateY(var(--sy, 0deg)); transform-style: preserve-3d; transition: transform .8s var(--ease); }
 .win { position: absolute; top: 0; left: 50%; width: min(64%, 720px); border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid rgba(11, 21, 48, .08); box-shadow: 0 2px 4px rgba(11, 21, 48, .05), 0 40px 70px -30px rgba(11, 21, 48, .35); }
 .win img { width: 100%; aspect-ratio: 1200 / 692; object-fit: cover; object-position: top; }
+.win-shots { position: relative; aspect-ratio: 1200 / 692; }
+.win-shots img { position: absolute; inset: 0; opacity: 0; transform: scale(1.03); transition: opacity .9s var(--ease), transform 1.4s var(--ease); }
+.win-shots img.is-on { opacity: 1; transform: none; }
+.win-bar span { transition: opacity .3s; }
+
+/* Live activity notes beside the windows */
+.note { position: absolute; z-index: 6; display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 10px 16px 10px 12px; border-radius: 14px; background: #fff; border: 1px solid var(--line); box-shadow: 0 18px 36px -16px rgba(11, 21, 48, .28); font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap;
+  opacity: 0; transform: translateY(10px) scale(.96) translateZ(140px); transition: opacity .45s var(--ease), transform .6s var(--ease); }
+.note.is-on { opacity: 1; transform: translateZ(140px); }
+.note-dot { position: relative; width: 10px; height: 10px; border-radius: 50%; background: #22A06B; }
+.note-dot::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid rgba(34, 160, 107, .45); animation: ping 1.8s var(--ease) infinite; }
+@keyframes ping { from { transform: scale(.5); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+.note-l { left: max(var(--gutter), 6%); top: 18%; }
+.note-r { right: max(var(--gutter), 6%); top: 34%; }
+.note-r .note-dot { background: var(--cobalt); } .note-r .note-dot::after { border-color: rgba(43, 95, 217, .45); }
 .win-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; background: #F7F8FC; border-bottom: 1px solid var(--line); }
 .win-bar i { width: 9px; height: 9px; border-radius: 50%; background: #DCE0EC; }
 .win-bar span { margin-left: 10px; padding: 2px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .win-c { z-index: 3; transform: translateX(-50%) translateZ(60px); }
-.win-l { z-index: 1; width: min(42%, 480px); transform: translateX(-122%) translateY(56px) translateZ(-60px) rotateY(14deg); transform-origin: right center; filter: saturate(.9); }
-.win-r { z-index: 1; width: min(42%, 480px); transform: translateX(22%) translateY(56px) translateZ(-60px) rotateY(-14deg); transform-origin: left center; filter: saturate(.9); }
+.win-l { z-index: 1; width: min(42%, 480px); transform: translateX(-122%) translateY(calc(56px - var(--flat, 0) * 30px)) translateZ(-60px) rotateY(calc(14deg - var(--flat, 0) * 12deg)); transform-origin: right center; filter: saturate(.9); }
+.win-r { z-index: 1; width: min(42%, 480px); transform: translateX(22%) translateY(calc(56px - var(--flat, 0) * 30px)) translateZ(-60px) rotateY(calc(-14deg + var(--flat, 0) * 12deg)); transform-origin: left center; filter: saturate(.9); }
 .hero-stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 60%; z-index: 4; transform: translateZ(120px); background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.85) 55%, #fff 90%); pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) {
   .win { animation: rise 1.1s var(--ease) both; }
@@ -288,7 +315,8 @@ svg.i { width: 18px; height: 18px; flex: none; }
   .hero-stage { height: 230px; margin-top: 40px; }
   .hero-stage::after { height: 35%; }
   .win-c { width: 92%; }
-  .win-l, .win-r { display: none; }
+  .win-l, .win-r, .note-l { display: none; }
+  .note-r { right: 8%; top: auto; bottom: 32%; font-size: 13px; }
   .trust { margin-top: 4px; }
   .hero-actions .btn { width: 100%; justify-content: center; }
   .trust-row a { padding: 8px 14px 8px 10px; font-size: 14px; }

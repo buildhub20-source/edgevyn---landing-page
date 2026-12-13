@@ -108,6 +108,69 @@
 
   if (reduce || navigator.webdriver) return; // automation and screenshots see the settled page
 
+  // ---- Headline: split into words so they rise in one after another ----
+  const title = document.getElementById("hero-title");
+  if (title && root.classList.contains("anim")) {
+    title.setAttribute("aria-label", title.textContent);
+    let i = 0;
+    const wrapWords = (node) => {
+      [...node.childNodes].forEach((n) => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const w = document.createElement("span");
+            w.className = "w"; w.setAttribute("aria-hidden", "true"); w.style.setProperty("--i", i++); w.textContent = part;
+            frag.appendChild(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) wrapWords(n);
+      });
+    };
+    wrapWords(title);
+    setTimeout(() => root.classList.add("hero-ready"), 30);
+  }
+
+  // ---- Front window cycles through the products; activity notes take turns ----
+  const cycle = document.querySelector("[data-cycle]");
+  const cycleUrl = document.querySelector("[data-cycle-url]");
+  const notes = { l: document.querySelector('[data-note="l"]'), r: document.querySelector('[data-note="r"]') };
+  const lines = [
+    ["l", "Attendance alert sent to parents"], ["r", "New order received on WhatsApp"],
+    ["l", "Fee paid by UPI, receipt sent"], ["r", "Certificate verified by an employer"],
+    ["l", "School bus location updated"], ["r", "Cake design saved with message"]
+  ];
+  let tick = 0;
+  const step = () => {
+    if (document.hidden) return;
+    if (cycle && tick % 2 === 1) {
+      const imgs = [...cycle.children];
+      const cur = imgs.findIndex((im) => im.classList.contains("is-on"));
+      const next = imgs[(cur + 1) % imgs.length];
+      imgs[cur].classList.remove("is-on"); next.classList.add("is-on");
+      if (cycleUrl) { cycleUrl.style.opacity = "0"; setTimeout(() => { cycleUrl.textContent = next.dataset.url; cycleUrl.style.opacity = "1"; }, 300); }
+    }
+    const [side, text] = lines[tick % lines.length];
+    const n = notes[side];
+    if (n && getComputedStyle(n).display !== "none") {
+      n.classList.remove("is-on");
+      setTimeout(() => { n.querySelector("[data-note-text]").textContent = text; n.classList.add("is-on"); }, 350);
+      setTimeout(() => n.classList.remove("is-on"), 3000);
+    }
+    tick++;
+  };
+  setTimeout(() => { step(); setInterval(step, 1900); }, 1500);
+
+  // ---- Side windows straighten as the hero scrolls away ----
+  const stageEl = document.querySelector("[data-stage]");
+  if (stageEl) {
+    let sraf = 0;
+    const flat = () => { sraf = 0; const v = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.6))); stageEl.style.setProperty("--flat", v.toFixed(3)); };
+    window.addEventListener("scroll", () => { if (!sraf) sraf = requestAnimationFrame(flat); }, { passive: true });
+    flat();
+  }
+
   // ---- Hero product windows tilt gently toward the pointer ----
   const hero = document.querySelector("[data-hero]");
   const stage = document.querySelector("[data-stage]");
