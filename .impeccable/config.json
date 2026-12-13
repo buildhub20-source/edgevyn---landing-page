@@ -16,13 +16,31 @@
         "rule": "design-system-font",
         "value": "inter tight",
         "createdAt": "2026-12-03T10:20:12.725Z",
-        "reason": "user chose the Kinetic design (Inter Tight display/body, JetBrains Mono labels); DESIGN.md still documents an older palette"
+        "reason": "user chose the Kinetic design (Inter Tight display/body, JetBrains Mono labels); DESIGN.md still documents an older palette",
+        "files": [
+          "about/**",
+          "products/**",
+          "services/**",
+          "insights/**",
+          "privacy/**",
+          "terms/**",
+          "404.html"
+        ]
       },
       {
         "rule": "design-system-font",
         "value": "jetbrains mono",
         "createdAt": "2026-12-03T10:20:12.885Z",
-        "reason": "user chose the Kinetic design (Inter Tight display/body, JetBrains Mono labels); DESIGN.md still documents an older palette"
+        "reason": "user chose the Kinetic design (Inter Tight display/body, JetBrains Mono labels); DESIGN.md still documents an older palette",
+        "files": [
+          "about/**",
+          "products/**",
+          "services/**",
+          "insights/**",
+          "privacy/**",
+          "terms/**",
+          "404.html"
+        ]
       },
       {
         "rule": "cream-palette",
