@@ -108,23 +108,19 @@
 
   if (reduce || navigator.webdriver) return; // automation and screenshots see the settled page
 
-  // ---- Hero tiles lean with the pointer, each at its own depth ----
+  // ---- Hero product windows tilt gently toward the pointer ----
   const hero = document.querySelector("[data-hero]");
-  if (hero && fine) {
-    const tiles = [...hero.querySelectorAll(".tile")];
+  const stage = document.querySelector("[data-stage]");
+  if (hero && stage && fine) {
     let raf = 0;
     hero.addEventListener("pointermove", (e) => {
       const r = hero.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
       const y = (e.clientY - r.top) / r.height - 0.5;
       cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => tiles.forEach((t) => {
-        const d = parseFloat(t.style.getPropertyValue("--d")) || 1;
-        t.style.setProperty("--px", `${(-x * 28 * d).toFixed(1)}px`);
-        t.style.setProperty("--py", `${(-y * 22 * d).toFixed(1)}px`);
-      }));
+      raf = requestAnimationFrame(() => { stage.style.setProperty("--sy", `${(x * 5).toFixed(2)}deg`); stage.style.setProperty("--sx", `${(-y * 4).toFixed(2)}deg`); });
     });
-    hero.addEventListener("pointerleave", () => tiles.forEach((t) => { t.style.setProperty("--px", "0px"); t.style.setProperty("--py", "0px"); }));
+    hero.addEventListener("pointerleave", () => { stage.style.setProperty("--sy", "0deg"); stage.style.setProperty("--sx", "0deg"); });
   }
 
   // ---- One soft rise per section block as it enters ----
